@@ -56,6 +56,9 @@ class Integration(unittest.TestCase):
         for e in (pg.MOUSEBUTTONDOWN, pg.MOUSEBUTTONUP):
             a.event(pg.event.Event(e, button=1, touch=touch, pos=pt))
 
+        if a.screen == "intro" and k.startswith("@start:"):
+            self.mouse("begin", touch)
+
     def key(self, key, mod=0):
         for e in (pg.KEYDOWN, pg.KEYUP):
             self.app.event(pg.event.Event(e, key=key, mod=mod))
@@ -65,9 +68,72 @@ class Integration(unittest.TestCase):
         for _ in range(len(a.ui.buttons) + 1):
             if a.ui.focus == k:
                 self.key(pg.K_RETURN)
+                if a.screen == "intro" and k.startswith("@start:"):
+                    self.activate("begin")
                 return
             self.key(pg.K_TAB)
         self.fail(k)
+
+    def test_intro_and_auto_advance(self):
+        a = self.app
+        for key in ("targ", "poczta", "latarnia"):
+            a.action("@start:" + key)
+            self.assertEqual(a.screen, "intro")
+            self.assertTrue(a.sound.speaking("intro-" + key))
+            self.mouse("begin")
+            self.mouse("@home")
+            a.action("@start:" + key)
+            self.assertEqual(a.screen, "game")
+            self.mouse("@home")
+        self.mouse("@start:targ")
+        for _ in range(60):
+            if a.game.step == 3:
+                break
+            self.mouse(a.ui.cues[0])
+        self.assertEqual(a.game.step, 3)
+        a.sound.stop_voice()
+        for _ in range(45):
+            a.update(0.1)
+        self.assertEqual((a.game.order, a.game.step), (1, 0))
+        self.mouse("@home")
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        self.mouse("trial")
+        self.mouse("trial-new")
+        a.action("@start:targ")
+        self.assertEqual(a.screen, "intro")
+
+    def test_update_panel(self):
+        from core import updates
+
+        a = self.app
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        with patch.object(
+            updates, "fetch", return_value=b'{"version":"1.1","build":2}'
+        ):
+            self.mouse("updates")
+            if a.updater.job:
+                a.updater.job.result(2)
+            a.draw()
+            self.assertEqual(a.updater.state, "latest")
+        with patch.object(
+            updates, "fetch", return_value=b'{"version":"1.2","build":3,"sha256":"abc"}'
+        ):
+            self.mouse("check")
+            if a.updater.job:
+                a.updater.job.result(2)
+            a.draw()
+            self.assertIn("install", a.ui.buttons)
+            with self.assertRaises(ValueError):
+                updates.install(a.updater.info)
+        with patch.object(updates, "install") as install:
+            self.mouse("install")
+            if a.updater.job:
+                a.updater.job.result(2)
+            a.draw()
+            install.assert_called_once()
+            self.assertIn("restart", a.ui.buttons)
+        self.mouse("restart")
+        self.assertTrue(a.restart)
 
     def test_resolutions(self):
         a = self.app
@@ -181,13 +247,13 @@ class Integration(unittest.TestCase):
             self.assertEqual(a.game.items, [1, 1] if copy else [1])
             self.mouse("@home")
             self.mouse("@start:latarnia")
-            for _ in range(120):
+            for _ in range(220):
                 if "@again" in a.ui.buttons:
                     break
                 self.mouse(a.ui.cues[0])
                 a.update(0.1)
                 a.draw()
-            self.assertEqual(len(a.stats()["done"]), 3)
+            self.assertEqual(len(a.stats()["done"]), 5)
             self.mouse("@port")
             self.assertIn("latarnia", a.store.decor)
             self.mouse("decor:poczta" if copy else "decor:latarnia")
@@ -336,13 +402,17 @@ class Integration(unittest.TestCase):
                     self.assertEqual(a.screen, "game", key)
                     if "@again" in a.ui.buttons:
                         break
+                    if key == "poczta" and not a.ui.cues and a.game.blocked:
+                        a.update(0.1)
+                        a.draw()
+                        continue
                     self.assertTrue(a.ui.cues, (key, a.game.save()))
                     act(a.ui.cues[0])
                     for j in range(5):
                         a.update(0.1)
                     a.draw()
                 self.assertIn("@again", a.ui.buttons, (mode, key))
-                self.assertEqual(len(a.stats()["done"]), 3)
+                self.assertEqual(len(a.stats()["done"]), 5 if key == "latarnia" else 6)
                 act("@port")
                 self.assertIn(key, a.store.decor)
                 act("@home")
@@ -504,6 +574,7 @@ class Integration(unittest.TestCase):
 a=App((1024,600))
 assert not a.sound.ok
 a.action('@start:latarnia')
+a.action('begin')
 a.action('@say')
 assert a.ui.cues==['t20']
 a.close()

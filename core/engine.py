@@ -1,10 +1,12 @@
 import logging
 import math
+import os
 import subprocess
 from logging.handlers import RotatingFileHandler
 
 import pygame as pg
 
+from . import adventure, updates
 from .data import ROOT, Store, TrialStore, discover, load_class, unload
 from .sound import LEVELS, Sound
 from .ui import BLUE, CORAL, GOLD, INK, MILK, MINT, UI, WHITE, local, rect, viewport
@@ -31,6 +33,12 @@ class Context:
             stats["done"].append(str(mission))
         if final:
             a.store.decor.setdefault(a.key, [200 + len(a.store.decor) % 5 * 140, 360])
+        if (
+            a.key in adventure.TOTAL
+            and int(mission if a.key != "poczta" else a.game.level + 1)
+            < adventure.TOTAL[a.key]
+        ):
+            a.advance_at = a.time + 4
         a.sound.effect("win")
         a.save()
 
@@ -58,6 +66,8 @@ class App:
         self.window = pg.display.set_mode(
             size or (0, 0), pg.RESIZABLE if size else pg.FULLSCREEN
         )
+        self.updater = updates.Panel()
+        self.restart = False
         self.player = Store()
         self.store = self.player
         self.player_time = 0
@@ -69,6 +79,7 @@ class App:
         self.time = self.playtime = self.guide_until = self.misses = 0
         self.game = self.key = self.press = self.hover = self.selected = None
         self.tracking = None
+        self.advance_at = None
         self.screen = "map"
         self.page = 0
         self.notice = ""
@@ -136,12 +147,17 @@ class App:
                 self.game = self.store.read(key, lambda state: cls(ctx, state))
             if self.game is None:
                 self.game = cls(ctx, None)
-            self.go("game")
-            self.prompt()
+            if key in adventure.STORIES and not self.option("intro_" + key):
+                self.go("intro")
+                self.sound.say("intro-" + key)
+            else:
+                self.go("game")
+                self.prompt()
         except (Exception, SystemExit):
             self.error()
 
     def go(self, screen):
+        self.advance_at = None
         self.screen = screen
         self.tracking = None
         self.page = 0
@@ -184,7 +200,7 @@ class App:
         elif self.screen in ("pause", "break"):
             self.go("game")
             self.prompt()
-        elif self.screen in ("trial", "audio"):
+        elif self.screen in ("trial", "audio", "updates"):
             self.go("parent")
         elif self.screen == "error":
             self.go("list")
@@ -199,6 +215,12 @@ class App:
         self.draw()
 
     def _action(self, k, pos):
+        if (
+            self.screen == "updates"
+            and self.updater.state in ("ready", "installing")
+            and k != "restart"
+        ):
+            return
         if not k:
             return
         if self.screen != "audio":
@@ -236,11 +258,27 @@ class App:
             elif k == "@help":
                 self.help(getattr(self.game, "tip", lambda: "tip")())
             else:
+                if k == "next":
+                    self.advance_at = None
                 before = self.game.prompt()
                 self.game.action(k)
                 if self.game and self.screen == "game" and before != self.game.prompt():
                     self.prompt(before)
                     self.ui.focus = None
+        elif self.screen == "intro":
+            if k == "begin":
+                self.store.options["intro_" + self.key] = True
+                self.store.commit()
+                self.go("game")
+                self.prompt()
+            elif k == "repeat":
+                self.sound.say("intro-" + self.key)
+        elif self.screen == "updates":
+            if k in ("install", "check"):
+                self.updater.work(k)
+            elif k == "restart" and self.updater.state == "ready":
+                self.running = False
+                self.restart = True
         elif self.screen == "trial":
             if k in ("trial-new", "trial-copy"):
                 self.begin_trial(k == "trial-copy")
@@ -249,6 +287,9 @@ class App:
         elif self.screen == "parent":
             if k == "trial" and not self.testing:
                 self.go("trial")
+            elif k == "updates" and not self.testing:
+                self.go("updates")
+                self.updater.work("check")
             elif k == "audio":
                 self.go("audio")
             elif k == "refresh":
@@ -279,7 +320,7 @@ class App:
             elif k == "place" and self.selected and pos:
                 self.store.decor[self.selected] = [
                     max(55, min(969, pos[0])),
-                    max(174, min(424, pos[1])),
+                    max(264, min(393, pos[1])),
                 ]
                 self.save()
                 self.selected = None
@@ -293,6 +334,15 @@ class App:
         if self.press and self.press[1] == "@lock" and self.time - self.press[3] >= 3:
             self.go("parent")
         if self.screen == "game":
+            if (
+                self.advance_at
+                and self.time >= self.advance_at
+                and not self.sound.speaking()
+                and not self.press
+                and "next" in self.ui.buttons
+            ):
+                self.action("next")
+                return
             self.playtime += dt
             if self.option("rest") and self.playtime >= self.option("rest") * 60:
                 self.playtime = 0
@@ -438,7 +488,7 @@ class App:
                 x, y = self.store.decor[self.selected]
                 self.store.decor[self.selected] = [
                     min(969, max(55, x + dx * 18)),
-                    min(424, max(174, y + dy * 18)),
+                    min(393, max(264, y + dy * 18)),
                 ]
                 ui.focus = "done"
                 self.store.commit()
@@ -464,7 +514,11 @@ class App:
         elif self.screen in ("list", "new"):
             self.listing(u)
         elif self.screen == "port":
-            self.port(u)
+            adventure.port(self, u)
+        elif self.screen == "intro":
+            adventure.intro(self, u)
+        elif self.screen == "updates":
+            self.updater.draw(u)
         elif self.screen == "parent":
             self.parent(u)
         elif self.screen == "audio":
@@ -477,7 +531,14 @@ class App:
                 title, _, stage = self.game.prompt()
                 u.panel(512, 47, 622, 66, MILK, 26)
                 u.text(title, 474, 47, 27, width=505)
-                marker_y = 61 if self.testing else 47
+                if self.key in adventure.TOTAL and not self.testing:
+                    level = (
+                        self.game.order + 1
+                        if self.key == "targ"
+                        else self.game.level + 1
+                    )
+                    u.text(f"{level} / {len(self.game.levels)}", 771, 30, 19, BLUE)
+                marker_y = 61 if self.testing or self.key in adventure.TOTAL else 47
                 if self.testing:
                     u.text("TEST", 771, 31, 20, "#993119")
                 for i in range(3):
@@ -518,7 +579,7 @@ class App:
         u.finish(show)
         if self.testing:
             pg.draw.rect(u.screen, CORAL, u.screen.get_rect(), 5)
-            if self.screen not in ("game", "map", "parent", "audio"):
+            if self.screen not in ("game", "map", "parent", "audio", "intro"):
                 u.panel(925, 48, 147, 51, CORAL, 17)
                 u.text("TEST", 925, 48, 23)
         if (
@@ -656,38 +717,6 @@ class App:
             u.panel(512, 495, 610, 35, GOLD, 14)
             u.text("Pominięte gry • " + self.errors[0], 512, 495, 18, width=584)
 
-    def port(self, u):
-        self.heading(u, "Mój port")
-        u.hit("place", 512, 293, 998, 350)
-        u.pic("dock", 173, 190, 268)
-        u.pic("boat", 839, 226 + math.sin(u.t * 2) * 4, 200)
-        for k, pos in self.store.decor.items():
-            if k in self.catalog:
-                u.pic(self.catalog[k]["image"], *pos, 98)
-        keys = [k for k in self.store.decor if k in self.catalog]
-        if keys:
-            start = self.pages(u, len(keys), 4, 112)
-            for i, k in enumerate(keys[start : start + 4]):
-                u.button(
-                    "decor:" + k,
-                    89 + 106 * i,
-                    536,
-                    94,
-                    92,
-                    icon=self.catalog[k]["image"],
-                    fill=GOLD if self.selected == k else MILK,
-                )
-            if self.selected:
-                u.button("done", 514, 536, icon="check", fill=MINT)
-            u.text("Wybierz ozdobę i ustaw ją na wodzie", 512, 455, 24, MILK, 650, 3)
-        else:
-            u.pic("otter", 510, 269, 175)
-            u.panel(512, 391, 591, 72)
-            u.text("Za każdą przygodę dostaniesz ozdobę!", 512, 391, 26)
-        u.button("@list", 682, 536, 228, 72, "Wszystkie gry", "grid")
-        if self.extra():
-            u.button("@new", 910, 536, 200, 72, "Nowe przygody", "star", GOLD)
-
     def trial_panel(self, u):
         u.bg("sea")
         u.button("@back", 108, 49, 175, 68, "Wróć", "left")
@@ -820,6 +849,8 @@ class App:
 
     def parent(self, u):
         self.heading(u, "Test rodzica" if self.testing else "Dla rodzica")
+        if not self.testing:
+            u.button("updates", 202, 47, 212, 65, "Aktualizacje", "down", MINT, 21)
         u.button("log", 932, 46, 142, 65, "Dziennik")
         if self.testing:
             u.button("@end-trial", 143, 132, 239, 76, "Zakończ test", "close", CORAL)
@@ -931,3 +962,7 @@ class App:
         finally:
             self.close()
             pg.quit()
+        if self.restart:
+            os.execl(
+                "/bin/bash", "bash", str(self.player.data / "program/current/start.sh")
+            )

@@ -425,6 +425,27 @@ for x, y, z in [
         + tree(0, 0, 1.25)
         + tree(-29, 0, 0.7),
     )
+# Flowering banks and distant hot-air balloons
+for x, y, z in [(346, 145, 0.7), (643, 131, 0.48), (600, 117, 0.34)]:
+    b += g(
+        x,
+        y,
+        z,
+        p("M-12 16L-6 34H6L12 16", None, brown, 3)
+        + r(-7, 32, 14, 10, 2, "wood", brown, 2)
+        + e(0, 0, 23, 26, "cloth", ink, 3)
+        + e(0, 0, 10, 26, cream)
+        + c(-12, -10, 5, "ffffff"),
+    )
+for x, y in [(67, 252), (345, 269), (705, 219), (950, 208), (954, 432), (25, 495)]:
+    for i in range(4):
+        a = x + i * 9
+        d = y + 7 * math.sin(i * 3)
+        b += (
+            e(a, d + 6, 10, 5, "green")
+            + c(a, d, 6, cream if i % 2 else "ff8891")
+            + c(a, d, 3, gold)
+        )
 save("map", 1024, 600, b, 1, True)
 save("sea", 1024, 600, water + sky, 1, True)
 save(
@@ -508,3 +529,89 @@ for folder, name in [
     Path(folder + "/assets/cover.png").write_bytes(
         Path("assets/" + name + ".png").read_bytes()
     )
+
+# Treasure cove, sunset and three collectible enamel badges.
+defs += (
+    grad("dusk", "3d397f", "ffad86")
+    + grad("bay", "459eb4", "124265")
+    + grad("pearl", "ffffff", "a892fa")
+)
+harbor = (
+    r(0, 0, 1024, 300, 0, "dusk") + c(856, 53, 31, "fff3bc") + c(843, 41, 27, "534487")
+)
+for _ in range(70):
+    harbor += c(
+        random.randint(0, 1024), random.randint(6, 230), random.choice([1, 2]), cream
+    )
+harbor += p(
+    "M0 173Q83 138 201 238Q270 161 362 250Q480 190 553 252Q780 143 861 229Q962 142 1024 192V290H0",
+    "514481",
+)
+for x in range(-5, 1040, 31):
+    y = random.randrange(222, 256)
+    harbor += r(x, y, 31, 66, 2, "343666") + p(f"M{x - 5} {y}l20 -19 20 19Z", "923c60")
+    for dx in (5, 18):
+        harbor += r(x + dx, y + 5, 7, 10, 2, "ffda77")
+harbor += r(0, 276, 1024, 324, 0, "bay")
+for _ in range(390):
+    x = random.randrange(1024)
+    y = random.randrange(278, 600)
+    harbor += r(
+        x,
+        y,
+        random.randrange(5, 42),
+        random.randrange(1, 4),
+        2,
+        random.choice(
+            ["5bb3bc", "96d3c7", "ffcf88"] if y < 326 else ["4195ad", "286d93"]
+        ),
+    )
+for side in (0, 1024):
+    sign = 1 if side == 0 else -1
+    for i in range(7):
+        harbor += r(
+            side + sign * i * 47 - 24, 508 - i * 6, 48, 150, 6, "wood", brown, 3
+        )
+    for i in (0, 6):
+        x = side + sign * (i * 47 + 12)
+        harbor += r(x - 18, 465, 36, 128, 9, "wood", brown) + e(
+            x, 466, 18, 8, cream, brown
+        )
+for start in (0, 706):
+    harbor += p(f"M{start} 1q159 143 318 0", None, ink, 3)
+    for i in range(1, 10):
+        x = start + i * 31.8
+        y = 286 * (i / 10) * (1 - i / 10)
+        harbor += r(x - 5, y, 10, 9, 2, ink) + c(x, y + 12, 7, cream if i % 2 else gold)
+save("harbour", 1024, 600, harbor, 1, True)
+medal = c(70, 70, 66, "sun", brown, 4) + c(70, 70, 56, "deep", cream, 3)
+shine = p("M106 12l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z", cream)
+crown = (
+    p("M29 48L52 67L70 32L89 67L112 48L99 97H40Z", "sun", brown, 4)
+    + r(38, 89, 64, 14, 5, gold, brown)
+    + p("M70 60l9 12-9 12-9-12Z", "cloth", brown, 2)
+)
+for x, y in [(29, 48), (70, 32), (112, 48)]:
+    crown += c(x, y, 6, cream, brown, 2)
+shell = (
+    "".join(
+        g(70, 97, 1, e(0, -29, 15, 40, "cloth", brown, 2), angle)
+        for angle in range(-66, 67, 22)
+    )
+    + c(70, 74, 25, "pearl", ink, 3)
+    + c(62, 64, 8, "ffffff")
+    + e(70, 99, 36, 9, "ff9581", brown)
+)
+horse = (
+    p(
+        "M85 24L72 33Q45 30 48 52L29 58L34 71L57 65Q48 85 74 94Q89 104 73 107Q62 108 66 98Q43 102 56 116Q74 130 94 109Q101 95 83 76L104 61L89 56L100 44L85 42Z",
+        "sun",
+        brown,
+        4,
+    )
+    + c(61, 49, 6, ink)
+    + c(60, 47, 2, cream)
+    + p("M61 75l10 4M66 84l10 4", None, brown)
+)
+for key, shape in zip(("latarnia", "targ", "poczta"), (crown, shell, horse)):
+    save(key + "-prize", 140, 140, medal + shape + shine)

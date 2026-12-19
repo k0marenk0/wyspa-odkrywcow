@@ -12,7 +12,7 @@ class River(unittest.TestCase):
     def test_words(self):
         self.assertEqual(
             [x["parts"] for x in self.levels],
-            [["SO", "WA"], ["LI", "SEK"], ["KO", "TEK"]],
+            [["SO", "WA"], ["LI", "SEK"], ["KO", "TEK"]] * 2,
         )
         for x in self.levels:
             self.assertEqual("".join(x["parts"]).lower(), x["name"])

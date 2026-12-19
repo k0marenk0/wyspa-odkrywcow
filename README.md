@@ -6,6 +6,13 @@ W paczce znajdziesz trzy gry z polskim głosem, kod źródłowy i instalator. Do
 
 **Masz już wersję 1.0?** Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj poniższą instalację na tym samym koncie w Zorin OS. Nie musisz odinstalowywać gry ani przenosić zapisów. Instalator zachowuje misje, ozdoby, ustawienia, własne nagrania i dodatkowe gry.
 
+## Nowości w rozszerzonej wersji 1.1
+
+- **Ctrl+P → Aktualizacje** sprawdza na GitHubie dostępność nowej wersji. Jeśli jest nowsza, wybierz **Pobierz i zainstaluj**, a potem **Uruchom ponownie**. Do sprawdzania i pobrania potrzebny jest internet. Podczas gry aplikacja nie sprawdza aktualizacji w tle. Pierwszą instalację tej funkcji wykonaj z ZIP, również jeśli masz już wcześniejszą paczkę 1.1.
+- Przy pierwszym wejściu do każdej gry Tosia opowiada krótką bajkę i wyjaśnia zadanie. Głośnik pozwala posłuchać ponownie. **Zaczynamy!** przechodzi od razu do gry. Aby jeszcze raz zobaczyć wszystkie wprowadzenia, wybierz test od początku.
+- Na targu jest sześć zamówień, na poczcie sześć tras, a w latarni piętnaście plansz w pięciu misjach. Po ukończeniu misji kolejna rozpoczyna się automatycznie po krótkim świętowaniu. Można też nacisnąć **Dalej**. W latarni przechodź między planszami tej samej misji przyciskiem **Dalej**.
+- W **Moim porcie** wybierz kartę wyprawy. Trzy gwiazdki w jednej grze dają ozdobę i odblokowują trudniejsze zadania. Za pełne karty otrzymasz perłę, konika morskiego i koronę. W trudniejszych zadaniach na targu liczysz bez kropek, a na rzece znikają wzory sylab i pojawia się kłoda. Opcja **Mało ruchu** nadal wyłącza kłodę.
+
 ## Instalacja
 
 1. Rozpakuj ZIP na koncie gracza. Otwórz folder **Wyspa**, w którym widać plik **install.sh**.
@@ -44,7 +51,7 @@ Gra na Zorin OS Lite dla komputerów z dotykiem, myszą lub klawiaturą. Zalecan
 - W latarni dotykaj błękitnych pól. Plus wstawia przewód, zakręty obracają się, dźwignia zamyka przerwę. Małe znaki wskazują sprawdzoną część połączenia. To wyłącznie wirtualna łamigłówka.
 - Domek zapisuje grę i wraca do mapy. Pauza zatrzymuje grę. Głośnik powtarza polecenie, pytajnik pokazuje następny krok. Po finale wybierz ponowną grę albo **Mój port**. Dotknij zdobytej ozdoby na dole, a potem wody. Możesz ją przesuwać wielokrotnie. Gdy ponownie wejdziesz do ukończonej gry, wybierz **Jeszcze raz**.
 - Klawiatura obsługuje strzałki i Tab (Shift+Tab wstecz), Enter lub spację do zatwierdzenia, Esc do pauzy albo powrotu. Na rzece strzałki prowadzą łódkę, a Tab przechodzi do przycisków. W porcie po wybraniu ozdoby ustaw ją strzałkami i zatwierdź. F11 przełącza okno. Alt+Tab wraca do pulpitu, Alt+F4 zamyka grę.
-- W panelu można wyciszyć osobno efekty, głos i muzykę, ograniczyć ruch, ustawić przerwę co 10, 20 lub 30 minut gry albo wyłączyć ją. Poziom łatwy upraszcza pocztę przez wzory sylab i brak ruchomej kłody. Ograniczony ruch też wyłącza kłodę. Licznik misji pokazuje liczbę różnych ukończonych zadań głównych, a nie punktację.
+- W panelu można wyciszyć osobno efekty, głos i muzykę, ograniczyć ruch, ustawić przerwę co 10, 20 lub 30 minut gry albo wyłączyć ją. Poziom łatwy upraszcza pierwsze trzy trasy poczty przez wzory sylab i brak ruchomej kłody. Ograniczony ruch też wyłącza kłodę. Licznik misji pokazuje liczbę różnych ukończonych zadań głównych, a nie punktację.
 
 ## Własne gry, nagrania i kopie
 

@@ -229,7 +229,15 @@ class TrialStore:
         self.profile = (
             deepcopy(source.profile)
             if copy_progress
-            else dict(stats={}, decor={}, options=source.options.copy())
+            else dict(
+                stats={},
+                decor={},
+                options={
+                    k: v
+                    for k, v in source.options.items()
+                    if not k.startswith("intro_")
+                },
+            )
         )
         self.options = self.profile["options"]
         self.stats = self.profile["stats"]

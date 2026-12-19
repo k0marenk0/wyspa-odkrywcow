@@ -54,7 +54,7 @@ class Game:
         self.ctx = ctx
         self.levels = json.loads((ctx.folder / "levels.json").read_text("utf8"))
         self.level = state["level"] if state else 0
-        if not 0 <= self.level < 3:
+        if not 0 <= self.level < len(self.levels):
             raise ValueError("Trasa")
         self.new()
         if state:
@@ -96,17 +96,19 @@ class Game:
 
     def prompt(self):
         if self.phase == "word":
-            return "Ułóż słowo " + self.name.upper(), self.name, self.level + 1
+            return "Ułóż słowo " + self.name.upper(), self.name, self.level % 3 + 1
         if self.phase == "end":
             return (
                 "List dostarczony!",
-                ("letter", "letter-2", "letter-3")[self.level],
-                self.level + 1,
+                ("letter", "letter-2", "bonus", "more-list", "more-list", "letter-3")[
+                    self.level
+                ],
+                self.level % 3 + 1,
             )
         return (
             "Zawieź list do zwierzątka",
-            ("river", "river-2", "river-3")[self.level],
-            self.level + 1,
+            ("river", "river-2", "river-3")[self.level % 3],
+            self.level % 3 + 1,
         )
 
     def tip(self):
@@ -121,7 +123,7 @@ class Game:
         self.blocked = (
             hazard
             if not still
-            and not self.ctx.option("easy")
+            and (self.level >= 3 or not self.ctx.option("easy"))
             and self.clock % 4 < 1.6
             and hazard != self.pos
             else None
@@ -154,7 +156,9 @@ class Game:
         )
         if self.pos == self.target and not self.wait:
             self.phase = "end"
-            self.ctx.complete(self.name, self.level == 2)
+            self.ctx.complete(
+                self.name if self.level < 3 else self.name + "-2", self.level in (2, 5)
+            )
 
     def direction(self, dx, dy):
         if self.phase != "sail":
@@ -183,7 +187,7 @@ class Game:
 
     def action(self, k):
         if self.phase == "end":
-            if k == "next" and self.level < 2:
+            if k == "next" and self.level < len(self.levels) - 1:
                 self.level += 1
                 self.new()
                 self.ctx.checkpoint()
@@ -229,7 +233,9 @@ class Game:
                 x = 531 + i * 179
                 u.panel(x, 260, 149, 112, MINT if i < self.count else WHITE)
                 u.text(
-                    part if i < self.count or self.ctx.option("easy") else "…",
+                    part
+                    if i < self.count or (self.level < 3 and self.ctx.option("easy"))
+                    else "…",
                     x,
                     260,
                     46,
@@ -237,7 +243,9 @@ class Game:
                 )
             u.text("+", 621, 257, 36)
             choices = self.data["parts"] + self.data["extra"]
-            order = [[2, 0, 3, 1], [1, 2, 0, 3], [3, 0, 1, 2]][self.level]
+            order = [[2, 0, 3, 1], [1, 2, 0, 3], [3, 0, 1, 2]][
+                (self.level + int(self.level >= 3)) % 3
+            ]
             for i, index in enumerate(order):
                 part = choices[index]
                 if part not in self.data["parts"][: self.count]:
@@ -257,7 +265,13 @@ class Game:
             u.pic(self.name, 516, 276 + 12 * math.sin(4 * u.t), 260)
             u.pic("letter", 619, 323 + 20 * math.sin(4 * u.t), 122)
             u.pic("boat", 225, 345, 151)
-            reward(u, self.name.capitalize() + " ma już swój list!", self.level == 2)
+            reward(
+                u,
+                "Ozdoba zdobyta! Nowe trasy otwarte!"
+                if self.level == 2
+                else self.name.capitalize() + " ma już swój list!",
+                self.level == len(self.levels) - 1,
+            )
         else:
             self.river(u)
 
@@ -313,7 +327,7 @@ class Game:
                         )
                 if (
                     s == "~"
-                    and not self.ctx.option("easy")
+                    and (self.level >= 3 or not self.ctx.option("easy"))
                     and not self.ctx.option("still")
                     and pt != self.pos
                 ):

@@ -39,7 +39,7 @@ class Game:
                     type(v) is int
                     for v in (self.order, self.step, *self.goals, *self.items)
                 )
-                and 0 <= self.order < 3
+                and 0 <= self.order < len(self.levels)
                 and 0 <= self.step <= 3
                 and len(self.goals) == 3
                 and all(
@@ -85,11 +85,11 @@ class Game:
         return self.goal - sum(self.items)
 
     def prompt(self):
-        stage = self.order + 1
+        stage = self.order % 3 + 1
         if self.step == 3:
             return (
                 "Prowiant na pokładzie!",
-                ("packed", "packed-2", "packed-3")[self.order],
+                ("packed", "packed-2", "bonus", "more", "more", "packed-3")[self.order],
                 stage,
             )
         if self.chosen:
@@ -103,7 +103,12 @@ class Game:
                 stage,
             )
         return [
-            ("Włóż owoce do koszyka", ("pack", "pack-2", "pack-3")[self.order]),
+            (
+                "Włóż owoce do koszyka",
+                ("pack", "pack-2", "pack-3", "new-apple", "new-pear", "new-apple")[
+                    self.order
+                ],
+            ),
             ("Wyrównaj szalki wagi", "weigh"),
             (f"Zapłać {self.goals[2]} zł", "zl" + str(self.goals[2])),
         ][self.step] + (stage,)
@@ -119,7 +124,7 @@ class Game:
 
     def tip(self):
         if self.step == 3:
-            return "next" if self.order < 2 else "again"
+            return "next" if self.order < len(self.levels) - 1 else "again"
         if self.diff < 0:
             return "less" if self.step == 2 else "remove"
         return "place" if self.chosen else "tip"
@@ -131,7 +136,7 @@ class Game:
 
     def action(self, k):
         if self.step == 3:
-            if k == "next" and self.order < 2:
+            if k == "next" and self.order < len(self.levels) - 1:
                 self.order += 1
                 self.new()
                 self.ctx.checkpoint()
@@ -163,12 +168,12 @@ class Game:
             self.attempts = 0
             self.step += 1
             if self.step == 3:
-                self.ctx.complete(self.order + 1, self.order == 2)
+                self.ctx.complete(self.order + 1, self.order in (2, 5))
             else:
                 self.ctx.checkpoint()
 
     def token(self, u, x, y, size, value):
-        name = [("apple", "pear", "apple")[self.order], "weight", "coin"][self.step]
+        name = [("apple", "pear", "apple")[self.order % 3], "weight", "coin"][self.step]
         u.pic(name, x, y, size)
         if self.step:
             u.text(
@@ -184,16 +189,19 @@ class Game:
         if self.step == 3:
             u.bg("sea")
             u.pic("boat", 514, 270 + math.sin(2 * u.t) * 5, 302)
-            for i in range(self.order + 1):
+            for i in range(self.order % 3 + 1):
                 u.pic("box", 418 + i * 83, 316 + math.sin(2 * u.t) * 5, 74)
             reward(
                 u,
                 (
                     "Pierwsza paczka na łódce!",
                     "Druga paczka gotowa!",
+                    "Ozdoba zdobyta! Przed tobą trudniejszy rejs.",
+                    "Czwarta paczka gotowa!",
+                    "Jeszcze tylko jedna paczka!",
                     "Cały prowiant spakowany!",
                 )[self.order],
-                self.order == 2,
+                self.order == len(self.levels) - 1,
             )
             return
         u.bg("day")
@@ -252,7 +260,7 @@ class Game:
                 u, x, ty + (row - 0.5) * 53 if len(self.items) > 5 else ty, size, v
             )
         u.panel(512, 410, 660, 64)
-        for i in range(self.goal):
+        for i in range(self.goal if self.order < 3 else 0):
             x = 358 + i * 37
             pg.draw.circle(u.screen, INK, (x, 410), 13)
             pg.draw.circle(
@@ -260,11 +268,22 @@ class Game:
             )
             if i < sum(self.items):
                 u.pic("check", x, 410, 19)
-        u.text("Razem", 263, 410, 23)
+        u.text(
+            "Razem"
+            if self.order < 3
+            else f"Razem   {sum(self.items)}   z   {self.goal}",
+            263 if self.order < 3 else 455,
+            410,
+            26,
+        )
         u.text(
             ("+" + str(self.diff) if self.diff > 0 else str(self.diff))
-            if self.diff
-            else "Brawo!",
+            if self.diff and self.order < 4
+            else (
+                "Brawo!"
+                if not self.diff
+                else ("Za dużo" if self.diff < 0 else "Za mało")
+            ),
             752,
             410,
             26,

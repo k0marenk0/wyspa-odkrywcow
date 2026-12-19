@@ -82,18 +82,20 @@ class Game:
         if self.lit:
             return (
                 ("Latarnia świeci!", "shine", 3)
-                if self.level == 8
+                if self.level == len(self.levels) - 1
                 else (
                     "Żarówka świeci!",
-                    ("light", "light-2", "light-3")[self.level % 3],
-                    self.level // 3 + 1,
+                    "bonus"
+                    if self.level == 8
+                    else ("light", "light-2", "light-3")[self.level % 3],
+                    min(3, self.level // 3 + 1),
                 )
             )
         return [
             ("Wstaw przewód w przerwę", "wire", 1),
             ("Obracaj zakręty", "turn", 2),
             ("Napraw drogę i zamknij włącznik", "switch", 3),
-        ][self.level // 3]
+        ][min(2, self.level // 3)]
 
     def tip(self):
         path, _, (x, y) = trace(self.board)
@@ -104,7 +106,7 @@ class Game:
 
     def action(self, k):
         if self.lit:
-            if k == "next" and self.level < 8:
+            if k == "next" and self.level < len(self.levels) - 1:
                 self.level += 1
                 self.lit = False
                 self.timer = 0
@@ -118,7 +120,7 @@ class Game:
             path, self.lit, _ = trace(self.board)
             if self.lit:
                 if self.level % 3 == 2:
-                    self.ctx.complete(self.level // 3 + 1, self.level == 8)
+                    self.ctx.complete(self.level // 3 + 1, self.level in (8, 14))
                 else:
                     self.ctx.checkpoint()
             elif len(path) <= len(old):
@@ -126,7 +128,7 @@ class Game:
 
     def draw(self, u):
         u.bg("night")
-        if self.lit and self.level == 8:
+        if self.lit and self.level == len(self.levels) - 1:
             yy = 188 + 30 * math.sin(1.7 * u.t)
             pg.draw.polygon(
                 u.screen, "#ffdf84", [(759, 227), (0, yy - 67), (0, yy + 87)]
@@ -221,7 +223,16 @@ class Game:
                 42 if i < self.level % 3 + int(closed) else 21,
             )
         if closed:
-            u.button("next", 512, 547, 262, 70, "Dalej", "right", MINT)
+            u.button(
+                "next",
+                512,
+                547,
+                398,
+                70,
+                "Ozdoba zdobyta! Dalej" if self.level == 8 else "Dalej",
+                "right",
+                MINT,
+            )
             u.hint("next")
         else:
             u.text("Sprawdzony odcinek", 513, 551, 24, MILK, 410, 3)

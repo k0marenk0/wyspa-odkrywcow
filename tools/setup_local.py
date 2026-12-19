@@ -124,7 +124,7 @@ except BaseException as exc:
             "Nie udało się zainstalować. Sprawdź internet i wynik bash diagnoza.sh. Brak zgodnego pakietu oznacza, że ta kombinacja Pythona i procesora wymaga innej wersji systemu lub pygame-ce."
         )
     raise
-if old:
+if old and str(old) != os.environ.get("WYSPA_RUNNING"):
     clean(old)
 
 

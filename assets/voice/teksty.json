@@ -48,5 +48,13 @@
   "zl6": "Zapłać sześć złotych.",
   "zl7": "Zapłać siedem złotych.",
   "zl8": "Zapłać osiem złotych.",
-  "zl9": "To będzie dziewięć złotych."
+  "zl9": "To będzie dziewięć złotych.",
+  "intro-targ": "W porcie pachnie jabłkami. Tosia szykuje zapasy na wielki rejs! Włóż do koszyka tyle owoców, ile widzisz na liście. Potem zważ paczkę i zapłać monetami.",
+  "intro-poczta": "Wiatr porwał listy i pomieszał sylaby! Pomóż Tosi. Połącz sylaby w imię zwierzątka. Potem poprowadź łódkę rzeką, aż list trafi do domu.",
+  "intro-latarnia": "Zapadła noc. Mała łódka szuka portu, a latarnia zgasła! Dotknij niebieskich pól, żeby połączyć przewody. Gdy zapali się światło, łódka wróci do domu.",
+  "bonus": "W porcie rozbłysła nowa gwiazda! Czeka na ciebie trudniejsza wyprawa.",
+  "more": "Kolejna paczka gotowa! Brawo!",
+  "more-list": "List dotarł na miejsce! Kto czeka na następny?",
+  "new-pear": "Zobacz, ile gruszek trzeba spakować.",
+  "new-apple": "Policz jabłka i spakuj je do koszyka."
 }
