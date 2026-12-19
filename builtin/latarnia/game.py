@@ -83,7 +83,11 @@ class Game:
             return (
                 ("Latarnia świeci!", "shine", 3)
                 if self.level == 8
-                else ("Żarówka świeci!", "light", self.level // 3 + 1)
+                else (
+                    "Żarówka świeci!",
+                    ("light", "light-2", "light-3")[self.level % 3],
+                    self.level // 3 + 1,
+                )
             )
         return [
             ("Wstaw przewód w przerwę", "wire", 1),

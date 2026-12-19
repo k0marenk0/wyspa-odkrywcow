@@ -5,56 +5,9 @@ from logging.handlers import RotatingFileHandler
 
 import pygame as pg
 
-from .data import ROOT, Store, discover, inside, load_class, unload
+from .data import ROOT, Store, TrialStore, discover, load_class, unload
+from .sound import LEVELS, Sound
 from .ui import BLUE, CORAL, GOLD, INK, MILK, MINT, UI, WHITE, local, rect, viewport
-
-
-class Sound:
-    def __init__(self, app):
-        self.app = app
-        self.ok = bool(pg.mixer.get_init())
-        self.track = None
-        self.sync()
-
-    def sync(self):
-        if not self.ok:
-            return
-        if not self.app.option("voice"):
-            pg.mixer.Channel(1).stop()
-        if not self.app.option("music"):
-            pg.mixer.Channel(0).stop()
-        elif not pg.mixer.Channel(0).get_busy():
-            try:
-                self.track = pg.mixer.Sound(str(ROOT / "assets/music.wav"))
-                pg.mixer.Channel(0).play(self.track, -1)
-            except (OSError, pg.error):
-                logging.exception("Muzyka")
-
-    def say(self, key):
-        if not self.ok or not self.app.option("voice") or not key:
-            return
-        folders = [self.app.store.data / "voice"]
-        if self.app.game:
-            folders.append(self.app.catalog[self.app.key]["folder"] / "assets/voice")
-        folders.append(ROOT / "assets/voice")
-        for folder in folders:
-            try:
-                clip = inside(folder, key + ".wav")
-                pg.mixer.Channel(1).play(pg.mixer.Sound(str(clip)))
-                return
-            except FileNotFoundError:
-                continue
-            except (ValueError, OSError, pg.error):
-                logging.exception("Głos %s", key)
-
-    def effect(self, key):
-        if self.ok and self.app.option("fx"):
-            try:
-                pg.mixer.Channel(2).play(
-                    pg.mixer.Sound(str(ROOT / "assets" / (key + ".wav")))
-                )
-            except (OSError, pg.error):
-                logging.exception("Efekty")
 
 
 class Context:
@@ -105,7 +58,9 @@ class App:
         self.window = pg.display.set_mode(
             size or (0, 0), pg.RESIZABLE if size else pg.FULLSCREEN
         )
-        self.store = Store()
+        self.player = Store()
+        self.store = self.player
+        self.player_time = 0
         self.logger = RotatingFileHandler(
             self.store.log, maxBytes=200000, backupCount=1, encoding="utf8"
         )
@@ -127,6 +82,30 @@ class App:
 
     def option(self, name):
         return self.store.options.get(name, self.defaults.get(name, False))
+
+    @property
+    def testing(self):
+        return self.store is not self.player
+
+    def begin_trial(self, copy_progress):
+        # Enter only from the parent panel, after any active game was saved
+        # and released. A running game can never change save destinations.
+        if self.screen != "trial" or self.testing or self.game is not None:
+            return
+        self.store = TrialStore(self.player, self.catalog, copy_progress)
+        self.player_time, self.playtime = self.playtime, 0
+        self.go("map")
+        self.notice = "Kopia postępów" if copy_progress else "Test od początku"
+
+    def end_trial(self):
+        if not self.testing:
+            return
+        self.release_game()
+        self.store = self.player
+        self.playtime = self.player_time
+        self.go("parent")
+        self.sound.sync()
+        self.notice = "Test zakończony. Postępy dziecka są bez zmian."
 
     def stats(self):
         return self.store.stats.setdefault(self.key, dict(done=[], help=0))
@@ -170,17 +149,21 @@ class App:
         self.guide_until = self.misses = 0
         self.elapsed = 0
         self.notice = ""
-        if self.sound.ok:
-            pg.mixer.Channel(1).stop()
-        if screen in ("map", "list", "port", "break"):
+        self.sound.stop_voice()
+        if screen == "map":
+            self.sound.say("back")
+        elif screen in ("list", "port", "break"):
             self.sound.say(screen if screen != "port" or self.store.decor else "empty")
 
-    def prompt(self):
+    def prompt(self, previous=None):
         self.misses = 0
         self.elapsed = 0
         if self.guide_until <= self.time:
             self.guide_until = 0
-        self.sound.say(self.game.prompt()[1])
+        delay = 0
+        if previous and hasattr(self.game, "prompt_delay"):
+            delay = self.game.prompt_delay(previous)
+        self.sound.say(self.game.prompt()[1] if delay is not None else None, delay)
 
     def help(self, voice="tip"):
         self.stats()["help"] += 1
@@ -201,6 +184,8 @@ class App:
         elif self.screen in ("pause", "break"):
             self.go("game")
             self.prompt()
+        elif self.screen in ("trial", "audio"):
+            self.go("parent")
         elif self.screen == "error":
             self.go("list")
         else:
@@ -216,8 +201,11 @@ class App:
     def _action(self, k, pos):
         if not k:
             return
-        self.sound.effect("pop")
-        if k == "@back":
+        if self.screen != "audio":
+            self.sound.effect("pop")
+        if k == "@end-trial" and self.testing:
+            self.end_trial()
+        elif k == "@back":
             self.back()
         elif k == "@home":
             self.leave()
@@ -229,6 +217,11 @@ class App:
             self.leave(k[1:])
         elif k == "@lock":
             self.notice = "Przytrzymaj przez 3 s  •  Ctrl + P"
+        elif k == "@story" and self.screen == "map":
+            if self.sound.speaking("story"):
+                self.sound.stop_voice()
+            else:
+                self.sound.say("story")
         elif k == "@again":
             self.start(self.key, True)
         elif k.startswith("@start:"):
@@ -246,10 +239,19 @@ class App:
                 before = self.game.prompt()
                 self.game.action(k)
                 if self.game and self.screen == "game" and before != self.game.prompt():
-                    self.prompt()
+                    self.prompt(before)
                     self.ui.focus = None
+        elif self.screen == "trial":
+            if k in ("trial-new", "trial-copy"):
+                self.begin_trial(k == "trial-copy")
+        elif self.screen == "audio":
+            self.audio_action(k, pos)
         elif self.screen == "parent":
-            if k == "refresh":
+            if k == "trial" and not self.testing:
+                self.go("trial")
+            elif k == "audio":
+                self.go("audio")
+            elif k == "refresh":
                 self.catalog, self.errors = discover(self.store.games)
                 self.page = 0
                 self.notice = f"Gry w katalogu • {len(self.catalog)}"
@@ -263,12 +265,12 @@ class App:
                     )
                 except OSError:
                     self.notice = "Otwórz folder ręcznie"
-            elif k in self.defaults:
+            elif k in ("rest", "easy", "still"):
                 self.store.options[k] = (
                     (self.option(k) + 10) % 40 if k == "rest" else not self.option(k)
                 )
-                self.playtime = 0
-                self.sound.sync()
+                if k == "rest":
+                    self.playtime = 0
                 self.save()
         elif self.screen == "port":
             if k.startswith("decor:"):
@@ -287,6 +289,7 @@ class App:
     def update(self, dt):
         self.time += dt
         self.elapsed += dt
+        self.sound.update(dt)
         if self.press and self.press[1] == "@lock" and self.time - self.press[3] >= 3:
             self.go("parent")
         if self.screen == "game":
@@ -301,7 +304,7 @@ class App:
                 before = self.game.prompt()
                 self.game.update(dt)
                 if self.game.prompt() != before:
-                    self.prompt()
+                    self.prompt(before)
             except (Exception, SystemExit):
                 self.error()
 
@@ -309,6 +312,8 @@ class App:
         if e.type == pg.QUIT:
             self.running = False
         elif e.type == pg.WINDOWFOCUSLOST:
+            if self.screen == "audio":
+                self.store.commit()
             self.press = self.hover = None
             self.keys.clear()
             if self.screen == "game":
@@ -341,11 +346,21 @@ class App:
                 self.hover = pos
                 self.tracking = None
                 self.ui.focus = None
+                if self.screen == "audio" and k.startswith("slider:"):
+                    self.slide(k, pos[0])
             return
         if not self.press or self.press[0] != ident:
             return
         _, first, start, _ = self.press
         self.hover = pos
+        if self.screen == "audio" and first.startswith("slider:"):
+            if pos:
+                self.slide(first, pos[0])
+            if event in (pg.MOUSEBUTTONUP, pg.FINGERUP):
+                self.press = None
+                self.finish_volume(first.split(":")[1])
+                self.draw()
+            return
         if event in (pg.MOUSEMOTION, pg.FINGERMOTION):
             if (
                 self.screen == "game"
@@ -383,7 +398,7 @@ class App:
                 before = self.game.prompt()
                 self.game.drag(first, k)
                 if before != self.game.prompt():
-                    self.prompt()
+                    self.prompt(before)
             except (Exception, SystemExit):
                 self.error()
             self.draw()
@@ -417,7 +432,9 @@ class App:
                 pg.K_LEFT: (-1, 0),
                 pg.K_RIGHT: (1, 0),
             }[e.key]
-            if self.screen == "port" and self.selected:
+            if self.screen == "audio" and dx and (ui.focus or "").startswith("slider:"):
+                self.action(("plus:" if dx > 0 else "minus:") + ui.focus.split(":")[1])
+            elif self.screen == "port" and self.selected:
                 x, y = self.store.decor[self.selected]
                 self.store.decor[self.selected] = [
                     min(969, max(55, x + dx * 18)),
@@ -450,16 +467,26 @@ class App:
             self.port(u)
         elif self.screen == "parent":
             self.parent(u)
+        elif self.screen == "audio":
+            self.audio_panel(u)
+        elif self.screen == "trial":
+            self.trial_panel(u)
         elif self.screen == "game":
             try:
                 self.game.draw(u)
                 title, _, stage = self.game.prompt()
                 u.panel(512, 47, 622, 66, MILK, 26)
                 u.text(title, 474, 47, 27, width=505)
+                marker_y = 61 if self.testing else 47
+                if self.testing:
+                    u.text("TEST", 771, 31, 20, "#993119")
                 for i in range(3):
-                    pg.draw.circle(u.screen, INK, (745 + i * 26, 47), 11)
+                    pg.draw.circle(u.screen, INK, (745 + i * 26, marker_y), 11)
                     pg.draw.circle(
-                        u.screen, GOLD if i < stage else WHITE, (745 + i * 26, 47), 8
+                        u.screen,
+                        GOLD if i < stage else WHITE,
+                        (745 + i * 26, marker_y),
+                        8,
                     )
                 for k, icon, x in [
                     ("@home", "home", 48),
@@ -489,7 +516,16 @@ class App:
         else:
             self.overlay(u)
         u.finish(show)
-        if self.press and self.press[1] in u.buttons:
+        if self.testing:
+            pg.draw.rect(u.screen, CORAL, u.screen.get_rect(), 5)
+            if self.screen not in ("game", "map", "parent", "audio"):
+                u.panel(925, 48, 147, 51, CORAL, 17)
+                u.text("TEST", 925, 48, 23)
+        if (
+            self.press
+            and self.press[1] in u.buttons
+            and not self.press[1].startswith("slider:")
+        ):
             target = self.press[1]
             u.ring(target, MINT)
             if target == "@lock":
@@ -509,7 +545,11 @@ class App:
 
     def map(self, u):
         u.bg("map")
-        u.text("Wyspa Odkrywców", 502, 51, 53, MILK, 526, 5)
+        if self.testing:
+            u.text("Test rodzica", 406, 50, 49, CORAL, 352, 4)
+            u.button("@end-trial", 698, 49, 204, 68, "Zakończ test", fill=CORAL)
+        else:
+            u.text("Wyspa Odkrywców", 502, 51, 53, MILK, 526, 5)
         u.button("@list", 112, 49, 196, 68, "Wszystkie gry", "grid", MILK, 21)
         u.button("@lock", 891, 49, 68, 68, icon="lock")
         u.button("@close", 975, 49, 68, 68, icon="close")
@@ -542,12 +582,29 @@ class App:
         if self.extra():
             u.pic("star", 947, 489, 48)
         u.pic("otter", 87, 515 + math.sin(3 * u.t) * 3, 169)
-        u.panel(285, 512, 230, 83, MILK)
-        u.text("Cześć! Tu Tosia.", 285, 495, 22)
-        u.text("Wybierz miejsce!", 285, 527, 22, BLUE)
+        if self.sound.ok and self.sound.level("voice"):
+            playing = self.sound.speaking("story")
+            u.text("Wybierz miejsce!", 287, 471, 23, MILK, 239, 3)
+            u.button(
+                "@story",
+                287,
+                528,
+                229,
+                68,
+                "Zatrzymaj" if playing else "Bajka Tosi",
+                "close" if playing else "sound",
+                CORAL if playing else MILK,
+            )
+            # A tap on Tosia herself works too.
+            u.hit("@story", 205, 516, 394, 129)
+        else:
+            u.panel(285, 512, 230, 83, MILK)
+            u.text("Cześć! Tu Tosia.", 285, 495, 22)
+            u.text("Wybierz miejsce!", 285, 527, 22, BLUE)
         # Top-level controls take precedence over the island under their edge.
-        for hot in ("@lock", "@list", "@close"):
-            u.buttons[hot] = u.buttons.pop(hot)
+        for hot in ("@lock", "@list", "@close", "@end-trial"):
+            if hot in u.buttons:
+                u.buttons[hot] = u.buttons.pop(hot)
         last = self.store.profile.get("last")
         if last in self.catalog:
             u.button(
@@ -631,20 +688,152 @@ class App:
         if self.extra():
             u.button("@new", 910, 536, 200, 72, "Nowe przygody", "star", GOLD)
 
+    def trial_panel(self, u):
+        u.bg("sea")
+        u.button("@back", 108, 49, 175, 68, "Wróć", "left")
+        u.text("Test rodzica", 512, 49, 42, MILK, 602, 4)
+        u.panel(512, 174, 908, 137)
+        u.pic("otter", 153, 175, 152)
+        u.text("Postępy dziecka są bezpieczne", 590, 150, 32, INK, 690)
+        u.text("Test ma własne misje, podpowiedzi i nagrody.", 590, 201, 22, BLUE, 675)
+        for key, x, icon, title, desc, fill in [
+            ("trial-new", 280, "boat", "Od początku", "Zacznij z pustym portem", GOLD),
+            (
+                "trial-copy",
+                744,
+                "dock",
+                "Kopia postępów",
+                "Kontynuuj w miejscu dziecka",
+                MINT,
+            ),
+        ]:
+            u.panel(x, 380, 442, 218)
+            u.pic(icon, x, 325, 128, 94)
+            u.text(desc, x, 387, 21, BLUE, 402)
+            u.button(key, x, 444, 352, 65, title, "play", fill, 25)
+            # Make the whole illustrated tile respond like the labelled button.
+            u.hit(key, x, 380, 442, 218)
+        u.text(
+            "Po zakończeniu testu lub zamknięciu gry zmiany z testu znikną.",
+            512,
+            546,
+            23,
+            MILK,
+            956,
+            3,
+        )
+
+    def slide(self, key, x):
+        area = self.ui.buttons[key]
+        fraction = (x - area.left - 20) / (area.width - 40)
+        self.sound.set_level(key.split(":")[1], round(100 * fraction))
+
+    def finish_volume(self, key):
+        self.store.commit()
+        if key == "fx":
+            self.sound.effect("pop")
+
+    def audio_action(self, action, pos):
+        if action == "sample":
+            if self.sound.speaking():
+                self.sound.stop_voice()
+            elif self.sound.level("voice"):
+                self.sound.say("preview")
+            return
+        op, _, key = action.partition(":")
+        if key not in LEVELS:
+            return
+        if op == "toggle" or (op == "slider" and not pos):
+            self.sound.toggle(key)
+        elif op == "slider":
+            self.slide(action, pos[0])
+        elif op in ("plus", "minus"):
+            self.sound.set_level(
+                key, self.sound.level(key) + (5 if op == "plus" else -5)
+            )
+        self.finish_volume(key)
+
+    def audio_panel(self, u):
+        u.bg("sea")
+        u.button("@back", 108, 49, 175, 68, "Wróć", "left")
+        title = "Głośność w teście" if self.testing else "Głośność"
+        u.text(title, 512, 49, 42, MILK, 608, 4)
+        for i, (key, title) in enumerate(
+            [("voice", "Głos Tosi"), ("music", "Muzyka"), ("fx", "Efekty")]
+        ):
+            y = 151 + i * 113
+            value = self.sound.level(key)
+            u.panel(512, y, 965, 98)
+            u.text(title, 123, y - 17, 25, width=151)
+            u.text(f"{value}%", 123, y + 17, 23, BLUE)
+            u.button("minus:" + key, 247, y, 66, 66, "−", size=36)
+            u.hit("slider:" + key, 512, y, 435, 70)
+            track = u.buttons["slider:" + key].inflate(-40, 0)
+            end = track.left + round(track.width * value / 100)
+            pg.draw.rect(
+                u.screen, INK, rect(512, y, track.width + 16, 22), border_radius=11
+            )
+            pg.draw.rect(
+                u.screen, "#c9dddf", rect(512, y, track.width + 10, 16), border_radius=8
+            )
+            if value:
+                pg.draw.rect(
+                    u.screen,
+                    "#239883",
+                    (track.left - 5, y - 8, end - track.left + 10, 16),
+                    border_radius=8,
+                )
+            pg.draw.circle(u.screen, INK, (end, y), 21)
+            pg.draw.circle(u.screen, GOLD if value else WHITE, (end, y), 17)
+            u.button("plus:" + key, 777, y, 66, 66, "+", size=36)
+            u.button(
+                "toggle:" + key,
+                902,
+                y,
+                155,
+                66,
+                "Wycisz" if value else "Włącz",
+                fill=WHITE if value else MINT,
+            )
+        if not self.sound.ok:
+            u.text(
+                "Brak urządzenia audio. Możesz zapisać ustawienia.",
+                512,
+                507,
+                25,
+                MILK,
+                948,
+                3,
+            )
+        elif not self.sound.level("voice"):
+            u.text("Włącz głos Tosi, aby posłuchać próbki.", 512, 507, 25, MILK, 948, 3)
+        elif self.sound.speaking():
+            u.button("sample", 512, 505, 342, 72, "Zatrzymaj próbkę", "close", CORAL)
+        else:
+            u.button("sample", 512, 505, 342, 72, "Posłuchaj Tosi", "sound", GOLD)
+        note = (
+            "Ustawienia testu znikną po jego zakończeniu."
+            if self.testing
+            else "Muzyka przycicha, gdy Tosia mówi."
+        )
+        u.text(note, 512, 569, 21, MILK, 970, 2)
+
     def parent(self, u):
-        self.heading(u, "Dla rodzica")
+        self.heading(u, "Test rodzica" if self.testing else "Dla rodzica")
         u.button("log", 932, 46, 142, 65, "Dziennik")
+        if self.testing:
+            u.button("@end-trial", 143, 132, 239, 76, "Zakończ test", "close", CORAL)
+        else:
+            u.button("trial", 143, 132, 239, 76, "Testuj grę", "play", GOLD)
+        u.button("audio", 391, 132, 232, 76, "Głośność", "sound", MINT)
         for i, (k, title) in enumerate(
             [
-                ("music", "Muzyka"),
-                ("fx", "Efekty"),
-                ("voice", "Głos"),
                 ("still", "Mało ruchu"),
                 ("easy", "Poziom"),
                 ("rest", "Przerwa"),
             ]
         ):
-            x = 104 + 163 * i
+            x = 596 + 163 * i
             value = self.option(k)
             label = (
                 ("Łatwy" if value else "Zwykły")
@@ -671,7 +860,13 @@ class App:
         u.text(
             self.notice
             or self.store.warning
-            or (self.errors[0] if self.errors else "Kopiuj tu tylko zaufane gry."),
+            or (
+                self.errors[0]
+                if self.errors
+                else "To jest test. Zmiany znikną po jego zakończeniu."
+                if self.testing
+                else "Kopiuj tu tylko zaufane gry."
+            ),
             512,
             456,
             21,
@@ -702,6 +897,10 @@ class App:
         else:
             u.button("@back", 372, 379, 241, 74, "Graj dalej", "play", MINT)
             u.button("@home", 651, 379, 241, 74, "Mapa", "home")
+            if self.testing:
+                u.button(
+                    "@end-trial", 512, 518, 266, 70, "Zakończ test", "close", CORAL
+                )
 
     def render(self):
         self.draw()
@@ -716,6 +915,7 @@ class App:
         except (Exception, SystemExit):
             logging.exception("Zamykanie")
         self.release_game()
+        self.sound.close()
         logging.getLogger().removeHandler(self.logger)
         self.logger.close()
 

@@ -1,8 +1,10 @@
-# Wyspa Odkrywców • 1.0
+# Wyspa Odkrywców • 1.1
 
-**[Pobierz grę na Zorin OS Lite (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.0.zip)**
+**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.1.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
 
 W paczce znajdziesz trzy gry z polskim głosem, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
+
+**Masz już wersję 1.0?** Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj poniższą instalację na tym samym koncie w Zorin OS. Nie musisz odinstalowywać gry ani przenosić zapisów. Instalator zachowuje misje, ozdoby, ustawienia, własne nagrania i dodatkowe gry.
 
 ## Instalacja
 
@@ -12,6 +14,19 @@ W paczce znajdziesz trzy gry z polskim głosem, kod źródłowy i instalator. Do
 4. W menu **Gry** wybierz **Wyspa Odkrywców**. Zorin może poprosić o zatwierdzenie zaufanego skrótu na pulpicie.
 
 Instalacja albo aktualizacja może wymagać internetu do pobrania pygame-ce z PyPI i brakujących pakietów systemu. Potem gra i głos działają lokalnie, bez sieci, konta i mikrofonu. W archiwum jest kod, grafika, czcionka i dźwięk. Python i pygame-ce nie są w archiwum.
+
+## Jak przetestować grę bez zmiany osiągnięć dziecka
+
+1. Naciśnij **Ctrl+P** lub przytrzymaj kłódkę na mapie przez 3 sekundy. Jeśli trwa przygoda dziecka, gra najpierw zapisze jej stan.
+2. Wybierz **Testuj grę**. Opcja **Od początku** daje pusty port i nowe przygody. Opcja **Kopia postępów** pozwala sprawdzić aktualną planszę, np. po wybraniu **Graj dalej**.
+3. Pomarańczowa ramka oznacza test. Możesz ukończyć wszystkie misje, używać podpowiedzi, zmieniać ustawienia i przesuwać ozdoby. Gra przechowuje te zmiany tylko w pamięci. Domek i **Graj dalej** działają wewnątrz testu.
+4. Wybierz **Zakończ test** na mapie, w pauzie albo w panelu rodzica. Wrócisz do panelu z postępami dziecka. Zamknięcie całej aplikacji również kończy test.
+
+## Głos Tosi, muzyka i efekty
+
+W panelu rodzica wybierz **Głośność**. Przesuń każdy suwak palcem lub myszą albo użyj przycisków **−** i **+**. Klawisz Tab wybiera suwak, a strzałki w lewo i w prawo zmieniają głośność o 5 punktów procentowych. **Wycisz** zapamiętuje poprzedni poziom, **Włącz** go przywraca. Jeśli chcesz ustawić dźwięk dla dziecka, zrób to poza testem. Gra pamięta też wyciszenia z wersji 1.0.
+
+**Posłuchaj Tosi** odtwarza próbkę nowego polskiego głosu syntetycznego. Gdy Tosia mówi, muzyka cichnie. Na mapie dotknij wydry lub wybierz **Bajka Tosi**, aby usłyszeć historię o zagubionej gwiazdce. Drugie dotknięcie zatrzyma opowieść.
 
 ## Wymagania i problemy
 
@@ -36,13 +51,13 @@ Gra na Zorin OS Lite dla komputerów z dotykiem, myszą lub klawiaturą. Zalecan
 Poniżej podano domyślne ścieżki. Jeśli masz własne XDG_DATA_HOME lub XDG_STATE_HOME, zastępują odpowiednio ~/.local/share i ~/.local/state. W menedżerze plików Ctrl+H pokazuje ukryte katalogi.
 
 - **Dodanie gry**. W panelu rodzica kliknij **Otwórz folder**. Wklej cały rozpakowany folder nowej gry, np. `~/.local/share/wyspa-odkrywcow/games/biurko-kreta/game.json`. Kliknij **Odśwież katalog** albo uruchom grę ponownie. Szukaj w **Wszystkie gry** oraz **Mój port → Nowe przygody**. Dodawaj tylko własny lub zaufany kod. Szczegóły w DODAWANIE_GIER.md.
-- **Własny głos**. W assets/voice/teksty.json są nazwy i teksty. Umieść własny plik o tej samej nazwie, np. `pack.wav`, w `~/.local/share/wyspa-odkrywcow/voice/`. Zalecany WAV PCM 16 bitów mono, 22050 Hz. Usuń własny plik, aby przywrócić Tosię.
+- W `assets/voice/teksty.json` znajdziesz nazwy i teksty nagrań. Aby dodać **własny głos**, umieść plik o tej samej nazwie, np. `pack.wav`, w `~/.local/share/wyspa-odkrywcow/voice/`. Nagranie podstawowe zastępuje też warianty `pack-2.wav` i `pack-3.wav`, o ile nie dodasz własnych wariantów. Zalecany WAV PCM 16 bitów mono, 22050 Hz. Usuń własny plik, aby przywrócić Tosię.
 - **Kopia**. Zamknij grę. Skopiuj na pendrive cały `~/.local/state/wyspa-odkrywcow/saves/` oraz foldery games i voice z `~/.local/share/wyspa-odkrywcow/`. Przywróć je przy wyłączonej grze w tych samych lokalizacjach. Plik _port.json zawiera ustawienia, ozdoby i podsumowanie. Poprzedni stan ma rozszerzenie .bak. Przy uszkodzeniu gra próbuje go odczytać, a wadliwy plik zachowuje jako .damaged.
 - **Aktualizacja**. Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj ponownie `bash install.sh`. Program jest wymieniany osobno. Nie umieszczaj własnych gier w program/current.
 - **Usunięcie**. W rozpakowanym folderze wykonaj `bash uninstall.sh`. Gry rodzica, głos, dziennik i zapisy pozostają.
 
 ## Minuta na sprawdzenie dotyku na Samsungu
 
-Dotknij targu i przeciągnij jedno jabłko do koszyka. Powinno pojawić się tylko jedno. Dołóż następne dwoma pojedynczymi dotknięciami. Sprawdź od razu mysz. Wróć domkiem i wybierz „Graj dalej”. Sprawdź dźwięk i przyciski przy brzegach ekranu, także po F11. W poczcie przeprowadź łódkę przez zakręt. Po przełączeniu na pulpit gra powinna być wstrzymana.
+Wybierz **Ctrl+P → Testuj grę → Od początku**. Dotknij targu i przeciągnij jedno jabłko do koszyka. Powinno pojawić się tylko jedno. Dołóż następne dwoma pojedynczymi dotknięciami. Sprawdź od razu mysz. Wróć domkiem i wybierz „Graj dalej”. Sprawdź dźwięk i przyciski przy brzegach ekranu, także po F11. W poczcie przeprowadź łódkę przez zakręt. Po przełączeniu na pulpit gra powinna być wstrzymana. Wybierz **Zakończ test**.
 
 Projekt zbudowano na Debianie 13 x86-64, Pythonie 3.12 i pygame-ce 2.5.6. Testy SDL używały symulowanych zdarzeń i ekranów. Nie sprawdzono fizycznego Samsunga, sterownika dotyku, głośników ani czasu zabawy z dzieckiem.

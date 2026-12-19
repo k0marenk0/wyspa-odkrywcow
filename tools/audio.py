@@ -1,45 +1,16 @@
-"""Rebuild WAV assets with espeakng-loader 0.2.4. No generator needed to play."""
+"""Odtwarza muzykę i efekty. Do nagrań Tosi służy tools/lektor.py."""
 
 import array
-import ctypes as C
-import json
 import math
 import wave
-from pathlib import Path
 
-import espeakng_loader as loader
-
-voice = json.loads(Path("assets/voice/teksty.json").read_text("utf8"))
-lib = loader.load_library()
-rate = lib.espeak_Initialize(2, 0, str(Path(loader.get_data_path()).parent).encode(), 0)
-assert rate > 0 and lib.espeak_SetVoiceByName(b"pl+f3") == 0
-lib.espeak_SetParameter(1, 144, 0)
-lib.espeak_SetParameter(2, 89, 0)
-lib.espeak_SetParameter(3, 53, 0)
-
-
-@C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_int, C.c_void_p)
-def samples(ptr, count, events):
-    if ptr and count:
-        buf.extend(C.string_at(ptr, count * 2))
-    return 0
-
-
-lib.espeak_SetSynthCallback(samples)
+rate = 22050
 
 
 def write(name, data):
     with wave.open("assets/" + name + ".wav", "wb") as f:
         f.setparams((1, 2, rate, 0, "NONE", ""))
         f.writeframes(data)
-
-
-for name, phrase in voice.items():
-    buf = bytearray()
-    b = phrase.encode("utf8")
-    assert not lib.espeak_Synth(b, len(b) + 1, 0, 1, 0, 1, None, None)
-    assert len(buf) > rate
-    write("voice/" + name, buf)
 
 
 def tune(name, notes, duration, vol):

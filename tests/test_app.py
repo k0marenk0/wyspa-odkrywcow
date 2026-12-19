@@ -129,9 +129,11 @@ class Integration(unittest.TestCase):
         self.key(pg.K_p, pg.KMOD_CTRL)
         self.assertEqual(a.screen, "parent")
         for k in (
-            "fx",
-            "voice",
-            "music",
+            "audio",
+            "toggle:fx",
+            "toggle:voice",
+            "toggle:music",
+            "@back",
             "still",
             "easy",
             "rest",
@@ -145,6 +147,179 @@ class Integration(unittest.TestCase):
         ):
             self.activate(k)
         self.assertEqual(a.screen, "map")
+
+    def files(self):
+        return {p.name: p.read_bytes() for p in self.app.player.saves.iterdir()}
+
+    def test_parent_trials_preserve_saves(self):
+        a = self.app
+        self.mouse("@start:targ")
+        self.mouse("v1")
+        self.mouse("tray")
+        self.mouse("@help")
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        a.player.decor["poczta"] = [205, 256]
+        a.player.stats["poczta"] = dict(done=["1", "2", "3"], help=2)
+        a.player.commit()
+        a.playtime = 42
+        original = self.files()
+        for copy in (True, False):
+            self.mouse("trial", True)
+            self.mouse("trial-copy" if copy else "trial-new", True)
+            self.assertTrue(a.testing)
+            self.assertEqual(a.playtime, 0)
+            self.assertEqual("poczta" in a.store.decor, copy)
+            self.assertEqual("@start:targ#last" in a.ui.buttons, copy)
+            self.mouse("@start:targ#last" if copy else "@start:targ")
+            self.assertEqual(a.game.items, [1] if copy else [])
+            self.assertEqual(a.stats()["help"], 1 if copy else 0)
+            self.mouse("@help")
+            self.mouse("v1")
+            self.mouse("tray")
+            self.mouse("@home")
+            self.mouse("@start:targ#last")
+            self.assertEqual(a.game.items, [1, 1] if copy else [1])
+            self.mouse("@home")
+            self.mouse("@start:latarnia")
+            for _ in range(120):
+                if "@again" in a.ui.buttons:
+                    break
+                self.mouse(a.ui.cues[0])
+                a.update(0.1)
+                a.draw()
+            self.assertEqual(len(a.stats()["done"]), 3)
+            self.mouse("@port")
+            self.assertIn("latarnia", a.store.decor)
+            self.mouse("decor:poczta" if copy else "decor:latarnia")
+            self.mouse("place")
+            self.key(pg.K_p, pg.KMOD_CTRL)
+            self.mouse("still")
+            self.mouse("audio")
+            self.mouse("toggle:voice")
+            self.key(pg.K_ESCAPE)
+            self.assertFalse(a.option("voice"))
+            self.assertNotIn("trial", a.ui.buttons)
+            self.assertEqual(self.files(), original)
+            if copy:
+                self.mouse("@home")
+                self.mouse("@start:targ")
+                self.key(pg.K_ESCAPE)
+            self.mouse("@end-trial")
+            self.assertFalse(a.testing)
+            self.assertEqual(a.screen, "parent")
+            self.assertEqual(a.playtime, 42)
+            self.assertTrue(a.option("voice"))
+            self.assertFalse(a.option("still"))
+            self.assertEqual(a.player.decor, {"poczta": [205, 256]})
+            self.assertEqual(a.player.stats["targ"]["help"], 1)
+            a.save()
+            self.assertEqual(self.files(), original)
+        self.mouse("@home")
+        self.mouse("@start:targ#last")
+        self.assertEqual(a.game.items, [1])
+
+    def test_exit_mid_trial_and_bad_copy(self):
+        a = self.app
+        self.mouse("@start:targ")
+        self.mouse("v1")
+        self.mouse("tray")
+        self.mouse("@home")
+        (a.store.saves / "targ.json").write_text("{")
+        original = self.files()
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        self.activate("trial")
+        self.activate("trial-copy")
+        self.mouse("@start:targ#last")
+        self.assertEqual(a.game.items, [1])  # backup
+        self.mouse("@help")
+        self.mouse("@home")
+        self.mouse("@end-trial")
+        self.mouse("trial")
+        self.mouse("trial-new")
+        self.mouse("@start:latarnia")
+        self.mouse("t20")
+        self.mouse("next")
+        a.event(pg.event.Event(pg.QUIT))
+        a.close()
+        self.app = a = App((1024, 768))
+        self.assertFalse(a.testing)
+        self.assertEqual(self.files(), original)
+        self.assertNotIn("latarnia", a.store.stats)
+        self.assertIn("@start:targ#last", a.ui.buttons)
+
+    def test_volume_and_preview(self):
+        a = self.app
+        a.store.options.update(voice=False, music=True, fx=True)
+        a.close()
+        self.app = a = App((1024, 768))
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        self.mouse("audio")
+        s = a.sound
+        self.assertEqual(s.level("voice"), 0)
+        self.assertNotIn("sample", a.ui.buttons)
+        self.mouse("toggle:voice")
+        self.mouse("slider:voice", True)
+        self.assertEqual(s.level("voice"), 50)
+        self.mouse("sample")
+        self.assertTrue(s.speaking())
+        self.assertAlmostEqual(s.voice.get_volume(), 0.5, delta=0.01)
+        a.update(0.15)
+        self.assertAlmostEqual(s.music.get_volume(), 0.16, delta=0.01)
+        self.mouse("sample")
+        self.assertFalse(s.speaking())
+        for _ in range(8):
+            a.update(0.1)
+        self.assertAlmostEqual(s.music.get_volume(), 0.50, delta=0.01)
+        box = a.ui.buttons["slider:music"]
+        y = box.centery + 84
+        a.pointer(2, pg.FINGERDOWN, (box.centerx, y))
+        a.pointer(2, pg.FINGERMOTION, (box.right + 30, y))
+        self.assertEqual(s.level("music"), 100)
+        a.pointer(2, pg.FINGERUP, (box.left - 10, y))
+        self.assertEqual(s.level("music"), 0)
+        self.assertFalse(s.music.get_busy())
+        self.mouse("toggle:music")
+        self.assertEqual(s.level("music"), 100)
+        self.mouse("minus:fx")
+        self.assertAlmostEqual(s.fx.get_volume(), 0.6, delta=0.01)
+        self.mouse("toggle:fx")
+        a.ui.focus = "slider:voice"
+        self.key(pg.K_RIGHT)
+        a.close()
+        self.app = a = App((1024, 768))
+        self.assertEqual(a.sound.level("voice"), 55)
+        self.assertEqual(a.sound.level("music"), 100)
+        self.assertEqual(a.sound.level("fx"), 0)
+        a.sound.toggle("fx")
+        self.assertEqual(a.sound.level("fx"), 60)
+
+    def test_market_voice(self):
+        a = self.app
+        self.mouse("@story", True)
+        self.assertTrue(a.sound.speaking("story"))
+        self.activate("@story")
+        self.assertFalse(a.sound.speaking())
+        self.mouse("@story")
+        self.mouse("@start:targ")
+        self.assertTrue(a.sound.speaking("pack"))
+        clip = a.sound.voice.get_sound()
+        self.mouse("v1")
+        self.assertEqual(a.sound.pending[1], "place")
+        self.mouse("tray")
+        self.assertIsNone(a.sound.pending)
+        self.assertIs(clip, a.sound.voice.get_sound())
+        self.mouse("v1")
+        self.mouse("@say")
+        self.assertIsNone(a.sound.pending)
+        self.assertIsNot(clip, a.sound.voice.get_sound())
+        self.mouse("@home")
+        folder = a.store.data / "voice"
+        shutil.copyfile(ROOT / "assets/voice/preview.wav", folder / "pack.wav")
+        a.sound.say("pack-2")
+        self.assertAlmostEqual(
+            a.sound.voice.get_sound().get_length(),
+            pg.mixer.Sound(str(folder / "pack.wav")).get_length(),
+        )
 
     def test_all_quests(self):
         a = self.app
@@ -255,11 +430,26 @@ class Integration(unittest.TestCase):
         a.close()
         self.app = a = App((1024, 600))
         a.sound.ok = False
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        self.mouse("audio")
+        self.assertNotIn("sample", a.ui.buttons)
+        self.mouse("minus:voice")
+        self.assertEqual(a.sound.level("voice"), 85)
+        self.mouse("@back")
+        self.mouse("@home")
+        self.assertNotIn("@story", a.ui.buttons)
         self.mouse("@start:poczta")
         self.mouse("@say")
         self.assertTrue(a.ui.cues)
-        for path in (ROOT / "assets/voice").glob("*.wav"):
+
+    def test_voice_library(self):
+        folder = ROOT / "assets/voice"
+        script = json.loads((folder / "teksty.json").read_text("utf8"))
+        self.assertEqual(set(script), {p.stem for p in folder.glob("*.wav")})
+        for key in script:
+            path = folder / (key + ".wav")
             with wave.open(str(path)) as clip:
+                self.assertEqual(clip.getparams()[:3], (1, 2, 22050))
                 self.assertGreater(clip.getnframes(), clip.getframerate() * 0.5)
 
     def test_drag_break_and_lock(self):

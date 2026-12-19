@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 import uuid
+from copy import deepcopy
 from pathlib import Path
 
 import pygame as pg
@@ -123,6 +124,21 @@ def atomic(path, content):
     os.replace(tmp.name, path)
 
 
+def decode_state(raw):
+    data = json.loads(raw)
+    if data["format"] != 1 or not isinstance(data["state"], dict):
+        raise ValueError("Format")
+    return data["state"]
+
+
+def encode_state(obj):
+    if not isinstance(obj, dict):
+        raise TypeError("Stan gry musi być słownikiem")
+    return json.dumps(
+        dict(format=1, state=obj), ensure_ascii=False, allow_nan=False
+    ).encode()
+
+
 class Store:
     def __init__(self):
         self.data = xdg("DATA", ".local/share")
@@ -147,7 +163,10 @@ class Store:
             if not isinstance(d.get(k), dict):
                 raise ValueError(k)
         for obj in d["stats"].values():
-            if not isinstance(obj.get("done"), list) or type(obj.get("help")) is not int:
+            if (
+                not isinstance(obj.get("done"), list)
+                or type(obj.get("help")) is not int
+            ):
                 raise ValueError("stats")
         for pos in d["decor"].values():
             if (
@@ -170,10 +189,7 @@ class Store:
             if path.exists():
                 try:
                     raw = path.read_bytes()
-                    data = json.loads(raw)
-                    if data["format"] != 1 or not isinstance(data["state"], dict):
-                        raise ValueError("Format")
-                    result = restore(data["state"])
+                    result = restore(decode_state(raw))
                     self.good[key] = raw
                     return result
                 except Exception:
@@ -189,11 +205,7 @@ class Store:
     def write(self, key, obj):
         if key != "_port" and not ID.fullmatch(key):
             raise ValueError(key)
-        if not isinstance(obj, dict):
-            raise TypeError("Stan gry musi być słownikiem")
-        raw = json.dumps(
-            dict(format=1, state=obj), ensure_ascii=False, allow_nan=False
-        ).encode()
+        raw = encode_state(obj)
         try:
             if raw != self.good.get(key):
                 atomic(self.saves / (key + ".bak"), self.good.get(key, raw))
@@ -205,3 +217,53 @@ class Store:
 
     def commit(self):
         self.write("_port", self.profile)
+
+
+class TrialStore:
+    """A disposable session. It never has a write path to the player's saves."""
+
+    def __init__(self, source, catalog, copy_progress):
+        # The catalog, parent's WAV files and technical log remain shared.
+        self.games, self.data, self.log = source.games, source.data, source.log
+        self.warning = ""
+        self.profile = (
+            deepcopy(source.profile)
+            if copy_progress
+            else dict(stats={}, decor={}, options=source.options.copy())
+        )
+        self.options = self.profile["options"]
+        self.stats = self.profile["stats"]
+        self.decor = self.profile["decor"]
+        self._states = {}
+        if copy_progress:
+            # Snapshot bytes, including fallbacks, without importing add-ons or
+            # running the recovery path that writes .damaged on the real disk.
+            for key in catalog:
+                if not ID.fullmatch(key):
+                    raise ValueError(key)
+                for suffix in (".json", ".bak"):
+                    try:
+                        data = (source.saves / (key + suffix)).read_bytes()
+                    except FileNotFoundError:
+                        continue
+                    except OSError:
+                        logging.exception("Kopia do testu %s", key)
+                        self.warning = "Nie udało się skopiować zapisu do testu"
+                    else:
+                        self._states.setdefault(key, []).append(data)
+
+    def read(self, key, restore=lambda obj: obj):
+        for raw in self._states.get(key, ()):
+            try:
+                return restore(decode_state(raw))
+            except Exception:
+                logging.exception("Odczyt kopii w teście %s", key)
+                self.warning = "Sprawdź zapis w panelu rodzica"
+        return None
+
+    def write(self, key, obj):
+        self._states[key] = [encode_state(obj)]
+
+    def commit(self):
+        # The in-memory profile is already current. Never flush to disk.
+        pass

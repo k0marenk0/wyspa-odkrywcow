@@ -87,18 +87,35 @@ class Game:
     def prompt(self):
         stage = self.order + 1
         if self.step == 3:
-            return ("Prowiant na pokładzie!", "packed", stage)
+            return (
+                "Prowiant na pokładzie!",
+                ("packed", "packed-2", "packed-3")[self.order],
+                stage,
+            )
         if self.chosen:
             return ("Połóż na kropkach", "place", stage)
         if self.diff < 0:
             return ("Zdejmij ostatnią rzecz", self.tip(), stage)
         if not self.diff:
-            return ("Zgadza się! Potwierdź", "ready", stage)
+            return (
+                "Zgadza się! Potwierdź",
+                ("ready", "ready-2", "ready-3")[self.step],
+                stage,
+            )
         return [
-            ("Włóż owoce do koszyka", "pack"),
+            ("Włóż owoce do koszyka", ("pack", "pack-2", "pack-3")[self.order]),
             ("Wyrównaj szalki wagi", "weigh"),
             (f"Zapłać {self.goals[2]} zł", "zl" + str(self.goals[2])),
         ][self.step] + (stage,)
+
+    def prompt_delay(self, previous):
+        # Don't interrupt a sentence on every tap or repeat the price after
+        # every coin. The speaker button always gives the current instruction.
+        if self.chosen:
+            return 1.25
+        if previous[1] == "place" and self.step < 3 and self.diff > 0:
+            return None
+        return 0
 
     def tip(self):
         if self.step == 3:

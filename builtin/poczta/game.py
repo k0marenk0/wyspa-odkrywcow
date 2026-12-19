@@ -98,8 +98,16 @@ class Game:
         if self.phase == "word":
             return "Ułóż słowo " + self.name.upper(), self.name, self.level + 1
         if self.phase == "end":
-            return "List dostarczony!", "letter", self.level + 1
-        return "Zawieź list do zwierzątka", "river", self.level + 1
+            return (
+                "List dostarczony!",
+                ("letter", "letter-2", "letter-3")[self.level],
+                self.level + 1,
+            )
+        return (
+            "Zawieź list do zwierzątka",
+            ("river", "river-2", "river-3")[self.level],
+            self.level + 1,
+        )
 
     def tip(self):
         return "sail" if self.phase == "sail" else "tip"

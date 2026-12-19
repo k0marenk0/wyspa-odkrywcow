@@ -52,6 +52,10 @@ Zapisuj w UTF-8. ID to małe litery a–z, cyfry i łączniki, od litery, do 63 
 
 Opcjonalne metody to `tip()` zwracające nazwę nagrania, `drag(source, dest)` po upuszczeniu, `track(source, dest)` podczas prowadzenia (True gdy obsłużone) i `direction(dx, dy)` dla sterowania kierunkiem bez aktywnego wyboru (True gdy obsłużone). Zawsze zapewnij alternatywę dla przeciągania.
 
+Od wersji 1.1 opcjonalne `prompt_delay(previous)` otrzymuje poprzednią trójkę z `prompt()`. Zwróć 0, by od razu odtworzyć nową kwestię, liczbę sekund, by dać czas na ruch i poczekać na koniec wypowiedzi, albo None, by pominąć automatyczne powtórzenie. Głośnik pozwala powtórzyć polecenie od razu.
+
+W **Ctrl+P → Testuj grę** sprawdź start od początku i kopię postępów. Silnik przechowuje zapisy testowe, statystyki, nagrody i ustawienia w pamięci. Używaj wyłącznie powyższego kontraktu i metod ctx do zapisywania postępów. Katalog dodatków, nagrania rodzica i dziennik są wspólne. Tryb testowy nie izoluje kodu dodatku od systemu.
+
 - `u.bg("sea")`, `u.pic(obraz, x, y, szerokość, wysokość)`, `u.text("Kot", x, y, 26)`, `u.panel(x, y, w, h)` używają środka. `u.screen` jest powierzchnią 1024×600, `u.t` czasem animacji zerowanym przy ograniczeniu ruchu.
 - `u.button("list", 512, 310, 184, 96, "List", "letter")` tworzy przycisk. `u.hit("pole", x, y, w, h)` rejestruje własny obrazek. `u.hint("list", "pole")` wskazuje gest, jeden argument wskazuje kliknięcie. Wielkość co najmniej 64×64. Unikaj nakładania. Ikony wspólne w assets można wskazać nazwą albo przekazać własną powierzchnię.
 - `ctx.option("still")` i `ctx.option("easy")` zwracają ustawienia. `ctx.say("kret-start")` szuka WAV w voice rodzica, assets/voice gry i assets/voice programu. Nadaj nagraniom unikalny prefiks. Po zmianie prompt silnik wypowiada nowe polecenie. Przycisk głośnika powtarza je.
