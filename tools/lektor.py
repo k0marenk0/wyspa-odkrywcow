@@ -76,6 +76,30 @@ def render(voice, key, text):
         stdout=subprocess.PIPE,
         check=True,
     ).stdout
+    if key.startswith("en") and key[2:].isdigit():
+        pcm = subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-f",
+                "s16le",
+                "-ar",
+                str(RATE),
+                "-ac",
+                "1",
+                "-i",
+                "pipe:0",
+                "-af",
+                "atempo=0.90,apad=pad_dur=0.30",
+                "-f",
+                "s16le",
+                "pipe:1",
+            ],
+            input=pcm,
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout
     with wave.open(str(DEST / (key + ".wav")), "wb") as file:
         file.setparams((1, 2, RATE, 0, "NONE", ""))
         file.writeframes(pcm)
@@ -89,5 +113,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     lines = json.loads((DEST / "teksty.json").read_text("utf8"))
     model = PiperVoice.load(args.model)
+    english = args.model.name.startswith("en_")
     for key in args.lines or lines:
+        if english != (key.startswith("en") and key[2:].isdigit()):
+            continue
         render(model, key, lines[key])

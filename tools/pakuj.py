@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parents[1]
-out = root.parent / "Wyspa-Odkrywcow-1.1.zip"
+out = root.parent / "Wyspa-Odkrywcow-1.2.zip"
 files = [
     root / name
     for name in (
@@ -30,6 +30,9 @@ for part in (
     "tests",
     "core",
     "builtin/targ",
+    "builtin/sklep",
+    "builtin/paint",
+    "builtin/english",
     "builtin/poczta",
     "builtin/latarnia",
 ):
@@ -54,6 +57,6 @@ with ZipFile(out) as archive:
             p.endswith("/game.json") and p.startswith("Wyspa/builtin/")
             for p in archive.namelist()
         )
-        == 3
+        == 6
     )
 print(out)

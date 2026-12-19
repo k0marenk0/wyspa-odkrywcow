@@ -68,11 +68,13 @@ class Game:
                     if value not in list(allowed):
                         raise ValueError("Przewody")
                     row[x] = value
-        self.lit = trace(self.board)[1]
+        self.power = bool((state or {}).get("power", True))
+        self.failed = False
+        self.lit = trace(self.board)[1] and (self.level < 9 or self.power)
         self.timer = 0
 
     def save(self):
-        return dict(version=1, level=self.level, board=self.board)
+        return dict(version=1, level=self.level, board=self.board, power=self.power)
 
     def update(self, dt):
         if self.lit:
@@ -81,16 +83,16 @@ class Game:
     def prompt(self):
         if self.lit:
             return (
-                ("Latarnia świeci!", "shine", 3)
-                if self.level == len(self.levels) - 1
-                else (
-                    "Żarówka świeci!",
-                    "bonus"
-                    if self.level == 8
-                    else ("light", "light-2", "light-3")[self.level % 3],
-                    min(3, self.level // 3 + 1),
-                )
+                "Obwód zamknięty! Latarnia świeci!",
+                "closed",
+                min(3, self.level // 3 + 1),
             )
+        if self.level >= 9:
+            if self.power:
+                return "Najpierw wyłącz zasilanie", "fix" if self.failed else "off", 3
+            if trace(self.board)[1]:
+                return "Włącz zasilanie i sprawdź", "on", 3
+            return "Połącz przewody bez zasilania", "work", 3
         return [
             ("Wstaw przewód w przerwę", "wire", 1),
             ("Obracaj zakręty", "turn", 2),
@@ -98,6 +100,8 @@ class Game:
         ][min(2, self.level // 3)]
 
     def tip(self):
+        if self.level >= 9 and (self.power or trace(self.board)[1]):
+            return self.prompt()[1]
         path, _, (x, y) = trace(self.board)
         if 0 <= x < 5 and 0 <= y < 3:
             t = self.board[y][x]
@@ -108,23 +112,44 @@ class Game:
         if self.lit:
             if k == "next" and self.level < len(self.levels) - 1:
                 self.level += 1
+                self.power = True
+                self.failed = False
                 self.lit = False
                 self.timer = 0
                 self.board = [list(row) for row in self.levels[self.level]]
                 self.ctx.checkpoint()
             return
-        if k.startswith("t"):
+        if self.level >= 9 and k == "power":
+            self.power = not self.power
+            if self.power:
+                if trace(self.board)[1]:
+                    self.success()
+                else:
+                    self.failed = True
+                    self.ctx.miss("fix", "Przerwa podczas testu")
+            self.ctx.checkpoint()
+            return
+        if k.startswith("t") and not (self.level >= 9 and self.power):
             x, y = int(k[1]), int(k[2])
             old = trace(self.board)[0]
             move(self.board, x, y)
-            path, self.lit, _ = trace(self.board)
-            if self.lit:
-                if self.level % 3 == 2:
-                    self.ctx.complete(self.level // 3 + 1, self.level in (8, 14))
-                else:
-                    self.ctx.checkpoint()
-            elif len(path) <= len(old):
-                self.ctx.miss(self.tip())
+            path, connected, _ = trace(self.board)
+            if connected and self.level < 9:
+                self.success()
+            elif len(path) > len(old):
+                self.ctx.app.progress()
+            elif len(path) < len(old):
+                self.ctx.miss(self.tip(), "Przerwanie połączenia")
+            else:
+                self.ctx.assist()
+
+    def success(self):
+        self.ctx.result(True)
+        self.lit = True
+        if self.level % 3 == 2:
+            self.ctx.complete(self.level // 3 + 1, self.level in (8, 14))
+        else:
+            self.ctx.checkpoint()
 
     def draw(self, u):
         u.bg("night")
@@ -143,7 +168,8 @@ class Game:
                 u.pic("boat", x, 347 + 9 * math.sin(u.t * 2 + i), 133)
             reward(u, "Łódki bezpiecznie wróciły do portu!", True)
             return
-        path, closed, stop = trace(self.board)
+        path, connected, stop = trace(self.board)
+        closed = self.lit
         u.panel(412, 306, 762, 376, "#304d69", 30, "#13283d")
         for y in (0, 2):
             a, b = point(0, y)
@@ -162,7 +188,9 @@ class Game:
                     for dx in (-20, 20):
                         pg.draw.circle(u.screen, "#426281", (a + dx, b), 7)
                     continue
-                movable = t in MOVES and not closed
+                movable = (
+                    t in MOVES and not closed and (self.level < 9 or not self.power)
+                )
                 if movable:
                     u.hit(key(x, y), a, b, 111, 113)
                 u.panel(a, b, 116, 117, "#b5e7ee" if movable else "#55758f", 15, INK, 2)
@@ -214,6 +242,8 @@ class Game:
                     u.panel(a, b + 28, 44, 21, "#a4c5d8", 7, INK, 0)
                 elif movable and t.isdigit():
                     u.pic("undo", a + 35, b - 36, 33)
+        if closed:
+            pg.draw.polygon(u.screen, "#fff198", [(902, 254), (797, 140), (1003, 140)])
         u.pic("tower" if closed else "dark", 902, 310, 196)
         for i in range(3):
             u.pic(
@@ -235,6 +265,28 @@ class Game:
             )
             u.hint("next")
         else:
+            if self.level >= 9:
+                u.button(
+                    "power",
+                    886,
+                    547,
+                    236,
+                    71,
+                    "Wyłącz prąd" if self.power else "Włącz test",
+                    fill=CORAL if self.power else MINT,
+                )
+                if self.power or connected:
+                    u.hint("power")
+                    u.text(
+                        "Blokada przewodów" if self.power else "Gotowe do testu",
+                        410,
+                        550,
+                        28,
+                        MILK,
+                        467,
+                        3,
+                    )
+                    return
             u.text("Sprawdzony odcinek", 513, 551, 24, MILK, 410, 3)
             pg.draw.circle(u.screen, MINT, (372, 550), 15)
             u.pic("check", 372, 550, 25)

@@ -14,8 +14,8 @@ from urllib.request import urlopen
 from .data import ROOT
 
 BASE = "https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/"
-BUILD = 2
-VERSION = "1.1"
+BUILD = 3
+VERSION = "1.2"
 
 
 def fetch(name, limit):

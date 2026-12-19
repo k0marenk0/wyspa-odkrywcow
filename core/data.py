@@ -233,9 +233,7 @@ class TrialStore:
                 stats={},
                 decor={},
                 options={
-                    k: v
-                    for k, v in source.options.items()
-                    if not k.startswith("intro_")
+                    k: v for k, v in source.options.items() if not k.startswith("intro")
                 },
             )
         )

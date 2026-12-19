@@ -1,0 +1,20 @@
+{
+  "id": "paint",
+  "title": "Malowanki",
+  "version": "1.0.0",
+  "api_version": 1,
+  "entry": "game.py",
+  "cover": "assets/cover.png",
+  "age_min": 6,
+  "category": "Sztuka",
+  "skills": [
+    "rysowanie",
+    "kolory"
+  ],
+  "controls": [
+    "touch",
+    "mouse",
+    "keyboard"
+  ],
+  "duration_minutes": 5
+}

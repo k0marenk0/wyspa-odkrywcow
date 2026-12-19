@@ -25,9 +25,9 @@ STORIES = {
         "Światełko w ciemności",
         "night",
         "tower",
-        "Mała łódka szuka portu, a latarnia zgasła!",
+        "Prąd potrzebuje drogi od baterii przez żarówkę i z powrotem.",
         "Dotknij niebieskich pól i połącz przewody.",
-        "Światło wskaże łódce drogę do domu.",
+        "Baw się na ekranie. Nie dotykaj prawdziwych przewodów.",
     ),
 }
 TOTAL = {"targ": 6, "poczta": 6, "latarnia": 5}

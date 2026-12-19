@@ -79,7 +79,9 @@ class Integration(unittest.TestCase):
         for key in ("targ", "poczta", "latarnia"):
             a.action("@start:" + key)
             self.assertEqual(a.screen, "intro")
-            self.assertTrue(a.sound.speaking("intro-" + key))
+            self.assertTrue(
+                a.sound.speaking("circuit" if key == "latarnia" else "intro-" + key)
+            )
             self.mouse("begin")
             self.mouse("@home")
             a.action("@start:" + key)
@@ -116,7 +118,7 @@ class Integration(unittest.TestCase):
             a.draw()
             self.assertEqual(a.updater.state, "latest")
         with patch.object(
-            updates, "fetch", return_value=b'{"version":"1.2","build":3,"sha256":"abc"}'
+            updates, "fetch", return_value=b'{"version":"1.3","build":4,"sha256":"abc"}'
         ):
             self.mouse("check")
             if a.updater.job:
@@ -134,6 +136,109 @@ class Integration(unittest.TestCase):
             self.assertIn("restart", a.ui.buttons)
         self.mouse("restart")
         self.assertTrue(a.restart)
+
+    # New adventures.
+    def test_new_campaigns(self):
+        a = self.app
+        for key in ["english", "sklep"]:
+            self.mouse("@list")
+            self.mouse("@start:" + key)
+            for _ in range(350):
+                self.assertEqual(a.screen, "game")
+                if "@again" in a.ui.buttons:
+                    break
+                self.assertTrue(a.ui.cues, a.game.save())
+                self.mouse(a.ui.cues[0])
+            self.assertIn("@again", a.ui.buttons)
+            self.assertIn(key, a.store.decor)
+            self.mouse("@home")
+        self.assertTrue(a.store.profile["journal"])
+
+    def test_drawing_and_fill(self):
+        a = self.app
+        self.mouse("@list")
+        self.mouse("@start:paint")
+        self.mouse("blank")
+        for kind in range(4):
+            self.mouse("t:" + str(kind))
+            a.pointer(2, pg.FINGERDOWN, (101, 260))
+            a.pointer(2, pg.FINGERMOTION, (134, 308))
+            a.pointer(2, pg.FINGERUP, (174, 338))
+            self.assertTrue(a.game.history)
+            self.mouse("undo")
+        self.mouse("menu")
+        self.mouse("list")
+        self.mouse("page0")
+        original = pg.image.tobytes(a.game.paper, "RGB")
+        self.mouse("canvas")
+        changed = pg.image.tobytes(a.game.paper, "RGB")
+        self.assertNotEqual(original, changed)
+        self.mouse("@home")
+        self.mouse("@list")
+        self.mouse("@start:paint")
+        self.mouse("list")
+        self.mouse("page0")
+        self.assertEqual(changed, pg.image.tobytes(a.game.paper, "RGB"))
+        self.mouse("undo")
+        self.assertEqual(original, pg.image.tobytes(a.game.paper, "RGB"))
+        self.assertNotIn("journal", a.store.profile)
+
+    def test_delayed_help_and_pin(self):
+        a = self.app
+        self.mouse("@list")
+        self.mouse("@start:english")
+        a.sound.stop_voice()
+        a.update(11)
+        self.assertEqual(a.hint_stage, 0)
+        a.update(2)
+        self.assertEqual(a.hint_stage, 1)
+        self.assertFalse(a.sound.speaking())
+        a.update(7)
+        self.assertEqual(a.hint_stage, 2)
+        self.assertTrue(a.sound.speaking("en0"))
+        a.sound.stop_voice()
+        a.update(33)
+        self.assertFalse(a.sound.speaking())
+        self.mouse(
+            next(k for k in a.ui.buttons if k.startswith("pick") and k != a.ui.cues[0])
+        )
+        self.mouse(a.ui.cues[0])
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        self.mouse("report")
+        for _ in range(2):
+            for k in "2468":
+                self.mouse(k)
+            self.mouse("enter")
+        self.assertEqual(a.screen, "journal")
+        row = next(iter(a.store.profile["journal"].values()))
+        self.assertEqual(
+            (row["solo"], row["attempts"], row["wrong"], row["help"]), (0, 2, 1, 1)
+        )
+        a.update(61)
+        self.assertEqual(a.screen, "parent")
+        a.draw()
+        self.mouse("report")
+        for k in "1111":
+            self.mouse(k)
+        self.mouse("enter")
+        self.assertEqual(a.screen, "pin")
+
+    def test_locked_circuit(self):
+        a = self.app
+        self.mouse("@start:latarnia")
+        a.game.level = 8
+        a.game.lit = True
+        a.action("next")
+        self.assertFalse(any(k.startswith("t") for k in a.ui.buttons))
+        self.mouse("power")
+        self.mouse("power")
+        self.assertFalse(a.game.lit)
+        self.mouse("power")
+        while a.ui.cues[0] != "power":
+            self.mouse(a.ui.cues[0])
+        self.assertFalse(a.game.lit)
+        self.mouse("power")
+        self.assertTrue(a.game.lit)
 
     def test_resolutions(self):
         a = self.app
@@ -183,7 +288,7 @@ class Integration(unittest.TestCase):
     def test_keyboard_menu(self):
         self.activate("@list")
         a = self.app
-        self.assertEqual(len(a.ui.buttons), 4)
+        self.assertEqual(len(a.ui.buttons), 7)
         self.key(pg.K_RIGHT)
         self.key(pg.K_DOWN)
         self.activate("@start:targ")
@@ -370,7 +475,7 @@ class Integration(unittest.TestCase):
         self.assertTrue(a.sound.speaking("pack"))
         clip = a.sound.voice.get_sound()
         self.mouse("v1")
-        self.assertEqual(a.sound.pending[1], "place")
+        self.assertIsNone(a.sound.pending)
         self.mouse("tray")
         self.assertIsNone(a.sound.pending)
         self.assertIs(clip, a.sound.voice.get_sound())
@@ -453,7 +558,7 @@ class Integration(unittest.TestCase):
         )
         a.action("@parent")
         a.action("refresh")
-        self.assertEqual(len(a.catalog), 4)
+        self.assertEqual(len(a.catalog), 7)
         a.action("@home")
         self.mouse("@port")
         self.mouse("@new")

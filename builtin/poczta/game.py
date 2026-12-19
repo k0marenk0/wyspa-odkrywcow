@@ -141,6 +141,8 @@ class Game:
                     x, y = position(self.pos)
                     self.xy = (x + (tx - x) * 0.35, y + (ty - y) * 0.35)
             else:
+                if len(route(self.data, new)) < len(route(self.data, self.pos)):
+                    self.ctx.app.progress()
                 self.pos = new
                 self.wait = 0.26
                 if new != self.target and new in [
@@ -155,6 +157,7 @@ class Game:
             else dest
         )
         if self.pos == self.target and not self.wait:
+            self.ctx.result(True)
             self.phase = "end"
             self.ctx.complete(
                 self.name if self.level < 3 else self.name + "-2", self.level in (2, 5)
@@ -194,12 +197,13 @@ class Game:
             return
         if self.phase == "word":
             if k == self.data["parts"][self.count]:
+                self.ctx.result(True)
                 self.count += 1
                 if self.count == 2:
                     self.phase = "sail"
                 self.ctx.checkpoint()
             else:
-                self.ctx.miss()
+                self.ctx.miss("tip", "Wybrano " + k)
                 self.bump = 0.6
             return
         if self.pos == self.target:

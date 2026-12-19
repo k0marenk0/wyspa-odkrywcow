@@ -154,7 +154,10 @@ class Game:
                 self.items.append(self.chosen)
                 self.chosen = None
                 if self.diff < 0:
+                    self.ctx.miss("remove", f"Suma {sum(self.items)}")
                     self.attempts += 1
+                else:
+                    self.ctx.app.progress()
             elif not self.chosen and self.items:
                 self.items.pop()
                 if self.attempts >= 2:
@@ -163,6 +166,7 @@ class Game:
             else:
                 self.ctx.miss()
         elif k == "ok" and not self.diff:
+            self.ctx.result(True)
             self.items = []
             self.chosen = None
             self.attempts = 0

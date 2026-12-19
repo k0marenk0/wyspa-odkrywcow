@@ -6,7 +6,7 @@ from logging.handlers import RotatingFileHandler
 
 import pygame as pg
 
-from . import adventure, updates
+from . import adventure, report, updates
 from .data import ROOT, Store, TrialStore, discover, load_class, unload
 from .sound import LEVELS, Sound
 from .ui import BLUE, CORAL, GOLD, INK, MILK, MINT, UI, WHITE, local, rect, viewport
@@ -42,17 +42,20 @@ class Context:
         a.sound.effect("win")
         a.save()
 
-    def miss(self, voice="tip"):
+    def result(self, correct, detail=""):
+        report.note(self.app, correct, detail)
+        if correct:
+            self.app.progress()
+
+    def miss(self, voice="tip", detail=""):
+        self.result(False, detail)
         self.app.misses += 1
-        if self.app.misses >= 2:
-            self.app.help(voice)
-            self.app.misses = 0
 
     def assist(self):
-        self.app.help()
+        self.app.misses += 1
 
     def guide(self):
-        self.app.guide_until = self.app.time + 4
+        self.app.misses += 1
 
 
 class App:
@@ -67,6 +70,7 @@ class App:
             size or (0, 0), pg.RESIZABLE if size else pg.FULLSCREEN
         )
         self.updater = updates.Panel()
+        self.journal = report.Journal()
         self.restart = False
         self.player = Store()
         self.store = self.player
@@ -147,9 +151,11 @@ class App:
                 self.game = self.store.read(key, lambda state: cls(ctx, state))
             if self.game is None:
                 self.game = cls(ctx, None)
-            if key in adventure.STORIES and not self.option("intro_" + key):
+            if key in adventure.STORIES and not self.option(
+                "intro12" if key == "latarnia" else "intro_" + key
+            ):
                 self.go("intro")
-                self.sound.say("intro-" + key)
+                self.sound.say("circuit" if key == "latarnia" else "intro-" + key)
             else:
                 self.go("game")
                 self.prompt()
@@ -158,6 +164,7 @@ class App:
 
     def go(self, screen):
         self.advance_at = None
+        self.progress()
         self.screen = screen
         self.tracking = None
         self.page = 0
@@ -171,17 +178,47 @@ class App:
         elif screen in ("list", "port", "break"):
             self.sound.say(screen if screen != "port" or self.store.decor else "empty")
 
+    def progress(self):
+        self.elapsed = self.misses = self.guide_until = 0
+        self.hint_stage = 0
+
     def prompt(self, previous=None):
-        self.misses = 0
-        self.elapsed = 0
-        if self.guide_until <= self.time:
-            self.guide_until = 0
-        delay = 0
-        if previous and hasattr(self.game, "prompt_delay"):
-            delay = self.game.prompt_delay(previous)
-        self.sound.say(self.game.prompt()[1] if delay is not None else None, delay)
+        voice = self.game.prompt()[1]
+        if (
+            previous
+            and self.key == "latarnia"
+            and voice in ("turn", "wire", "switch")
+            and self.game.level % 3
+        ):
+            self.progress()
+            self.sound.stop_voice()
+            return
+        if (
+            previous
+            and self.key == "targ"
+            and (
+                voice == "place"
+                or previous[1] == "place"
+                and voice not in ("ready", "ready-2", "ready-3")
+            )
+        ):
+            self.sound.pending = None
+            return
+        if previous and previous[1] == voice and self.key != "english":
+            return
+        self.progress()
+        if self.key == "english" and not self.game.echo and self.game.i in (0, 33, 85):
+            self.sound.say({0: "listen", 33: "letters", 85: "phrase"}[self.game.i])
+            self.sound.say(voice, 0.2)
+        elif self.key == "english" and self.game.echo and self.game.i == 0:
+            self.sound.say("echo")
+            self.sound.say(voice, 0.2)
+        else:
+            self.sound.say(voice)
 
     def help(self, voice="tip"):
+        report.note(self, "help")
+        self.hint_stage = 2
         self.stats()["help"] += 1
         self.sound.say(voice)
         self.guide_until = self.time + 7
@@ -200,7 +237,7 @@ class App:
         elif self.screen in ("pause", "break"):
             self.go("game")
             self.prompt()
-        elif self.screen in ("trial", "audio", "updates"):
+        elif self.screen in ("trial", "audio", "updates", "pin", "journal"):
             self.go("parent")
         elif self.screen == "error":
             self.go("list")
@@ -253,8 +290,9 @@ class App:
             self.ui.focus = None
         elif self.screen == "game":
             if k == "@say":
-                self.sound.say(self.game.prompt()[1])
-                self.guide_until = self.time + 4
+                self.sound.say(
+                    self.game.prompt()[1] or ("paint" if self.key == "paint" else None)
+                )
             elif k == "@help":
                 self.help(getattr(self.game, "tip", lambda: "tip")())
             else:
@@ -265,14 +303,20 @@ class App:
                 if self.game and self.screen == "game" and before != self.game.prompt():
                     self.prompt(before)
                     self.ui.focus = None
+        elif self.screen in ("pin", "journal"):
+            self.journal.action(self, k)
         elif self.screen == "intro":
             if k == "begin":
-                self.store.options["intro_" + self.key] = True
+                self.store.options[
+                    "intro12" if self.key == "latarnia" else "intro_" + self.key
+                ] = True
                 self.store.commit()
                 self.go("game")
                 self.prompt()
             elif k == "repeat":
-                self.sound.say("intro-" + self.key)
+                self.sound.say(
+                    "circuit" if self.key == "latarnia" else "intro-" + self.key
+                )
         elif self.screen == "updates":
             if k in ("install", "check"):
                 self.updater.work(k)
@@ -285,7 +329,10 @@ class App:
         elif self.screen == "audio":
             self.audio_action(k, pos)
         elif self.screen == "parent":
-            if k == "trial" and not self.testing:
+            if k == "report" and not self.testing:
+                self.journal.pin = self.journal.first = self.journal.notice = ""
+                self.go("pin")
+            elif k == "trial" and not self.testing:
                 self.go("trial")
             elif k == "updates" and not self.testing:
                 self.go("updates")
@@ -331,6 +378,29 @@ class App:
         self.time += dt
         self.elapsed += dt
         self.sound.update(dt)
+        if self.screen == "journal" and self.time >= self.journal.until:
+            self.go("parent")
+        if (
+            self.screen == "game"
+            and self.ui.cues
+            and self.ui.cues[0] not in ("next", "@port")
+        ):
+            if not self.hint_stage and (self.elapsed >= 12 or self.misses >= 3):
+                self.hint_stage = 1
+                self.guide_until = self.time + 6
+                self.stats()["help"] += 1
+                report.note(self, "help")
+            elif (
+                self.hint_stage == 1
+                and self.time >= self.guide_until
+                and not self.sound.speaking()
+            ):
+                self.hint_stage = 2
+                self.guide_until = self.time + 4
+                self.sound.say(
+                    getattr(self.game, "tip", lambda: self.game.prompt()[1])()
+                )
+
         if self.press and self.press[1] == "@lock" and self.time - self.press[3] >= 3:
             self.go("parent")
         if self.screen == "game":
@@ -362,6 +432,8 @@ class App:
         if e.type == pg.QUIT:
             self.running = False
         elif e.type == pg.WINDOWFOCUSLOST:
+            if self.screen in ("pin", "journal"):
+                self.go("parent")
             if self.screen == "audio":
                 self.store.commit()
             self.press = self.hover = None
@@ -396,6 +468,8 @@ class App:
                 self.hover = pos
                 self.tracking = None
                 self.ui.focus = None
+                if k == "canvas" and self.key == "paint":
+                    self.game.point(pos, "start")
                 if self.screen == "audio" and k.startswith("slider:"):
                     self.slide(k, pos[0])
             return
@@ -403,6 +477,12 @@ class App:
             return
         _, first, start, _ = self.press
         self.hover = pos
+        if first == "canvas" and self.key == "paint":
+            end = event in (pg.MOUSEBUTTONUP, pg.FINGERUP)
+            self.game.point(pos or start, "end" if end else "move")
+            if end:
+                self.press = None
+            return
         if self.screen == "audio" and first.startswith("slider:"):
             if pos:
                 self.slide(first, pos[0])
@@ -455,7 +535,17 @@ class App:
 
     def keyboard(self, e):
         ui = self.ui
-        if e.key == pg.K_F11:
+        if self.screen == "pin" and (
+            pg.K_0 <= e.key <= pg.K_9 or e.key in (pg.K_RETURN, pg.K_BACKSPACE)
+        ):
+            self.action(
+                "enter"
+                if e.key == pg.K_RETURN
+                else "erase"
+                if e.key == pg.K_BACKSPACE
+                else chr(e.key)
+            )
+        elif e.key == pg.K_F11:
             self.full = not self.full
             self.press = None
             self.window = pg.display.set_mode(
@@ -482,7 +572,11 @@ class App:
                 pg.K_LEFT: (-1, 0),
                 pg.K_RIGHT: (1, 0),
             }[e.key]
-            if self.screen == "audio" and dx and (ui.focus or "").startswith("slider:"):
+            if self.key == "paint" and self.screen == "game" and ui.focus == "canvas":
+                self.game.direction(dx, dy)
+            elif (
+                self.screen == "audio" and dx and (ui.focus or "").startswith("slider:")
+            ):
                 self.action(("plus:" if dx > 0 else "minus:") + ui.focus.split(":")[1])
             elif self.screen == "port" and self.selected:
                 x, y = self.store.decor[self.selected]
@@ -515,6 +609,8 @@ class App:
             self.listing(u)
         elif self.screen == "port":
             adventure.port(self, u)
+        elif self.screen in ("pin", "journal"):
+            self.journal.draw(self, u)
         elif self.screen == "intro":
             adventure.intro(self, u)
         elif self.screen == "updates":
@@ -541,13 +637,24 @@ class App:
                 marker_y = 61 if self.testing or self.key in adventure.TOTAL else 47
                 if self.testing:
                     u.text("TEST", 771, 31, 20, "#993119")
-                for i in range(3):
+                for i in range(0 if self.key == "paint" else 3):
                     pg.draw.circle(u.screen, INK, (745 + i * 26, marker_y), 11)
                     pg.draw.circle(
                         u.screen,
                         GOLD if i < stage else WHITE,
                         (745 + i * 26, marker_y),
                         8,
+                    )
+                if self.key == "paint" and self.game.view == "art":
+                    u.button(
+                        "width",
+                        649,
+                        47,
+                        146,
+                        65,
+                        f"Grubość {self.game.width}",
+                        fill=MINT,
+                        size=21,
                     )
                 for k, icon, x in [
                     ("@home", "home", 48),
@@ -566,11 +673,7 @@ class App:
                         GOLD if not icon else MILK,
                         38,
                     )
-                show = (
-                    self.time < self.guide_until
-                    or (stage == 1 and self.elapsed < 5)
-                    or (stage == 2 and 6 < self.elapsed < 11)
-                )
+                show = self.time < self.guide_until
             except (Exception, SystemExit):
                 self.error()
                 return self.draw()
@@ -848,7 +951,13 @@ class App:
         u.text(note, 512, 569, 21, MILK, 970, 2)
 
     def parent(self, u):
-        self.heading(u, "Test rodzica" if self.testing else "Dla rodzica")
+        u.bg("sea")
+        u.button("@home", 51, 49, icon="home")
+        u.text(
+            "Test rodzica" if self.testing else "Dla rodzica", 465, 49, 37, MILK, 284, 4
+        )
+        if not self.testing:
+            u.button("report", 728, 47, 214, 65, "Raport", "lock", GOLD, 21)
         if not self.testing:
             u.button("updates", 202, 47, 212, 65, "Aktualizacje", "down", MINT, 21)
         u.button("log", 932, 46, 142, 65, "Dziennik")

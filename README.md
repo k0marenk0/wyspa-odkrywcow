@@ -1,15 +1,33 @@
-# Wyspa Odkrywców • 1.1
+# Wyspa Odkrywców • 1.2
 
-**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.1.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
+**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.2.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
 
-W paczce znajdziesz trzy gry z polskim głosem, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
+W paczce znajdziesz sześć gier z polskimi i angielskimi nagraniami, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
 
 **Masz już wersję 1.0?** Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj poniższą instalację na tym samym koncie w Zorin OS. Nie musisz odinstalowywać gry ani przenosić zapisów. Instalator zachowuje misje, ozdoby, ustawienia, własne nagrania i dodatkowe gry.
 
-## Nowości w rozszerzonej wersji 1.1
+## Wersja 1.2
+
+Jeśli w panelu rodzica masz **Aktualizacje**, wybierz **Ctrl+P → Aktualizacje → Pobierz i zainstaluj → Uruchom ponownie**. Jeśli tego przycisku nie ma, zainstaluj ZIP zgodnie z instrukcją poniżej.
+
+Na mapie wybierz **Wszystkie gry**.
+
+- **Sklepik** ma 20 zadań. Rozpoznaj monety i banknoty, rozmień pieniądze, wybierz dwa produkty, dodaj ceny, zapłać albo wydaj resztę. Wybierz kwoty i naciśnij **Sprawdź**. Strzałka cofa ostatni nominał. Na tacy widać ostatnie 10 sztuk i sumę całości.
+- **Angielski z Tosią** obejmuje 33 słowa, 52 ćwiczenia z literami i 10 zwrotów. Włącz głos, aby ćwiczyć słuchanie. Po dobrej odpowiedzi można powtarzać słowo na głos lub wybrać **Dalej**. Bez nagrywania i oceniania wymowy.
+- **Malowanki** oferują pustą kartkę i 36 kolorowanek. Klikaj grubość, aby ją zmienić. Kratka wraca do wyboru, strzałka cofa ruch, a krzyżyk czyści kartkę. Wyczyszczenie też można cofnąć. Rysunki zapisują się lokalnie przy wyjściu, wróć na tę samą kartkę. Na klawiaturze wybierz płótno klawiszem Tab, steruj strzałkami, rozpocznij i zakończ kreskę Enterem.
+- **Latarnia** od planszy 10 wymaga wyłączenia zasilania przed zmianą i ponownego włączenia do testu. To zabawa na ekranie. Nigdy nie dotykaj prawdziwych przewodów.
+- W zadaniach z podpowiedzią po 12 sekundach bez postępu lub serii trzech nieskutecznych prób pojawia się łapka. Po kolejnych 6 sekundach może odezwać się Tosia. Głośnik pozwala powtórzyć instrukcję, pytajnik pomaga od razu.
+
+## Prywatny raport
+
+Przed oddaniem gry dziecku otwórz **Ctrl+P → Raport**, wybierz cztery cyfry, naciśnij **OK** i powtórz. Zachowaj PIN. Raport blokuje się przy wyjściu, zmianie okna lub po minucie bezczynności. PIN ogranicza dostęp w grze. Osoba z dostępem do plików konta systemowego może odczytać lokalny zapis. Raport nie jest wysyłany.
+
+Każda strona opisuje jedną umiejętność. Raport zbiera dane od 1.2, bez prób rodzica i malowanek. Liczy odpowiedzi lub sprawdzane zadania, błędy i wykorzystane podpowiedzi. Pokazuje częste trudności i porównuje ostatnie pięć prób z poprzednimi pięcioma. Po co najmniej pięciu próbach wyświetla orientacyjną ocenę według odsetka samodzielnych sukcesów w najwyżej dziesięciu ostatnich próbach. Progi dla ocen 2–6 wynoszą 20%, 40%, 60%, 80% i 95%. Poniżej 20% jest 1. Podpowiedź wyklucza samodzielny sukces w bieżącym zadaniu. Oceny opisują wyłącznie zadania gry.
+
+## Wcześniejsze przygody
 
 - **Ctrl+P → Aktualizacje** sprawdza na GitHubie dostępność nowej wersji. Jeśli jest nowsza, wybierz **Pobierz i zainstaluj**, a potem **Uruchom ponownie**. Do sprawdzania i pobrania potrzebny jest internet. Podczas gry aplikacja nie sprawdza aktualizacji w tle. Pierwszą instalację tej funkcji wykonaj z ZIP, również jeśli masz już wcześniejszą paczkę 1.1.
-- Przy pierwszym wejściu do każdej gry Tosia opowiada krótką bajkę i wyjaśnia zadanie. Głośnik pozwala posłuchać ponownie. **Zaczynamy!** przechodzi od razu do gry. Aby jeszcze raz zobaczyć wszystkie wprowadzenia, wybierz test od początku.
+- Przy pierwszym wejściu do targu, latarni lub poczty Tosia opowiada krótką bajkę i wyjaśnia zadanie. Głośnik pozwala posłuchać ponownie. **Zaczynamy!** przechodzi od razu do gry. Aby jeszcze raz zobaczyć wszystkie wprowadzenia, wybierz test od początku.
 - Na targu jest sześć zamówień, na poczcie sześć tras, a w latarni piętnaście plansz w pięciu misjach. Po ukończeniu misji kolejna rozpoczyna się automatycznie po krótkim świętowaniu. Można też nacisnąć **Dalej**. W latarni przechodź między planszami tej samej misji przyciskiem **Dalej**.
 - W **Moim porcie** wybierz kartę wyprawy. Trzy gwiazdki w jednej grze dają ozdobę i odblokowują trudniejsze zadania. Za pełne karty otrzymasz perłę, konika morskiego i koronę. W trudniejszych zadaniach na targu liczysz bez kropek, a na rzece znikają wzory sylab i pojawia się kłoda. Opcja **Mało ruchu** nadal wyłącza kłodę.
 
