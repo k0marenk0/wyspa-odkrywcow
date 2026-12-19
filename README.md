@@ -1,6 +1,6 @@
 # Wyspa Odkrywców • 1.0
 
-**[Pobierz grę na Zorin OS Lite (ZIP)](https://github.com/k0marenk0/wyspa-odkrywcow/releases/download/v1.0/Wyspa-Odkrywcow-1.0.zip)**
+**[Pobierz grę na Zorin OS Lite (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.0.zip)**
 
 W paczce znajdziesz trzy gry z polskim głosem, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
 
