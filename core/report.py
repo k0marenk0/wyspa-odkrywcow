@@ -13,6 +13,8 @@ def task(a):
     k = a.key
     if k == "paint" or not g:
         return None
+    if hasattr(g,"report_task"):
+        return g.report_task()
     if k == "latarnia":
         return (
             ("Obwody" if g.level < 9 else "Bezpieczny test", f"Plansza {g.level + 1}")

@@ -1,14 +1,27 @@
-# Wyspa Odkrywców • 1.2
+# Wyspa Odkrywców • 1.3
 
-**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.2.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
+**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.3.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
 
-W paczce znajdziesz sześć gier z polskimi i angielskimi nagraniami, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
+W paczce znajdziesz siedem gier z polskimi i angielskimi nagraniami, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
 
 **Masz już wersję 1.0?** Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj poniższą instalację na tym samym koncie w Zorin OS. Nie musisz odinstalowywać gry ani przenosić zapisów. Instalator zachowuje misje, ozdoby, ustawienia, własne nagrania i dodatkowe gry.
 
-## Wersja 1.2
+## Wersja 1.3
 
 Jeśli w panelu rodzica masz **Aktualizacje**, wybierz **Ctrl+P → Aktualizacje → Pobierz i zainstaluj → Uruchom ponownie**. Jeśli tego przycisku nie ma, zainstaluj ZIP zgodnie z instrukcją poniżej.
+
+### Warsztat Bruna
+
+Na mapie wybierz **Warsztat Bruna → Szkoła wynalazców → Pochylnie → Jabłka na pokład**. Przed każdym z 49 zadań bóbr Bruno opowiada krótką historyjkę i pokazuje działającą maszynę. Głośnik powtarza nagranie, a **Opowieść** przywraca pokaz bez zdejmowania części.
+
+![Bruno pokazuje, jak dostarczyć jabłka na pokład](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/main/docs/warsztat.png)
+
+- **Szkoła wynalazców** ma 35 zadań w siedmiu rozdziałach. Są tu pochylnie, dźwignie, kołowroty, koła i osie, dźwigi, zębatki i źródła energii. Wybierz część i jej miejsce lub przeciągnij ją na kółko. Dotknięcie wstawionego elementu zdejmuje go. Można też wskazać inną część i wymienić ją od razu. Naciśnij **Start**. Przy studni obracaj korbą lub dotknij jej kilka razy.
+- **Wyzwania Bruna** to dwa dodatkowe zadania w każdym rozdziale. **Dalej** prowadzi kolejno przez wszystkie 49 zadań. Po ukończeniu całego rozdziału w porcie pojawia się maszyna, a w warsztacie nowa część. Zajrzyj do **Mój port → Moje maszyny**. Zaznacz zdobyty skarb, by zobaczyć jego działanie.
+- **Mój warsztat** ma trzy miejsca na budowle, w tym przykład w drugim miejscu. Sprawdź, czy piłka zjedzie z pochylni i uruchomi przycisk lampki. Przesuwaj części, obracaj deski, uruchamiaj próbę i wracaj do budowania. Zachowujemy układ startowy. Strzałka w prawo pokazuje następne odblokowane części. Na klawiaturze wybierz planszę przez Tab, ustaw kursor strzałkami, wstaw lub zaznacz część Enterem. Strzałkami przesuniesz zaznaczoną część. Wyjdź Tabem.
+- Raport rodzica liczy sprawdzone kompletne konstrukcje i podpowiedzi w zadaniach. Eksperymenty w swobodnym warsztacie pozostają bez ocen. Plansze z zadaniami pokazują uproszczone zależności, pasek siły pozwala porównać ustawienia na danej planszy. Swobodny warsztat symuluje grawitację, zderzenia i ruch. To zabawa na ekranie. Prawdziwych urządzeń dziecko nie powinno budować ani uruchamiać samodzielnie.
+
+### Pozostałe przygody
 
 Na mapie wybierz **Wszystkie gry**.
 
@@ -38,7 +51,7 @@ Każda strona opisuje jedną umiejętność. Raport zbiera dane od 1.2, bez pró
 3. Uruchom `bash install.sh`. Jeśli chcesz też ikonę na pulpicie, użyj `bash install.sh --pulpit`. Nie używaj sudo do instalacji ani uruchamiania gry.
 4. W menu **Gry** wybierz **Wyspa Odkrywców**. Zorin może poprosić o zatwierdzenie zaufanego skrótu na pulpicie.
 
-Instalacja albo aktualizacja może wymagać internetu do pobrania pygame-ce z PyPI i brakujących pakietów systemu. Potem gra i głos działają lokalnie, bez sieci, konta i mikrofonu. W archiwum jest kod, grafika, czcionka i dźwięk. Python i pygame-ce nie są w archiwum.
+Instalacja albo aktualizacja może wymagać internetu do pobrania pygame-ce, Pymunk i zależności z PyPI i brakujących pakietów systemu. Potem gra i głos działają lokalnie, bez sieci, konta i mikrofonu. W archiwum jest kod, grafika, czcionka i dźwięk. Python i biblioteki instalacyjne nie są w archiwum.
 
 ## Jak przetestować grę bez zmiany osiągnięć dziecka
 
@@ -55,7 +68,7 @@ W panelu rodzica wybierz **Głośność**. Przesuń każdy suwak palcem lub mysz
 
 ## Wymagania i problemy
 
-Gra na Zorin OS Lite dla komputerów z dotykiem, myszą lub klawiaturą. Zalecany Zorin OS 17 lub 18, Python 3.9 lub nowszy z venv, dostępne koło pygame-ce 2.5.6 dla tego procesora i Pythona, ekran od 1024×768. Nie jest wymagana osobna karta graficzna.
+Gra na Zorin OS Lite dla komputerów z dotykiem, myszą lub klawiaturą. Zalecany Zorin OS 17 lub 18, Python 3.9 lub nowszy z venv, dostępne pakiety binarne pygame-ce 2.5.6 i Pymunk 6.11.1 dla tego procesora i Pythona, ekran od 1024×768. Nie jest wymagana osobna karta graficzna.
 
 - `bash diagnoza.sh` sprawdzi system, architekturę, Pythona i wymagane składniki. Działa lokalnie. Instalator też wykonuje tę kontrolę.
 - Jeśli brakuje pakietów na Zorin OS 17/18, rodzic z uprawnieniami administratora może wykonać `sudo apt update && sudo apt install python3 python3-venv xdg-utils xdg-user-dirs`. Potem wróć na konto córki.

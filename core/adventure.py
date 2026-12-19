@@ -59,6 +59,20 @@ def port(a, u):
     u.bg("harbour")
     u.text("Zatoka skarbów", 512, 49, 43, MILK, 620, 4)
     u.button("@home", 51, 49, icon="home")
+    for key, info in a.catalog.items():
+        if info["builtin"] and info.get("prize_book") and key in a.store.decor:
+            u.button(
+                "@start:" + key + "#prizes",
+                887,
+                47,
+                237,
+                68,
+                info["prize_book"],
+                info["image"],
+                GOLD,
+                22,
+            )
+            break
     u.hit("place", 512, 288, 1000, 330)
     earned = 0
     for i, key in enumerate(STORIES):

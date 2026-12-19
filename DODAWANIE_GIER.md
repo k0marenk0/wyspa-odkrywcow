@@ -66,3 +66,10 @@ W **Ctrl+P → Testuj grę** sprawdź start od początku i kopię postępów. Si
 ## Przenoszenie pojedynczej przygody
 
 Z katalogu nad folderem gry wykonaj `python3 -m zipfile -c biurko-kreta.zip biurko-kreta`. Sprawdź zawartość przez `python3 -m zipfile -l biurko-kreta.zip`. Po rozpakowaniu w games plik game.json ma być dokładnie o jeden folder niżej. Nie pakuj środowiska Pythona, profilu ani zapisów.
+
+## Opcjonalne funkcje API 1 od wersji 1.3
+
+- W `pointer_keys` możesz podać klucze pól, dla których gra samodzielnie obsługuje dotyk i mysz. Wtedy `gesture(key, pos, phase)` otrzymuje współrzędne planszy i fazę `start`, `move` lub `end`. Zwykłe kliknięcia i przeciągnięcia zaczęte poza tym polem zachowują dotychczasowe działanie. Dla klawiatury zapewnij też `action(key)`.
+- Ustawienie `cursor_key` na klucz przycisku przekazuje strzałki do `direction(dx, dy)` po zaznaczeniu go klawiaturą.
+- `open_at("last")` pozwala wznowić grę z mapy. Opcje manifestu `on_map` i `prize_book` są zarezerwowane dla gier wbudowanych. Drugie pole udostępnia też `open_at("prizes")`.
+- `report_task()` zwraca parę krótkich etykiet (umiejętność, zadanie) podczas ćwiczeń lub `None` poza nimi. `ctx.result(True)` i `ctx.miss(detail=...)` zapisują wynik. Ogranicz etykiety do treści zadania, bez danych osobowych.

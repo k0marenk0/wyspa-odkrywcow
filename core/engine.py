@@ -284,7 +284,16 @@ class App:
         elif k == "@again":
             self.start(self.key, True)
         elif k.startswith("@start:"):
-            self.start(k[7:].split("#")[0])
+            key, _, target = k[7:].partition("#")
+            self.start(key)
+            if (
+                self.screen == "game"
+                and target in ("prizes", "last")
+                and hasattr(self.game, "open_at")
+            ):
+                before = self.game.prompt()
+                self.game.open_at(target)
+                self.prompt(before)
         elif k in ("@prev", "@next"):
             self.page += 1 if k == "@next" else -1
             self.ui.focus = None
@@ -459,6 +468,18 @@ class App:
                 (e.touch_id, e.finger_id), e.type, (int(e.x * w), int(e.y * h))
             )
 
+    def gesture(self, key, pos, phase):
+        if self.screen != "game" or key not in getattr(self.game, "pointer_keys", ()):
+            return False
+        try:
+            before = self.game.prompt()
+            self.game.gesture(key, pos, phase)
+            if before != self.game.prompt():
+                self.prompt(before)
+        except (Exception, SystemExit):
+            self.error()
+        return True
+
     def pointer(self, ident, event, xy):
         pos = local(viewport(self.window.get_size()), xy)
         k = self.ui.at(pos)
@@ -468,6 +489,8 @@ class App:
                 self.hover = pos
                 self.tracking = None
                 self.ui.focus = None
+                if self.gesture(k, pos, "start"):
+                    return
                 if k == "canvas" and self.key == "paint":
                     self.game.point(pos, "start")
                 if self.screen == "audio" and k.startswith("slider:"):
@@ -477,6 +500,12 @@ class App:
             return
         _, first, start, _ = self.press
         self.hover = pos
+        end = event in (pg.MOUSEBUTTONUP, pg.FINGERUP)
+        if self.gesture(first, pos or start, "end" if end else "move"):
+            if end:
+                self.press = None
+                self.draw()
+            return
         if first == "canvas" and self.key == "paint":
             end = event in (pg.MOUSEBUTTONUP, pg.FINGERUP)
             self.game.point(pos or start, "end" if end else "move")
@@ -572,7 +601,10 @@ class App:
                 pg.K_LEFT: (-1, 0),
                 pg.K_RIGHT: (1, 0),
             }[e.key]
-            if self.key == "paint" and self.screen == "game" and ui.focus == "canvas":
+            if self.screen == "game" and (
+                (self.key == "paint" and ui.focus == "canvas")
+                or (ui.focus and ui.focus == getattr(self.game, "cursor_key", None))
+            ):
                 self.game.direction(dx, dy)
             elif (
                 self.screen == "audio" and dx and (ui.focus or "").startswith("slider:")
@@ -739,6 +771,21 @@ class App:
             )
             if key in self.store.decor:
                 u.pic("star", x - 117, base, 50)
+        if not (self.notice or self.store.warning):
+            for key, info in self.catalog.items():
+                if info["builtin"] and info.get("on_map") is True:
+                    u.button(
+                        "@start:" + key,
+                        505,
+                        135,
+                        267,
+                        75,
+                        info["title"],
+                        info["image"],
+                        GOLD,
+                        24,
+                    )
+                    break
         u.pic("dock", 857, 438, 225)
         u.panel(849, 511, 220, 53, GOLD, 24)
         u.text("Mój port", 849, 511, 26)
@@ -805,15 +852,17 @@ class App:
     def listing(self, u):
         self.heading(u, "Wszystkie gry" if self.screen == "list" else "Nowe przygody")
         keys = list(self.catalog) if self.screen == "list" else self.extra()
-        offset = self.pages(u, len(keys), 6, 550)
-        for i, k in enumerate(keys[offset : offset + 6]):
-            x = 203 + i % 3 * 309
-            y = 197 + i // 3 * 201
+        cols = 4 if len(keys) > 6 else 3
+        offset = self.pages(u, len(keys), cols * 2, 550)
+        width = 232 if cols == 4 else 285
+        for i, k in enumerate(keys[offset : offset + cols * 2]):
+            x = 512 + (i % cols - (cols - 1) / 2) * (width + 19)
+            y = 197 + i // cols * 201
             m = self.catalog[k]
-            u.panel(x, y, 285, 182)
-            u.hit("@start:" + k, x, y, 285, 182)
+            u.panel(x, y, width, 182)
+            u.hit("@start:" + k, x, y, width, 182)
             u.pic(m["image"], x, y - 18, 145, 124)
-            u.text(m["title"], x, y + 61, 24, width=260)
+            u.text(m["title"], x, y + 61, 24, width=width - 18)
             if k in self.store.decor:
                 u.pic("star", x + 98, y - 52, 48)
         if self.errors:

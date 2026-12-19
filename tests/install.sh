@@ -19,7 +19,7 @@ python3 nowa_gra.py testowa "Czwarta gra" --do "$root/games"
   ./venv/bin/python -B - <<'PY'
 from core.engine import App,pg
 a=App()
-assert len(a.catalog)==7
+assert len(a.catalog)==8
 a.start("testowa")
 a.action("1")
 pg.event.post(pg.event.Event(pg.QUIT))

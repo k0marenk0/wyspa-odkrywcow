@@ -1,0 +1,6 @@
+{
+  "id":"warsztat", "on_map":true, "prize_book":"Moje maszyny", "title":"Warsztat Bruna", "category":"Technika",
+  "api_version":1, "version":"1.0.0", "age_min":6, "entry":"game.py",
+  "cover":"assets/cover.png", "skills":["maszyny","fizyka","budowanie"],
+  "controls":["touch","mouse","keyboard"], "duration_minutes":8
+}

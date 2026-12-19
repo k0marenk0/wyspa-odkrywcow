@@ -1,0 +1,247 @@
+[
+  {
+    "title": "Jabłka na pokład",
+    "story": "Tosia upiekła szarlotkę dla załogi! Ale jabłka na jutro zostały na brzegu.",
+    "instruction": "Przenieś deskę na ślad i naciśnij Start. Skrzynia wjedzie na pokład."
+  },
+  {
+    "title": "Turlająca się beczka",
+    "story": "W stodole słychać ciche bul, bul! To beczka soku czeka na zjazd.",
+    "instruction": "Zbuduj zjazd i postaw na nim beczkę. Potem naciśnij Start."
+  },
+  {
+    "title": "Dwie deski",
+    "story": "Mały jeżyk nie ma siły wepchnąć paczki na pomost.",
+    "instruction": "Wybierz łagodniejszy podjazd, ustaw paczkę i sprawdź wskaźnik siły."
+  },
+  {
+    "title": "Wysoka przystań",
+    "story": "Odpłynęła woda, a pomost jest teraz bardzo wysoko!",
+    "instruction": "Wybierz deskę, która sięgnie pomostu. Załaduj beczkę."
+  },
+  {
+    "title": "Schodki dla piłki",
+    "story": "Piłka wiewiórki utknęła na górnym tarasie. Zbudujmy jej drogę w dół!",
+    "instruction": "Ustaw dwie pochylnie i połóż piłkę na górze."
+  },
+  {
+    "title": "Dostawa dla olbrzyma",
+    "story": "W środku jest wielki tort! Mamy dwa podjazdy i mało siły.",
+    "instruction": "Zbuduj dwa łagodne podjazdy. Dostarcz tort na górę."
+  },
+  {
+    "title": "Kamień przed domem",
+    "story": "Królik nie może otworzyć drzwi. Ktoś zostawił przed nimi kamień!",
+    "instruction": "Połóż deskę na podporze i spróbuj podnieść kamień."
+  },
+  {
+    "title": "Pomoc dla mrówki",
+    "story": "Wielki kamień zasłania wejście do mrowiska. Mrówka znalazła długą deskę!",
+    "instruction": "Wstaw podporę bliżej ciężaru. Naciśnij Start."
+  },
+  {
+    "title": "Huśtawka bliźniaków",
+    "story": "Dwa misie ważą tyle samo. Chcą usiąść na końcach huśtawki.",
+    "instruction": "Zbuduj huśtawkę. Ustaw podporę tak, żeby deska była poziomo."
+  },
+  {
+    "title": "Większy pasażer",
+    "story": "Duży miś jest dwa razy cięższy niż mały. Czy też mogą się huśtać?",
+    "instruction": "Ustaw podporę bliżej dużego misia, żeby wyrównać deskę."
+  },
+  {
+    "title": "Brama do sadu",
+    "story": "Za bramą czekają słodkie gruszki. Jak podnieść ciężki szlaban?",
+    "instruction": "Złóż dźwignię. Ustaw podporę tak, żeby mała siła uniosła bramę."
+  },
+  {
+    "title": "Ratunek na skałach",
+    "story": "Mały boberek ma tylko jedną łapkę wolną. Musi unieść kamień.",
+    "instruction": "Ułóż deskę i wybierz taki punkt podparcia, by wystarczyła mała siła."
+  },
+  {
+    "title": "Pierwsza korba",
+    "story": "Moja studnia ma wałek, ale nie ma czym go obracać!",
+    "instruction": "Załóż korbę. Naciśnij Start i zakręć nią, żeby podnieść wiadro."
+  },
+  {
+    "title": "Zwinięta lina",
+    "story": "Wiatr porwał sznur ze studni. Wiaderko czeka na dole.",
+    "instruction": "Przymocuj linę i wiadro. Po starcie obracaj korbę lub dotykaj jej."
+  },
+  {
+    "title": "Dach nad studnią",
+    "story": "W ogrodzie Tosi staną dwie mocne podpory. Co na nich położymy?",
+    "instruction": "Postaw stojak, włóż wałek i dodaj korbę. Podnieś wiadro."
+  },
+  {
+    "title": "Do lustra wody",
+    "story": "Na dnie studni błyszczy woda. Spróbujmy jej zaczerpnąć!",
+    "instruction": "Zamocuj linę i puste wiaderko. Kręć korbą, żeby opuścić je do wody."
+  },
+  {
+    "title": "Spragnione kwiatki",
+    "story": "Słoneczniki są spragnione. Potrzeba pełnego wiadra wody!",
+    "instruction": "Zbuduj kołowrót. Opuść wiadro, a potem wyciągnij je z wodą."
+  },
+  {
+    "title": "Dłuższe ramię",
+    "story": "Pełne wiadro jest ciężkie. Jak pomóc małej myszce?",
+    "instruction": "Dobierz korbę, którą łatwiej obrócić. Wyciągnij wodę."
+  },
+  {
+    "title": "Paczka na strych",
+    "story": "Mam paczkę gwoździ. Trzeba podnieść ją na strych, bez schodów!",
+    "instruction": "Zbuduj wyciąg z liną i hakiem. Dobierz korbę do ciężkiej paczki."
+  },
+  {
+    "title": "Studnia dla wioski",
+    "story": "Zwierzątka czekają na wodę. Zbudujemy im własną studnię!",
+    "instruction": "Złóż cały kołowrót. Nabierz wody i podnieś ciężkie wiadro."
+  },
+  {
+    "title": "Zgubione koło",
+    "story": "Listonosz zgubił koło. A wózek jest pełen listów!",
+    "instruction": "Załóż brakujące koło tej samej wielkości co drugie. Ruszaj!"
+  },
+  {
+    "title": "Oś do wózka",
+    "story": "Koła uciekły spod wózka. Trzeba je na czymś osadzić!",
+    "instruction": "Zamontuj osie pod platformą i dołóż koła."
+  },
+  {
+    "title": "Leśna droga",
+    "story": "Na drodze do lasu leży gruba gałąź. Małe kółka utkną.",
+    "instruction": "Załóż dwa duże koła, żeby wózek przejechał przez przeszkodę."
+  },
+  {
+    "title": "Niski tunel",
+    "story": "Wiewiórki wykopały tunel pod drzewem. Jest w nim bardzo nisko!",
+    "instruction": "Zbuduj niski wózek z małymi kołami. Przejedź przez tunel."
+  },
+  {
+    "title": "Skrzynia śliwek",
+    "story": "Śliwki nie lubią spadać z wózka. Rozłóżmy ciężar równo.",
+    "instruction": "Załóż koła i postaw skrzynię pośrodku platformy."
+  },
+  {
+    "title": "Most z korzeni",
+    "story": "Tosia jedzie na piknik. Leśna droga jest pełna korzeni.",
+    "instruction": "Zamontuj osie, dobierz koła na wyboje i ustaw skrzynkę na środku."
+  },
+  {
+    "title": "Ekspres pocztowy",
+    "story": "Ostatnia przesyłka musi przejechać pod niską bramą.",
+    "instruction": "Zbuduj wózek od podstaw. Zmieść go z paczką pod bramą."
+  },
+  {
+    "title": "Pierwszy bloczek",
+    "story": "Na nabrzeżu czeka paczka. Chcę ciągnąć linę w dół, a paczkę podnieść!",
+    "instruction": "Zawieś bloczek na górze i przełóż linę."
+  },
+  {
+    "title": "Hak na skrzynie",
+    "story": "Przypłynął statek z prezentami. Do czego zaczepimy paczkę?",
+    "instruction": "Dołóż linę i hak. Sprawdź, jak paczka jedzie w górę."
+  },
+  {
+    "title": "Podwójna pomoc",
+    "story": "Skrzynia pomarańczy jest za ciężka dla jednego bobra.",
+    "instruction": "Dodaj ruchomy bloczek przy skrzyni. Dwa odcinki liny pomogą ją unieść."
+  },
+  {
+    "title": "Przeciwwaga",
+    "story": "Oj! Dźwig przechyla się w stronę ładunku. Przyda się ciężar po drugiej stronie.",
+    "instruction": "Umieść przeciwwagę na krótszym końcu ramienia. Dołóż hak."
+  },
+  {
+    "title": "Długi rejs",
+    "story": "Załoga ciągnie linę w dół. Został tylko krótki odcinek liny!",
+    "instruction": "Dodaj górny bloczek i linę. Na dole połącz linę prosto z hakiem."
+  },
+  {
+    "title": "Ciężar z głębin",
+    "story": "Wydobyliśmy z wody ciężką kotwicę. Dźwig musi stać pewnie.",
+    "instruction": "Zrównoważ ramię i wybierz układ bloczków, który zmniejszy wysiłek."
+  },
+  {
+    "title": "Kapitan portu",
+    "story": "Kapitan prosi nas o nowy dźwig do ciężkich ładunków.",
+    "instruction": "Postaw maszt. Dodaj przeciwwagę, bloczki, linę i hak."
+  },
+  {
+    "title": "Pierwsze ząbki",
+    "story": "Zegar w porcie przestał tykać! W środku brakuje koła.",
+    "instruction": "Wstaw koło zębate obok pierwszego. Zobacz, w którą stronę się obróci."
+  },
+  {
+    "title": "Trzecie koło",
+    "story": "Dwie chorągiewki mają kręcić się w tę samą stronę.",
+    "instruction": "Połącz skrajne koła trzecim, pośrodku."
+  },
+  {
+    "title": "Szybki młynek",
+    "story": "Kucharz potrzebuje szybko zmielić pieprz. Przyspieszmy młynek!",
+    "instruction": "Po lewej wstaw duże koło napędowe, a po prawej małe."
+  },
+  {
+    "title": "Spokojna karuzela",
+    "story": "Zajączki wolą, gdy karuzela obraca się powoli.",
+    "instruction": "Dobierz dwa koła tak, żeby prawe obracało się wolniej od lewego."
+  },
+  {
+    "title": "Bliźniacze koła",
+    "story": "Dwa zegary powinny odmierzać czas w tym samym tempie.",
+    "instruction": "Dobierz jednakowe koła na końcach. Połącz je środkowym."
+  },
+  {
+    "title": "Wiatrak na wzgórzu",
+    "story": "Młynarz prosi o szybszy obrót, ale w tę samą stronę.",
+    "instruction": "Ułóż trzy koła. Ostatnie ma obracać się szybciej od pierwszego."
+  },
+  {
+    "title": "Zegar Bruna",
+    "story": "Mój nowy zegar pędzi jak szalony! Zwolnijmy jego ostatnie koło.",
+    "instruction": "Połącz trzy zębatki. Ostatnia ma kręcić się wolniej, w tę samą stronę."
+  },
+  {
+    "title": "Wiatr od morza",
+    "story": "W porcie wieje wiatr. Może poruszy śmigła i zapali lampkę?",
+    "instruction": "Wybierz wiatrak. Podłącz go przewodem do lampki."
+  },
+  {
+    "title": "Młyn nad wodą",
+    "story": "Strumień wartko płynie, a wiatr dziś śpi.",
+    "instruction": "Dobierz urządzenie, które obróci woda. Połącz je z lampką."
+  },
+  {
+    "title": "Słoneczny prom",
+    "story": "Słońce pięknie świeci! Czy jego światło poruszy łódkę?",
+    "instruction": "Ustaw panel słoneczny. Dodaj przewód i silnik do łódki."
+  },
+  {
+    "title": "Nocna wyprawa",
+    "story": "Jest noc, nie ma wiatru ani rzeki. Jak oświetlić namiot?",
+    "instruction": "Wybierz źródło z zapasem energii. Podłącz lampkę."
+  },
+  {
+    "title": "Chłodny podmuch",
+    "story": "W domku wiewiórki jest gorąco. Za oknem świeci słońce.",
+    "instruction": "Wykorzystaj światło. Połącz panel z silnikiem wentylatora."
+  },
+  {
+    "title": "Pojazd zwiadowcy",
+    "story": "Jedziemy do ciemnej jaskini. Tam nie ma słońca ani wiatru!",
+    "instruction": "Zasil silnik samochodu energią zgromadzoną w baterii."
+  },
+  {
+    "title": "Most zwodzony",
+    "story": "Łódka potrzebuje przejścia pod mostem. Wokół szumi tylko rzeka.",
+    "instruction": "Wykorzystaj nurt wody. Połącz źródło prądu z silnikiem mostu."
+  },
+  {
+    "title": "Święto wynalazków",
+    "story": "Dziś w porcie wielki bal! Jest noc, ale wieje morska bryza.",
+    "instruction": "Zbuduj oświetlenie zasilane przez wiatr. Rozświetl port!"
+  }
+]

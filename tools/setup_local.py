@@ -95,7 +95,10 @@ try:
         shutil.copy2(f, stage / f.name)
     subprocess.run([sys.executable, "-m", "venv", stage / "venv"], check=True)
     py = stage / "venv/bin/python"
-    print("Instaluję pygame-ce. Pobranie pakietu może wymagać internetu.", flush=True)
+    print(
+        "Instaluję pygame-ce i Pymunk. Pobranie pakietu może wymagać internetu.",
+        flush=True,
+    )
     subprocess.run(
         [
             py,
@@ -110,7 +113,7 @@ try:
         check=True,
     )
     subprocess.run(
-        [py, "-B", "-c", "import pygame, core.engine; print('Gotowe')"],
+        [py, "-B", "-c", "import pygame, pymunk, core.engine; print('Gotowe')"],
         cwd=stage,
         check=True,
     )
