@@ -1,0 +1,21 @@
+{
+  "id": "latarnia",
+  "title": "Tajemnica latarni",
+  "version": "1.0.0",
+  "api_version": 1,
+  "entry": "game.py",
+  "cover": "assets/cover.png",
+  "age_min": 6,
+  "category": "Technika",
+  "skills": [
+    "obwód",
+    "obrót",
+    "planowanie"
+  ],
+  "controls": [
+    "touch",
+    "mouse",
+    "keyboard"
+  ],
+  "duration_minutes": 5
+}

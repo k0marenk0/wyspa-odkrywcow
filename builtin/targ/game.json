@@ -1,0 +1,21 @@
+{
+  "id": "targ",
+  "title": "Targ u wydry",
+  "version": "1.0.0",
+  "api_version": 1,
+  "entry": "game.py",
+  "cover": "assets/cover.png",
+  "age_min": 6,
+  "category": "Matematyka",
+  "skills": [
+    "liczenie",
+    "waga",
+    "monety"
+  ],
+  "controls": [
+    "touch",
+    "mouse",
+    "keyboard"
+  ],
+  "duration_minutes": 5
+}

@@ -1,0 +1,7 @@
+# Źródła i licencje
+
+- Kod aplikacji, projekty plansz, teksty, ilustracje, ikony, melodia i efekty powstały na potrzeby tej gry. Pliki źródłowe i własne zasoby można używać, kopiować, zmieniać i przekazywać wraz z grą bez opłat. Ilustracje powstają z kształtów wektorowych w tools/art.py. Dźwięki muzyczne syntetyzuje tools/audio.py. Nie wykorzystano gotowych postaci, utworów ani plansz innych gier.
+- Czcionka Nunito, Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1. Pełny tekst w assets/OFL.txt. Z pliku zmiennego Nunito[wght].ttf z https://github.com/google/fonts/tree/main/ofl/nunito przygotowano lokalną instancję wagi 900 przez FontTools.
+- Polskie komunikaty są syntezą własnych tekstów z assets/voice/teksty.json, wykonaną lokalnie przez eSpeak NG, głos pl+f3, przez espeakng-loader 0.2.4. Silnik eSpeak NG jest objęty GPL-3.0-or-later, https://github.com/espeak-ng/espeak-ng. W paczce są wynikowe WAV. Nie dołączono silnika, słowników ani biblioteki syntezatora.
+- Python 3 jest składnikiem systemowym na licencji PSF. pygame-ce 2.5.6 jest pobierane osobno przez pip, LGPL-2.1-or-later, https://github.com/pygame-community/pygame-ce. Składniki SDL i kodeki mają własne licencje dostarczane z dystrybucją biblioteki.
+- Narzędzia wykorzystane do przygotowania grafik i fontu to CairoSVG (LGPLv3), Pillow (HPND) i FontTools (MIT). Nie są dostarczane w paczce ani wymagane do gry.
