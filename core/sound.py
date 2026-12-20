@@ -110,7 +110,10 @@ class Sound:
         for folder in folders:
             for name in names:
                 try:
-                    clip = inside(folder, name + ".wav")
+                    try:
+                        clip = inside(folder, name + ".wav")
+                    except FileNotFoundError:
+                        clip = inside(folder, name + ".ogg")
                     self.voice.play(pg.mixer.Sound(str(clip)))
                     self.current = key
                     self.voice.set_volume(self.level("voice") / 100)

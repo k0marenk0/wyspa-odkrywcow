@@ -1,0 +1,276 @@
+{
+  "syl-brawo": "Brawo! Wszystkie listy w tym zestawie gotowe!",
+  "syl-wybor": "Wybierz zabawę. Ułóż całe słowo albo poszukaj brakującej sylaby.",
+  "syl-cale": "Posłuchaj słowa. Dotykaj sylab po kolei, od lewej do prawej.",
+  "syl-luka": "Posłuchaj słowa i znajdź sylabę, której brakuje.",
+  "syl-pomoc": "Naciśnij przycisk z nutką i posłuchaj słowa sylabami.",
+  "czytaj0": "ryba.",
+  "czytaj1": "woda.",
+  "czytaj2": "koza.",
+  "czytaj3": "lody.",
+  "czytaj4": "mama.",
+  "czytaj5": "tata.",
+  "czytaj6": "balon.",
+  "czytaj7": "domek.",
+  "czytaj8": "buty.",
+  "czytaj9": "lama.",
+  "czytaj10": "piłka.",
+  "czytaj11": "kura.",
+  "czytaj12": "koala.",
+  "czytaj13": "korona.",
+  "czytaj14": "truskawka.",
+  "czytaj15": "sałata.",
+  "czytaj16": "ananas.",
+  "czytaj17": "papuga.",
+  "czytaj18": "samolot.",
+  "czytaj19": "kamera.",
+  "czytaj20": "gitara.",
+  "czytaj21": "cytryna.",
+  "czytaj22": "telefon.",
+  "czytaj23": "autobus.",
+  "czytaj24": "żaba.",
+  "czytaj25": "zegar.",
+  "czytaj26": "gruszka.",
+  "czytaj27": "krowa.",
+  "czytaj28": "czapka.",
+  "czytaj29": "szkoła.",
+  "czytaj30": "okno.",
+  "czytaj31": "dzwonek.",
+  "czytaj32": "jajko.",
+  "czytaj33": "grzybek.",
+  "czytaj34": "motyl.",
+  "czytaj35": "tygrys.",
+  "czytaj36": "parasol.",
+  "czytaj37": "żyrafa.",
+  "czytaj38": "pomidor.",
+  "czytaj39": "krokodyl.",
+  "czytaj40": "bateria.",
+  "czytaj41": "zegarek.",
+  "czytaj42": "rowerek.",
+  "czytaj43": "kalendarz.",
+  "czytaj44": "czekolada.",
+  "czytaj45": "lokomotywa.",
+  "czytaj46": "hulajnoga.",
+  "czytaj47": "telewizor.",
+  "dziel0": [
+    "ry.",
+    "ba."
+  ],
+  "dziel1": [
+    "wo.",
+    "da."
+  ],
+  "dziel2": [
+    "ko.",
+    "za."
+  ],
+  "dziel3": [
+    "lo.",
+    "dy."
+  ],
+  "dziel4": [
+    "ma.",
+    "ma."
+  ],
+  "dziel5": [
+    "ta.",
+    "ta."
+  ],
+  "dziel6": [
+    "ba.",
+    "lon."
+  ],
+  "dziel7": [
+    "do.",
+    "mek."
+  ],
+  "dziel8": [
+    "bu.",
+    "ty."
+  ],
+  "dziel9": [
+    "la.",
+    "ma."
+  ],
+  "dziel10": [
+    "pił.",
+    "ka."
+  ],
+  "dziel11": [
+    "ku.",
+    "ra."
+  ],
+  "dziel12": [
+    "ko.",
+    "a.",
+    "la."
+  ],
+  "dziel13": [
+    "ko.",
+    "ro.",
+    "na."
+  ],
+  "dziel14": [
+    "tru.",
+    "skaw.",
+    "ka."
+  ],
+  "dziel15": [
+    "sa.",
+    "ła.",
+    "ta."
+  ],
+  "dziel16": [
+    "a.",
+    "na.",
+    "nas."
+  ],
+  "dziel17": [
+    "pa.",
+    "pu.",
+    "ga."
+  ],
+  "dziel18": [
+    "sa.",
+    "mo.",
+    "lot."
+  ],
+  "dziel19": [
+    "ka.",
+    "me.",
+    "ra."
+  ],
+  "dziel20": [
+    "gi.",
+    "ta.",
+    "ra."
+  ],
+  "dziel21": [
+    "cy.",
+    "try.",
+    "na."
+  ],
+  "dziel22": [
+    "te.",
+    "le.",
+    "fon."
+  ],
+  "dziel23": [
+    "au.",
+    "to.",
+    "bus."
+  ],
+  "dziel24": [
+    "ża.",
+    "ba."
+  ],
+  "dziel25": [
+    "ze.",
+    "gar."
+  ],
+  "dziel26": [
+    "grusz.",
+    "ka."
+  ],
+  "dziel27": [
+    "kro.",
+    "wa."
+  ],
+  "dziel28": [
+    "czap.",
+    "ka."
+  ],
+  "dziel29": [
+    "szko.",
+    "ła."
+  ],
+  "dziel30": [
+    "o.",
+    "kno."
+  ],
+  "dziel31": [
+    "dzwo.",
+    "nek."
+  ],
+  "dziel32": [
+    "jaj.",
+    "ko."
+  ],
+  "dziel33": [
+    "grzy.",
+    "bek."
+  ],
+  "dziel34": [
+    "mo.",
+    "tyl."
+  ],
+  "dziel35": [
+    "ty.",
+    "grys."
+  ],
+  "dziel36": [
+    "pa.",
+    "ra.",
+    "sol."
+  ],
+  "dziel37": [
+    "ży.",
+    "ra.",
+    "fa."
+  ],
+  "dziel38": [
+    "po.",
+    "mi.",
+    "dor."
+  ],
+  "dziel39": [
+    "kro.",
+    "ko.",
+    "dyl."
+  ],
+  "dziel40": [
+    "ba.",
+    "te.",
+    "ria."
+  ],
+  "dziel41": [
+    "ze.",
+    "ga.",
+    "rek."
+  ],
+  "dziel42": [
+    "ro.",
+    "we.",
+    "rek."
+  ],
+  "dziel43": [
+    "ka.",
+    "len.",
+    "darz."
+  ],
+  "dziel44": [
+    "cze.",
+    "ko.",
+    "la.",
+    "da."
+  ],
+  "dziel45": [
+    "lo.",
+    "ko.",
+    "mo.",
+    "ty.",
+    "wa."
+  ],
+  "dziel46": [
+    "hu.",
+    "laj.",
+    "no.",
+    "ga."
+  ],
+  "dziel47": [
+    "te.",
+    "le.",
+    "wi.",
+    "zor."
+  ]
+}

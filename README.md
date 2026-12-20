@@ -1,14 +1,42 @@
-# Wyspa Odkrywców • 1.3
+# Wyspa Odkrywców • 1.4
 
-**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.3.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
+**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.4.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
 
-W paczce znajdziesz siedem gier z polskimi i angielskimi nagraniami, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
+W paczce znajdziesz osiem gier z polskimi i angielskimi nagraniami, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
 
 **Masz już wersję 1.0?** Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj poniższą instalację na tym samym koncie w Zorin OS. Nie musisz odinstalowywać gry ani przenosić zapisów. Instalator zachowuje misje, ozdoby, ustawienia, własne nagrania i dodatkowe gry.
 
-## Wersja 1.3
+## Wersja 1.4
 
 Jeśli w panelu rodzica masz **Aktualizacje**, wybierz **Ctrl+P → Aktualizacje → Pobierz i zainstaluj → Uruchom ponownie**. Jeśli tego przycisku nie ma, zainstaluj ZIP zgodnie z instrukcją poniżej.
+
+### Kuchnia Tosi
+
+Wybierz **Wszystkie gry → Kuchnia Tosi** albo **Waga w kuchni** przy ważeniu na targu. Postaw miskę na wadze, naciśnij **TARA** i sprawdź, czy widzisz 0 g. Dodawaj porcje przyciskami **+**, a nadmiar odejmuj przyciskami **−**. Zatwierdź przyciskiem **Gotowe**. Przed każdym kolejnym składnikiem znów ustaw zero. Po trzech ćwiczeniach otworzy się książka z dziesięcioma przepisami.
+
+![Odmierzanie mąki na naleśniki](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/main/docs/waga.png)
+
+[**Pobierz 10 przepisów do wydrukowania (PDF)**](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.4/Przepisy-Tosi.pdf). Są tu naleśniki, owsianka bananowa, koktajl truskawkowy, sałatka owocowa, twarożek wiosenny, surówka z marchewki, ciasteczka maślane, sałatka z fetą, muffinki kakaowe i sałatka makaronowa. W grze po wymieszaniu wybierz **Jak zrobić?**. W kuchni przygotowujcie potrawy razem. Dorosły kroi i obsługuje mikser, piekarnik oraz gorące naczynia. Sprawdźcie alergeny. Nie próbujcie surowego ciasta ani surowych jaj.
+
+### Angielski z Tosią
+
+Przycisk **Lekcje** prowadzi do 119 nowych kart. Poznajcie pełne godziny, połówki i kwadranse, dni tygodnia, miesiące i daty. Na mapie wybierzecie siedem kontynentów i po trzy zwierzęta z każdego. Są też pogoda i rośliny. Przejrzyjcie karty, potem wybierzcie **Zagraj ze słuchu**. Przycisk **Posłuchaj** powtarza słowo lub zdanie.
+
+![Tosia uczy odczytywać godziny po angielsku](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/main/docs/zegar.png)
+
+Nowy głos syntetyczny czyta również wszystkie 95 wcześniejszych zadań. Używamy angielskiego amerykańskiego. Literę Z wymawiamy „zee”, a w datach mówimy najpierw miesiąc, potem dzień. Dziecko może bawić się w echo. Gra nie słucha ani nie ocenia wymowy.
+
+### Czytanie
+
+**Poczta na rzece → Więcej sylab** zawiera 48 nowych słów w czterech zestawach po 12. Wybierz **Ułóż słowo** lub **Co zniknęło?**. W każdej zabawie można posłuchać całego słowa i jego podziału na sylaby. Na rzece użyj przycisku **Sylaby**. Przycisk **Poczta** wraca do rozpoczętej trasy.
+
+### Malowanki
+
+Wybierz jedną z 20 nowych scen albo **Rysuj swobodnie**. Po wybraniu pędzla lub gumki dotknij **Rozmiar**. Wybierz kropkę, przesuń suwak lub użyj **−** i **+**. Próbka pokazuje nową grubość. Gra osobno pamięta rozmiar pędzla i gumki od 2 do 90 pikseli.
+
+![Pierwsza strona z pięcioma różnymi scenami](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/main/docs/malowanki.png)
+
+Na czystej kartce **+ Nowa** rozpoczyna kolejny rysunek. Poprzednie prace, również ze starszej wersji gry, znajdziesz w **Moje obrazki**. Na kolorowance przycisk **Inny wzór** wraca do wyboru. Kontur nowych scen pozostaje na wierzchu. Strzałka cofa także wyczyszczenie kartki. Na klawiaturze wybierz płótno klawiszem Tab, steruj strzałkami, rozpocznij i zakończ kreskę Enterem.
 
 ### Warsztat Bruna
 
@@ -26,8 +54,6 @@ Na mapie wybierz **Warsztat Bruna → Szkoła wynalazców → Pochylnie → Jab�
 Na mapie wybierz **Wszystkie gry**.
 
 - **Sklepik** ma 20 zadań. Rozpoznaj monety i banknoty, rozmień pieniądze, wybierz dwa produkty, dodaj ceny, zapłać albo wydaj resztę. Wybierz kwoty i naciśnij **Sprawdź**. Strzałka cofa ostatni nominał. Na tacy widać ostatnie 10 sztuk i sumę całości.
-- **Angielski z Tosią** obejmuje 33 słowa, 52 ćwiczenia z literami i 10 zwrotów. Włącz głos, aby ćwiczyć słuchanie. Po dobrej odpowiedzi można powtarzać słowo na głos lub wybrać **Dalej**. Bez nagrywania i oceniania wymowy.
-- **Malowanki** oferują pustą kartkę i 36 kolorowanek. Klikaj grubość, aby ją zmienić. Kratka wraca do wyboru, strzałka cofa ruch, a krzyżyk czyści kartkę. Wyczyszczenie też można cofnąć. Rysunki zapisują się lokalnie przy wyjściu, wróć na tę samą kartkę. Na klawiaturze wybierz płótno klawiszem Tab, steruj strzałkami, rozpocznij i zakończ kreskę Enterem.
 - **Latarnia** od planszy 10 wymaga wyłączenia zasilania przed zmianą i ponownego włączenia do testu. To zabawa na ekranie. Nigdy nie dotykaj prawdziwych przewodów.
 - W zadaniach z podpowiedzią po 12 sekundach bez postępu lub serii trzech nieskutecznych prób pojawia się łapka. Po kolejnych 6 sekundach może odezwać się Tosia. Głośnik pozwala powtórzyć instrukcję, pytajnik pomaga od razu.
 
@@ -62,7 +88,7 @@ Instalacja albo aktualizacja może wymagać internetu do pobrania pygame-ce, Pym
 
 ## Głos Tosi, muzyka i efekty
 
-W panelu rodzica wybierz **Głośność**. Przesuń każdy suwak palcem lub myszą albo użyj przycisków **−** i **+**. Klawisz Tab wybiera suwak, a strzałki w lewo i w prawo zmieniają głośność o 5 punktów procentowych. **Wycisz** zapamiętuje poprzedni poziom, **Włącz** go przywraca. Jeśli chcesz ustawić dźwięk dla dziecka, zrób to poza testem. Gra pamięta też wyciszenia z wersji 1.0.
+Dziecko może dotknąć zielonego głośnika na mapie albo wybrać **Pauza → Głośność**. Rodzic ma też dostęp do tych suwaków przez **Ctrl+P → Głośność**. Przesuń każdy suwak palcem lub myszą albo użyj przycisków **−** i **+**. Klawisz Tab wybiera suwak, a strzałki w lewo i w prawo zmieniają głośność o 5 punktów procentowych. **Wycisz** zapamiętuje poprzedni poziom, **Włącz** go przywraca. Jeśli chcesz ustawić dźwięk dla dziecka, zrób to poza testem. Gra pamięta też wyciszenia z wersji 1.0.
 
 **Posłuchaj Tosi** odtwarza próbkę nowego polskiego głosu syntetycznego. Gdy Tosia mówi, muzyka cichnie. Na mapie dotknij wydry lub wybierz **Bajka Tosi**, aby usłyszeć historię o zagubionej gwiazdce. Drugie dotknięcie zatrzyma opowieść.
 

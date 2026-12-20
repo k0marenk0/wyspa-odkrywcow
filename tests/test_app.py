@@ -118,7 +118,7 @@ class Integration(unittest.TestCase):
             a.draw()
             self.assertEqual(a.updater.state, "latest")
         with patch.object(
-            updates, "fetch", return_value=b'{"version":"1.4","build":5,"sha256":"abc"}'
+            updates, "fetch", return_value=b'{"version":"1.5","build":6,"sha256":"abc"}'
         ):
             self.mouse("check")
             if a.updater.job:
@@ -288,7 +288,7 @@ class Integration(unittest.TestCase):
     def test_keyboard_menu(self):
         self.activate("@list")
         a = self.app
-        self.assertEqual(len(a.ui.buttons), 8)
+        self.assertEqual(len(a.ui.buttons), 9)
         self.key(pg.K_RIGHT)
         self.key(pg.K_DOWN)
         self.activate("@start:targ")
@@ -558,7 +558,7 @@ class Integration(unittest.TestCase):
         )
         a.action("@parent")
         a.action("refresh")
-        self.assertEqual(len(a.catalog), 8)
+        self.assertEqual(len(a.catalog), 9)
         a.action("@home")
         self.mouse("@port")
         self.mouse("@new")

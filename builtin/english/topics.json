@@ -1,0 +1,899 @@
+[
+  {
+    "title": "Zegar",
+    "kind": "clock",
+    "icon": "⏰",
+    "lesson": "Mała wskazówka pokazuje godziny, duża minuty.",
+    "cards": [
+      [
+        "It's one o’clock.",
+        "1:00",
+        "1:00",
+        "atlas1-1",
+        "ɪts wˈʌn əklˈɑk"
+      ],
+      [
+        "It's two o’clock.",
+        "2:00",
+        "2:00",
+        "atlas1-2",
+        "ɪts tˈu əklˈɑk"
+      ],
+      [
+        "It's three o’clock.",
+        "3:00",
+        "3:00",
+        "atlas1-3",
+        "ɪts θɹˈi əklˈɑk"
+      ],
+      [
+        "It's four o’clock.",
+        "4:00",
+        "4:00",
+        "atlas1-4",
+        "ɪts fˈɔɹ əklˈɑk"
+      ],
+      [
+        "It's five o’clock.",
+        "5:00",
+        "5:00",
+        "atlas1-5",
+        "ɪts fˈIv əklˈɑk"
+      ],
+      [
+        "It's six o’clock.",
+        "6:00",
+        "6:00",
+        "atlas1-6",
+        "ɪts sˈɪks əklˈɑk"
+      ],
+      [
+        "It's seven o’clock.",
+        "7:00",
+        "7:00",
+        "atlas1-7",
+        "ɪts sˈɛvən əklˈɑk"
+      ],
+      [
+        "It's eight o’clock.",
+        "8:00",
+        "8:00",
+        "atlas1-8",
+        "ɪts ˈAt əklˈɑk"
+      ],
+      [
+        "It's nine o’clock.",
+        "9:00",
+        "9:00",
+        "atlas1-9",
+        "ɪts nˈIn əklˈɑk"
+      ],
+      [
+        "It's ten o’clock.",
+        "10:00",
+        "10:00",
+        "atlas1-10",
+        "ɪts tˈɛn əklˈɑk"
+      ],
+      [
+        "It's eleven o’clock.",
+        "11:00",
+        "11:00",
+        "atlas1-11",
+        "ɪts ɪlˈɛvən əklˈɑk"
+      ],
+      [
+        "It's twelve o’clock.",
+        "12:00",
+        "12:00",
+        "atlas1-12",
+        "ɪts twˈɛlv əklˈɑk"
+      ],
+      [
+        "It's half past one.",
+        "1:30",
+        "1:30",
+        "atlas1-13",
+        "ɪts hˈæf pˈæst wˈʌn"
+      ],
+      [
+        "It's half past three.",
+        "3:30",
+        "3:30",
+        "atlas1-14",
+        "ɪts hˈæf pˈæst θɹˈi"
+      ],
+      [
+        "It's half past six.",
+        "6:30",
+        "6:30",
+        "atlas1-15",
+        "ɪts hˈæf pˈæst sˈɪks"
+      ],
+      [
+        "It's half past nine.",
+        "9:30",
+        "9:30",
+        "atlas1-16",
+        "ɪts hˈæf pˈæst nˈIn"
+      ],
+      [
+        "It's a quarter past three.",
+        "3:15",
+        "3:15",
+        "atlas1-17",
+        "ɪts ə kwˈɔɹtəɹ pˈæst θɹˈi"
+      ],
+      [
+        "It's a quarter past ten.",
+        "10:15",
+        "10:15",
+        "atlas1-18",
+        "ɪts ə kwˈɔɹtəɹ pˈæst tˈɛn"
+      ],
+      [
+        "It's a quarter to six.",
+        "5:45",
+        "5:45",
+        "atlas1-19",
+        "ɪts ə kwˈɔɹtəɹ tə sˈɪks"
+      ],
+      [
+        "It's a quarter to twelve.",
+        "11:45",
+        "11:45",
+        "atlas1-20",
+        "ɪts ə kwˈɔɹtəɹ tə twˈɛlv"
+      ]
+    ]
+  },
+  {
+    "title": "Dni tygodnia",
+    "kind": "week",
+    "icon": "📆",
+    "lesson": "Od poniedziałku do niedzieli jest siedem dni.",
+    "cards": [
+      [
+        "Monday",
+        "poniedziałek",
+        "1",
+        "atlas2-1",
+        "mˈʌndA"
+      ],
+      [
+        "Tuesday",
+        "wtorek",
+        "2",
+        "atlas2-2",
+        "tˈuzdA"
+      ],
+      [
+        "Wednesday",
+        "środa",
+        "3",
+        "atlas2-3",
+        "wˈɛnzdA"
+      ],
+      [
+        "Thursday",
+        "czwartek",
+        "4",
+        "atlas2-4",
+        "θˈɜɹzdA"
+      ],
+      [
+        "Friday",
+        "piątek",
+        "5",
+        "atlas2-5",
+        "fɹˈIdA"
+      ],
+      [
+        "Saturday",
+        "sobota",
+        "6",
+        "atlas2-6",
+        "sˈætəɹdA"
+      ],
+      [
+        "Sunday",
+        "niedziela",
+        "7",
+        "atlas2-7",
+        "sˈʌndA"
+      ]
+    ]
+  },
+  {
+    "title": "Miesiące",
+    "kind": "month",
+    "icon": "🗓",
+    "lesson": "Rok ma dwanaście miesięcy. Zacznij od stycznia.",
+    "cards": [
+      [
+        "January",
+        "styczeń",
+        "1",
+        "atlas3-1",
+        "ʤˈænjuˌɛɹi"
+      ],
+      [
+        "February",
+        "luty",
+        "2",
+        "atlas3-2",
+        "fˈɛbɹuˌɛɹi"
+      ],
+      [
+        "March",
+        "marzec",
+        "3",
+        "atlas3-3",
+        "mˈɑɹʧ"
+      ],
+      [
+        "April",
+        "kwiecień",
+        "4",
+        "atlas3-4",
+        "ˈApɹəl"
+      ],
+      [
+        "May",
+        "maj",
+        "5",
+        "atlas3-5",
+        "mˈA"
+      ],
+      [
+        "June",
+        "czerwiec",
+        "6",
+        "atlas3-6",
+        "ʤˈun"
+      ],
+      [
+        "July",
+        "lipiec",
+        "7",
+        "atlas3-7",
+        "ʤəlˈI"
+      ],
+      [
+        "August",
+        "sierpień",
+        "8",
+        "atlas3-8",
+        "ˈɔɡəst"
+      ],
+      [
+        "September",
+        "wrzesień",
+        "9",
+        "atlas3-9",
+        "sɛptˈɛmbəɹ"
+      ],
+      [
+        "October",
+        "październik",
+        "10",
+        "atlas3-10",
+        "ɑktˈObəɹ"
+      ],
+      [
+        "November",
+        "listopad",
+        "11",
+        "atlas3-11",
+        "nOvˈɛmbəɹ"
+      ],
+      [
+        "December",
+        "grudzień",
+        "12",
+        "atlas3-12",
+        "dɪsˈɛmbəɹ"
+      ]
+    ]
+  },
+  {
+    "title": "Daty",
+    "kind": "date",
+    "icon": "🎂",
+    "lesson": "Po angielsku w USA najpierw podajemy miesiąc, potem dzień.",
+    "cards": [
+      [
+        "January first",
+        "1 stycznia",
+        "1",
+        "atlas4-1",
+        "ʤˈænjuˌɛɹi fˈɜɹst"
+      ],
+      [
+        "February second",
+        "2 lutego",
+        "2",
+        "atlas4-2",
+        "fˈɛbɹuˌɛɹi sˈɛkənd"
+      ],
+      [
+        "March third",
+        "3 marca",
+        "3",
+        "atlas4-3",
+        "mˈɑɹʧ θˈɜɹd"
+      ],
+      [
+        "July fourth",
+        "4 lipca",
+        "4",
+        "atlas4-4",
+        "ʤəlˈI fˈɔɹθ"
+      ],
+      [
+        "May fifth",
+        "5 maja",
+        "5",
+        "atlas4-5",
+        "mˈA fˈɪfθ"
+      ],
+      [
+        "December sixth",
+        "6 grudnia",
+        "6",
+        "atlas4-6",
+        "dɪsˈɛmbəɹ sˈɪksθ"
+      ],
+      [
+        "April seventh",
+        "7 kwietnia",
+        "7",
+        "atlas4-7",
+        "ˈApɹəl sˈɛvənθ"
+      ],
+      [
+        "August eighth",
+        "8 sierpnia",
+        "8",
+        "atlas4-8",
+        "ˈɔɡəst ˈAtθ"
+      ],
+      [
+        "October ninth",
+        "9 października",
+        "9",
+        "atlas4-9",
+        "ɑktˈObəɹ nˈInθ"
+      ],
+      [
+        "June tenth",
+        "10 czerwca",
+        "10",
+        "atlas4-10",
+        "ʤˈun tˈɛnθ"
+      ],
+      [
+        "November eleventh",
+        "11 listopada",
+        "11",
+        "atlas4-11",
+        "nOvˈɛmbəɹ ɪlˈɛvənθ"
+      ],
+      [
+        "September twelfth",
+        "12 września",
+        "12",
+        "atlas4-12",
+        "sɛptˈɛmbəɹ twˈɛlfθ"
+      ],
+      [
+        "January thirteenth",
+        "13 stycznia",
+        "13",
+        "atlas4-13",
+        "ʤˈænjuˌɛɹi θɜɹtˈinθ"
+      ],
+      [
+        "February fourteenth",
+        "14 lutego",
+        "14",
+        "atlas4-14",
+        "fˈɛbɹuˌɛɹi fɔɹtˈinθ"
+      ],
+      [
+        "March fifteenth",
+        "15 marca",
+        "15",
+        "atlas4-15",
+        "mˈɑɹʧ fɪftˈinθ"
+      ],
+      [
+        "April sixteenth",
+        "16 kwietnia",
+        "16",
+        "atlas4-16",
+        "ˈApɹəl sɪkstˈinθ"
+      ],
+      [
+        "May seventeenth",
+        "17 maja",
+        "17",
+        "atlas4-17",
+        "mˈA sɛvəntˈinθ"
+      ],
+      [
+        "June eighteenth",
+        "18 czerwca",
+        "18",
+        "atlas4-18",
+        "ʤˈun Atˈinθ"
+      ],
+      [
+        "July nineteenth",
+        "19 lipca",
+        "19",
+        "atlas4-19",
+        "ʤəlˈI nIntˈinθ"
+      ],
+      [
+        "August twentieth",
+        "20 sierpnia",
+        "20",
+        "atlas4-20",
+        "ˈɔɡəst twˈɛntiəθ"
+      ],
+      [
+        "September twenty-first",
+        "21 września",
+        "21",
+        "atlas4-21",
+        "sɛptˈɛmbəɹ twˈɛnti fˈɜɹst"
+      ],
+      [
+        "October twenty-second",
+        "22 października",
+        "22",
+        "atlas4-22",
+        "ɑktˈObəɹ twˈɛnti sˈɛkənd"
+      ],
+      [
+        "November twenty-third",
+        "23 listopada",
+        "23",
+        "atlas4-23",
+        "nOvˈɛmbəɹ twˈɛnti θˈɜɹd"
+      ],
+      [
+        "December twenty-fourth",
+        "24 grudnia",
+        "24",
+        "atlas4-24",
+        "dɪsˈɛmbəɹ twˈɛnti fˈɔɹθ"
+      ],
+      [
+        "December twenty-fifth",
+        "25 grudnia",
+        "25",
+        "atlas4-25",
+        "dɪsˈɛmbəɹ twˈɛnti fˈɪfθ"
+      ],
+      [
+        "May twenty-sixth",
+        "26 maja",
+        "26",
+        "atlas4-26",
+        "mˈA twˈɛnti sˈɪksθ"
+      ],
+      [
+        "April twenty-seventh",
+        "27 kwietnia",
+        "27",
+        "atlas4-27",
+        "ˈApɹəl twˈɛnti sˈɛvənθ"
+      ],
+      [
+        "February twenty-eighth",
+        "28 lutego",
+        "28",
+        "atlas4-28",
+        "fˈɛbɹuˌɛɹi twˈɛnti ˈAtθ"
+      ],
+      [
+        "June twenty-ninth",
+        "29 czerwca",
+        "29",
+        "atlas4-29",
+        "ʤˈun twˈɛnti nˈInθ"
+      ],
+      [
+        "September thirtieth",
+        "30 września",
+        "30",
+        "atlas4-30",
+        "sɛptˈɛmbəɹ θˈɜɹtiəθ"
+      ],
+      [
+        "October thirty-first",
+        "31 października",
+        "31",
+        "atlas4-31",
+        "ɑktˈObəɹ θˈɜɹti fˈɜɹst"
+      ]
+    ]
+  },
+  {
+    "title": "Kontynenty",
+    "kind": "map",
+    "icon": "🌍",
+    "lesson": "Zobacz, która część świata jest zaznaczona na mapie.",
+    "cards": [
+      [
+        "Europe",
+        "Europa",
+        "EU",
+        "atlas5-1",
+        "jˈʊɹəp"
+      ],
+      [
+        "Africa",
+        "Afryka",
+        "AF",
+        "atlas5-2",
+        "ˈæfɹɪkə"
+      ],
+      [
+        "Asia",
+        "Azja",
+        "AS",
+        "atlas5-3",
+        "ˈAʒə"
+      ],
+      [
+        "North America",
+        "Ameryka Północna",
+        "NA",
+        "atlas5-4",
+        "nˈɔɹθ əmˈɛɹɪkə"
+      ],
+      [
+        "South America",
+        "Ameryka Południowa",
+        "SA",
+        "atlas5-5",
+        "sˈWθ əmˈɛɹɪkə"
+      ],
+      [
+        "Australia",
+        "Australia",
+        "AU",
+        "atlas5-6",
+        "ɔstɹˈAljə"
+      ],
+      [
+        "Antarctica",
+        "Antarktyda",
+        "AN",
+        "atlas5-7",
+        "æntˈɑɹktɪkə"
+      ]
+    ]
+  },
+  {
+    "title": "Zwierzęta świata",
+    "kind": "animals",
+    "icon": "🦁",
+    "lesson": "Poznaj po trzy zwierzęta z każdego kontynentu.",
+    "cards": [
+      [
+        "a fox",
+        "lis",
+        "🦊",
+        "atlas6-1",
+        "ə fˈɑks"
+      ],
+      [
+        "a hedgehog",
+        "jeż",
+        "🦔",
+        "atlas6-2",
+        "ə hˈɛʤhˌɔɡ"
+      ],
+      [
+        "a deer",
+        "jeleń",
+        "🦌",
+        "atlas6-3",
+        "ə dˈɪɹ"
+      ],
+      [
+        "a lion",
+        "lew",
+        "🦁",
+        "atlas6-4",
+        "ə lˈIən"
+      ],
+      [
+        "a giraffe",
+        "żyrafa",
+        "🦒",
+        "atlas6-5",
+        "ə ʤəɹˈæf"
+      ],
+      [
+        "a zebra",
+        "zebra",
+        "🦓",
+        "atlas6-6",
+        "ə zˈibɹə"
+      ],
+      [
+        "a panda",
+        "panda",
+        "🐼",
+        "atlas6-7",
+        "ə pˈændə"
+      ],
+      [
+        "a tiger",
+        "tygrys",
+        "🐯",
+        "atlas6-8",
+        "ə tˈIɡəɹ"
+      ],
+      [
+        "an orangutan",
+        "orangutan",
+        "🦧",
+        "atlas6-9",
+        "ən ɔɹˈæŋətˌæn"
+      ],
+      [
+        "a bison",
+        "bizon",
+        "🦬",
+        "atlas6-10",
+        "ə bˈIsən"
+      ],
+      [
+        "a raccoon",
+        "szop",
+        "🦝",
+        "atlas6-11",
+        "ə ɹækˈun"
+      ],
+      [
+        "a beaver",
+        "bóbr",
+        "🦫",
+        "atlas6-12",
+        "ə bˈivəɹ"
+      ],
+      [
+        "a llama",
+        "lama",
+        "🦙",
+        "atlas6-13",
+        "ə lˈɑmə"
+      ],
+      [
+        "a sloth",
+        "leniwiec",
+        "🦥",
+        "atlas6-14",
+        "ə slˈOθ"
+      ],
+      [
+        "a parrot",
+        "papuga",
+        "🦜",
+        "atlas6-15",
+        "ə pˈæɹət"
+      ],
+      [
+        "a kangaroo",
+        "kangur",
+        "🦘",
+        "atlas6-16",
+        "ə kˌæŋɡəɹˈu"
+      ],
+      [
+        "a koala",
+        "koala",
+        "🐨",
+        "atlas6-17",
+        "ə kOˈɑlə"
+      ],
+      [
+        "a crocodile",
+        "krokodyl",
+        "🐊",
+        "atlas6-18",
+        "ə kɹˈɑkədˌIl"
+      ],
+      [
+        "a penguin",
+        "pingwin",
+        "🐧",
+        "atlas6-19",
+        "ə pˈɛŋɡwɪn"
+      ],
+      [
+        "a seal",
+        "foka",
+        "🦭",
+        "atlas6-20",
+        "ə sˈil"
+      ],
+      [
+        "a whale",
+        "wieloryb",
+        "🐋",
+        "atlas6-21",
+        "ə wˈAl"
+      ]
+    ]
+  },
+  {
+    "title": "Pogoda",
+    "kind": "weather",
+    "icon": "🌦",
+    "lesson": "Jaką pogodę widzisz dziś za oknem?",
+    "cards": [
+      [
+        "It's sunny.",
+        "Jest słonecznie.",
+        "☀",
+        "atlas7-1",
+        "ɪts sˈʌni"
+      ],
+      [
+        "It's cloudy.",
+        "Jest pochmurno.",
+        "☁",
+        "atlas7-2",
+        "ɪts klˈWdi"
+      ],
+      [
+        "It's rainy.",
+        "Jest deszczowo.",
+        "🌧",
+        "atlas7-3",
+        "ɪts ɹˈAni"
+      ],
+      [
+        "It's snowy.",
+        "Jest śnieżnie.",
+        "🌨",
+        "atlas7-4",
+        "ɪts snˈOi"
+      ],
+      [
+        "It's windy.",
+        "Jest wietrznie.",
+        "🌬",
+        "atlas7-5",
+        "ɪts wˈɪndi"
+      ],
+      [
+        "It's stormy.",
+        "Jest burzowo.",
+        "⛈",
+        "atlas7-6",
+        "ɪts stˈɔɹmi"
+      ],
+      [
+        "It's foggy.",
+        "Jest mgliście.",
+        "🌫",
+        "atlas7-7",
+        "ɪts fˈɔɡi"
+      ],
+      [
+        "It's hot.",
+        "Jest gorąco.",
+        "🥵",
+        "atlas7-8",
+        "ɪts hˈɑt"
+      ],
+      [
+        "It's cold.",
+        "Jest zimno.",
+        "🥶",
+        "atlas7-9",
+        "ɪts kˈOld"
+      ]
+    ]
+  },
+  {
+    "title": "Rośliny",
+    "kind": "plants",
+    "icon": "🌱",
+    "lesson": "Znajdź w ogrodzie kwiaty, drzewa i liście.",
+    "cards": [
+      [
+        "a seedling",
+        "sadzonka",
+        "🌱",
+        "atlas8-1",
+        "ə sˈidlɪŋ"
+      ],
+      [
+        "a leaf",
+        "liść",
+        "🍃",
+        "atlas8-2",
+        "ə lˈif"
+      ],
+      [
+        "a flower",
+        "kwiat",
+        "🌼",
+        "atlas8-3",
+        "ə flˈWəɹ"
+      ],
+      [
+        "a tree",
+        "drzewo",
+        "🌳",
+        "atlas8-4",
+        "ə tɹˈi"
+      ],
+      [
+        "a cactus",
+        "kaktus",
+        "🌵",
+        "atlas8-5",
+        "ə kˈæktəs"
+      ],
+      [
+        "a palm tree",
+        "palma",
+        "🌴",
+        "atlas8-6",
+        "ə pˈɑm tɹˈi"
+      ],
+      [
+        "a rose",
+        "róża",
+        "🌹",
+        "atlas8-7",
+        "ə ɹˈOz"
+      ],
+      [
+        "a tulip",
+        "tulipan",
+        "🌷",
+        "atlas8-8",
+        "ə tˈulɪp"
+      ],
+      [
+        "a sunflower",
+        "słonecznik",
+        "🌻",
+        "atlas8-9",
+        "ə sˈʌnflˌWəɹ"
+      ],
+      [
+        "a pine tree",
+        "sosna",
+        "🌲",
+        "atlas8-10",
+        "ə pˈIn tɹˈi"
+      ],
+      [
+        "fresh herbs",
+        "świeże zioła",
+        "🌿",
+        "atlas8-11",
+        "fɹˈɛʃ ˈɜɹbz"
+      ],
+      [
+        "a stalk of wheat",
+        "źdźbło pszenicy",
+        "🌾",
+        "atlas8-12",
+        "ə stˈɔk əv wˈit"
+      ]
+    ]
+  }
+]

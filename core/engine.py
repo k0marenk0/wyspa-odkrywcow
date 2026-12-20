@@ -84,6 +84,7 @@ class App:
         self.game = self.key = self.press = self.hover = self.selected = None
         self.tracking = None
         self.advance_at = None
+        self.volume_return = "parent"
         self.screen = "map"
         self.page = 0
         self.notice = ""
@@ -207,10 +208,44 @@ class App:
         if previous and previous[1] == voice and self.key != "english":
             return
         self.progress()
-        if self.key == "english" and not self.game.echo and self.game.i in (0, 33, 85):
+        if (
+            self.key == "poczta"
+            and self.game.reading.view == "word"
+            and previous
+            and previous[1] == "syl-wybor"
+        ):
+            self.sound.say("syl-luka" if self.game.reading.gap else "syl-cale")
+            self.sound.say(voice, 0.2)
+        elif (
+            self.key == "english"
+            and self.game.view in ("learn", "quiz")
+            and previous
+            and previous[1] in ("atlas-mapa", "wybor-jezyka")
+        ):
+            self.sound.say("atlas-karty")
+            self.sound.say(voice, 0.3)
+        elif (
+            self.key == "english"
+            and self.game.view == "quiz"
+            and previous
+            and previous[2] == 1
+        ):
+            self.sound.say("atlas-quiz")
+            self.sound.say(voice, 0.2)
+        elif (
+            self.key == "english"
+            and self.game.view == "classic"
+            and not self.game.echo
+            and self.game.i in (0, 33, 85)
+        ):
             self.sound.say({0: "listen", 33: "letters", 85: "phrase"}[self.game.i])
             self.sound.say(voice, 0.2)
-        elif self.key == "english" and self.game.echo and self.game.i == 0:
+        elif (
+            self.key == "english"
+            and self.game.view == "classic"
+            and self.game.echo
+            and self.game.i == 0
+        ):
             self.sound.say("echo")
             self.sound.say(voice, 0.2)
         else:
@@ -237,7 +272,9 @@ class App:
         elif self.screen in ("pause", "break"):
             self.go("game")
             self.prompt()
-        elif self.screen in ("trial", "audio", "updates", "pin", "journal"):
+        elif self.screen == "audio":
+            self.go(self.volume_return)
+        elif self.screen in ("trial", "updates", "pin", "journal"):
             self.go("parent")
         elif self.screen == "error":
             self.go("list")
@@ -268,6 +305,9 @@ class App:
             self.back()
         elif k == "@home":
             self.leave()
+        elif k == "@volume" and self.screen in ("map", "pause", "break"):
+            self.volume_return = self.screen
+            self.go("audio")
         elif k == "@close":
             self.go("exit")
         elif k == "@quit":
@@ -282,9 +322,18 @@ class App:
             else:
                 self.sound.say("story")
         elif k == "@again":
-            self.start(self.key, True)
+            # Restart the main route without discarding optional lessons.
+            if hasattr(self.game, "restart_story"):
+                self.game.restart_story()
+                self.save()
+                self.go("game")
+                self.prompt()
+            else:
+                self.start(self.key, True)
         elif k.startswith("@start:"):
             key, _, target = k[7:].partition("#")
+            if self.game:
+                self.save()
             self.start(key)
             if (
                 self.screen == "game"
@@ -347,6 +396,7 @@ class App:
                 self.go("updates")
                 self.updater.work("check")
             elif k == "audio":
+                self.volume_return = "parent"
                 self.go("audio")
             elif k == "refresh":
                 self.catalog, self.errors = discover(self.store.games)
@@ -658,15 +708,21 @@ class App:
                 self.game.draw(u)
                 title, _, stage = self.game.prompt()
                 u.panel(512, 47, 622, 66, MILK, 26)
-                u.text(title, 474, 47, 27, width=505)
-                if self.key in adventure.TOTAL and not self.testing:
+                if self.key == "paint" and self.game.view == "art":
+                    self.game.header(u)
+                else:
+                    u.text(title, 474, 47, 27, width=505)
+                show_level = self.key in adventure.TOTAL and not (
+                    self.key == "poczta" and self.game.reading.view
+                )
+                if show_level and not self.testing:
                     level = (
                         self.game.order + 1
                         if self.key == "targ"
                         else self.game.level + 1
                     )
                     u.text(f"{level} / {len(self.game.levels)}", 771, 30, 19, BLUE)
-                marker_y = 61 if self.testing or self.key in adventure.TOTAL else 47
+                marker_y = 61 if self.testing or show_level else 47
                 if self.testing:
                     u.text("TEST", 771, 31, 20, "#993119")
                 for i in range(0 if self.key == "paint" else 3):
@@ -676,17 +732,6 @@ class App:
                         GOLD if i < stage else WHITE,
                         (745 + i * 26, marker_y),
                         8,
-                    )
-                if self.key == "paint" and self.game.view == "art":
-                    u.button(
-                        "width",
-                        649,
-                        47,
-                        146,
-                        65,
-                        f"Grubość {self.game.width}",
-                        fill=MINT,
-                        size=21,
                     )
                 for k, icon, x in [
                     ("@home", "home", 48),
@@ -745,7 +790,8 @@ class App:
             u.text("Test rodzica", 406, 50, 49, CORAL, 352, 4)
             u.button("@end-trial", 698, 49, 204, 68, "Zakończ test", fill=CORAL)
         else:
-            u.text("Wyspa Odkrywców", 502, 51, 53, MILK, 526, 5)
+            u.text("Wyspa Odkrywców", 488, 51, 51, MILK, 507, 5)
+            u.button("@volume", 808, 49, 68, 68, icon="sound", fill=MINT)
         u.button("@list", 112, 49, 196, 68, "Wszystkie gry", "grid", MILK, 21)
         u.button("@lock", 891, 49, 68, 68, icon="lock")
         u.button("@close", 975, 49, 68, 68, icon="close")
@@ -813,7 +859,7 @@ class App:
             u.text("Cześć! Tu Tosia.", 285, 495, 22)
             u.text("Wybierz miejsce!", 285, 527, 22, BLUE)
         # Top-level controls take precedence over the island under their edge.
-        for hot in ("@lock", "@list", "@close", "@end-trial"):
+        for hot in ("@volume", "@lock", "@list", "@close", "@end-trial"):
             if hot in u.buttons:
                 u.buttons[hot] = u.buttons.pop(hot)
         last = self.store.profile.get("last")
@@ -940,7 +986,7 @@ class App:
         title = "Głośność w teście" if self.testing else "Głośność"
         u.text(title, 512, 49, 42, MILK, 608, 4)
         for i, (key, title) in enumerate(
-            [("voice", "Głos Tosi"), ("music", "Muzyka"), ("fx", "Efekty")]
+            [("voice", "Głos"), ("music", "Muzyka"), ("fx", "Efekty")]
         ):
             y = 151 + i * 113
             value = self.sound.level(key)
@@ -1086,9 +1132,19 @@ class App:
         else:
             u.button("@back", 372, 379, 241, 74, "Graj dalej", "play", MINT)
             u.button("@home", 651, 379, 241, 74, "Mapa", "home")
+            u.button(
+                "@volume",
+                349 if self.testing else 512,
+                518,
+                260,
+                72,
+                "Głośność",
+                "sound",
+                GOLD,
+            )
             if self.testing:
                 u.button(
-                    "@end-trial", 512, 518, 266, 70, "Zakończ test", "close", CORAL
+                    "@end-trial", 667, 518, 266, 70, "Zakończ test", "close", CORAL
                 )
 
     def render(self):

@@ -6,6 +6,8 @@ import pygame as pg
 from core.scenes import reward
 from core.ui import GOLD, INK, MINT, WHITE
 
+from .atlas import Atlas
+
 COLORS = dict(
     red="#ed4643",
     blue="#2074dc",
@@ -49,6 +51,19 @@ def picture(u, value, x, y, size):
 class Game:
     def __init__(self, ctx, state):
         self.ctx = ctx
+        state = state or {}
+        self.view = state.get("view", "classic")
+        self.atlas = Atlas(ctx, state)
+        if self.view not in (
+            "classic",
+            "menu",
+            "places",
+            "learn",
+            "quiz",
+            "again",
+            "end",
+        ):
+            raise ValueError("Lekcja")
         self.rows = json.loads((ctx.folder / "levels.json").read_text())
         self.i = (state or {}).get("i", 0)
         self.echo = (state or {}).get("echo", False)
@@ -61,13 +76,29 @@ class Game:
         self.options = random.Random(self.i + 73).sample(options, len(options))
         self.bad = None
 
+    def restart_story(self):
+        self.view = "classic"
+        self.i = 0
+        self.echo = False
+        self.setup()
+
     def save(self):
-        return dict(i=self.i, echo=self.echo)
+        return dict(
+            version=2, i=self.i, echo=self.echo, view=self.view, **self.atlas.save()
+        )
+
+    def report_task(self):
+        if self.view == "classic" and not self.echo:
+            return self.skill, self.text
+        if self.view == "quiz":
+            return self.atlas.group["title"], self.atlas.card[0]
 
     def update(self, dt):
-        pass
+        self.atlas.elapsed += dt
 
     def prompt(self):
+        if self.view != "classic":
+            return self.atlas.prompt(self.view)
         if self.echo:
             return ("Powtórz jak echo lub idź dalej", self.voice, 3)
         return (
@@ -77,9 +108,29 @@ class Game:
         )
 
     def tip(self):
+        if self.view != "classic":
+            return self.prompt()[1]
         return self.voice
 
     def action(self, k):
+        if k.startswith("classic:"):
+            self.view = "classic"
+            self.i = (0, 33, 85)[int(k[8:])]
+            self.echo = False
+            self.setup()
+            self.ctx.checkpoint()
+            return
+        if k == "menu" or self.view != "classic":
+            self.view = self.atlas.action(self.view, k)
+            if self.view == "end":
+                self.ctx.complete(
+                    "atlas-" + self.atlas.card[3],
+                    len(self.atlas.done)
+                    == sum(len(t["cards"]) for t in self.atlas.topics),
+                )
+            else:
+                self.ctx.checkpoint()
+            return
         if k == "hear":
             self.ctx.say(self.voice)
         elif self.echo:
@@ -102,7 +153,21 @@ class Game:
                 self.ctx.miss(self.voice, "Wybrano " + value)
 
     def draw(self, u):
+        if self.view != "classic":
+            self.atlas.draw(u, self.view)
+            return
         u.bg("sea")
+        u.button(
+            "menu",
+            132,
+            159 if self.i != 94 or not self.echo else 260,
+            215,
+            78,
+            "Lekcje",
+            "grid",
+            MINT,
+            25,
+        )
         if self.echo:
             u.panel(512, 249, 563, 281)
             if 33 <= self.i < 85:

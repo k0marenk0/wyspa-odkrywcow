@@ -15,6 +15,10 @@ BLUE = "#246b82"
 WHITE = "#ffffff"
 
 
+def stamp(glyph):
+    return f"stamps/{ord(glyph):x}"
+
+
 def rect(x, y, w, h):
     box = pg.Rect(0, 0, w, h)
     box.center = round(x), round(y)

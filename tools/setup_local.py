@@ -89,6 +89,7 @@ try:
         "uninstall.sh",
         "diagnoza.sh",
         "requirements.txt",
+        "Przepisy-Tosi.pdf",
     ):
         shutil.copy2(src / f, stage / f)
     for f in src.glob("*.md"):

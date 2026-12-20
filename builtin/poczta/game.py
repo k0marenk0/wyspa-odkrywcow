@@ -7,6 +7,8 @@ import pygame as pg
 from core.scenes import reward
 from core.ui import CORAL, GOLD, INK, MILK, MINT, WHITE, rect
 
+from .czytanie import Reading
+
 ANIMALS = {"S": "sowa", "L": "lisek", "K": "kotek"}
 DIR = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 
@@ -52,6 +54,7 @@ def cell(pt):
 class Game:
     def __init__(self, ctx, state):
         self.ctx = ctx
+        self.reading = Reading(ctx, (state or {}).get("reading", {}))
         self.levels = json.loads((ctx.folder / "levels.json").read_text("utf8"))
         self.level = state["level"] if state else 0
         if not 0 <= self.level < len(self.levels):
@@ -85,16 +88,32 @@ class Game:
         self.clock = self.wait = self.bump = 0
         self.blocked = None
 
+    def restart_story(self):
+        self.level = 0
+        self.new()
+
     def save(self):
         return dict(
-            version=1,
+            version=2,
+            reading=self.reading.save(),
             level=self.level,
             pos=self.pos,
             phase=self.phase,
             count=self.count,
         )
 
+    def report_task(self):
+        if self.reading.view:
+            return self.reading.report()
+        if self.phase != "end":
+            return (
+                "Sylaby" if self.phase == "word" else "Trasa",
+                f"{self.level + 1} • {self.name}",
+            )
+
     def prompt(self):
+        if self.reading.view:
+            return self.reading.prompt()
         if self.phase == "word":
             return "Ułóż słowo " + self.name.upper(), self.name, self.level % 3 + 1
         if self.phase == "end":
@@ -112,9 +131,15 @@ class Game:
         )
 
     def tip(self):
+        if self.reading.view:
+            return (
+                "syl-pomoc" if self.reading.view == "word" else self.reading.prompt()[1]
+            )
         return "sail" if self.phase == "sail" else "tip"
 
     def update(self, dt):
+        if self.reading.view:
+            return
         self.clock += dt
         self.bump = max(0, self.bump - dt)
         self.wait = max(0, self.wait - dt)
@@ -164,6 +189,8 @@ class Game:
             )
 
     def direction(self, dx, dy):
+        if self.reading.view:
+            return False
         if self.phase != "sail":
             return False
         if self.pos != self.target:
@@ -189,6 +216,10 @@ class Game:
             self.action(dest)
 
     def action(self, k):
+        if k == "sylaby" or self.reading.view:
+            self.ctx.app.advance_at = None
+            self.reading.action(k)
+            return
         if self.phase == "end":
             if k == "next" and self.level < len(self.levels) - 1:
                 self.level += 1
@@ -228,11 +259,15 @@ class Game:
             ]
 
     def draw(self, u):
+        if self.reading.view:
+            self.reading.draw(u)
+            return
         if self.phase == "word":
             u.bg("sea")
-            u.panel(512, 257, 687, 284)
-            u.pic("letter", 306, 258, 233)
-            u.pic(self.name, 306, 243, 156)
+            u.panel(512, 268, 687, 233)
+            u.button("sylaby", 164, 138, 280, 72, "Więcej sylab", "grid", MINT)
+            u.pic("letter", 315, 276, 208)
+            u.pic(self.name, 315, 261, 143)
             for i, part in enumerate(self.data["parts"]):
                 x = 531 + i * 179
                 u.panel(x, 260, 149, 112, MINT if i < self.count else WHITE)
@@ -269,6 +304,7 @@ class Game:
             u.pic(self.name, 516, 276 + 12 * math.sin(4 * u.t), 260)
             u.pic("letter", 619, 323 + 20 * math.sin(4 * u.t), 122)
             u.pic("boat", 225, 345, 151)
+            u.button("sylaby", 164, 138, 280, 72, "Więcej sylab", "grid", MINT)
             reward(
                 u,
                 "Ozdoba zdobyta! Nowe trasy otwarte!"
@@ -351,6 +387,7 @@ class Game:
         for name, (dx, dy) in DIR.items():
             u.button(name, 891 + dx * 77, 461 + dy * 76, 68, 68, icon=name, fill=GOLD)
         u.pic("letter", 891, 461, 61)
+        u.button("sylaby", 891, 350, 215, 65, "Sylaby", "grid", MINT)
         path = route(self.data, self.pos)
         if path and self.blocked != path[0]:
             u.hint(cell(path[0]))

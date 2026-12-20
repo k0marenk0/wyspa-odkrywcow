@@ -190,8 +190,23 @@ class Game:
             )
 
     def draw(self, u):
+        def kitchen():
+            if "kuchnia" in self.ctx.app.catalog:
+                u.button(
+                    "@start:kuchnia",
+                    164,
+                    132,
+                    294,
+                    69,
+                    "Waga w kuchni",
+                    self.ctx.app.catalog["kuchnia"]["image"],
+                    MINT,
+                    23,
+                )
+
         if self.step == 3:
             u.bg("sea")
+            kitchen()
             u.pic("boat", 514, 270 + math.sin(2 * u.t) * 5, 302)
             for i in range(self.order % 3 + 1):
                 u.pic("box", 418 + i * 83, 316 + math.sin(2 * u.t) * 5, 74)
@@ -212,6 +227,7 @@ class Game:
         left, right = 280, 744
         d = round(self.balance) if self.step == 1 else 0
         if self.step == 1:
+            kitchen()
             pg.draw.polygon(u.screen, INK, [(476, 407), (512, 185), (550, 407)])
             pg.draw.line(u.screen, INK, (left, 186 - d), (right, 186 + d), 15)
             pg.draw.line(u.screen, GOLD, (left, 186 - d), (right, 186 + d), 6)

@@ -1,0 +1,360 @@
+[
+  {
+    "title": "Naleśniki",
+    "icon": "🥞",
+    "portions": "około 8 cienkich sztuk",
+    "items": [
+      [
+        "mąka pszenna",
+        150,
+        "🌾"
+      ],
+      [
+        "mleko",
+        250,
+        "🥛"
+      ],
+      [
+        "woda",
+        150,
+        "💧"
+      ],
+      [
+        "jajka bez skorupek",
+        100,
+        "🥚"
+      ],
+      [
+        "olej rzepakowy",
+        15,
+        "🌻"
+      ],
+      [
+        "sól",
+        1,
+        "🧂"
+      ]
+    ],
+    "steps": [
+      "Wymieszaj mąkę, mleko, wodę, jajka (około 2 sztuk), olej i sól w misce.",
+      "Roztrzep na gładkie ciasto. Odstaw na 15 minut.",
+      "Dorosły smaży cienkie naleśniki z obu stron na rozgrzanej patelni."
+    ]
+  },
+  {
+    "title": "Owsianka bananowa",
+    "icon": "🥣",
+    "portions": "2 porcje",
+    "items": [
+      [
+        "płatki owsiane",
+        80,
+        "🌾"
+      ],
+      [
+        "mleko",
+        400,
+        "🥛"
+      ],
+      [
+        "banan",
+        120,
+        "🍌"
+      ],
+      [
+        "cynamon",
+        1,
+        "🥄"
+      ]
+    ],
+    "steps": [
+      "Dorosły gotuje płatki z mlekiem na małym ogniu przez 5–8 minut, mieszając.",
+      "Rozgnieć banana widelcem i dodaj z cynamonem do przestudzonej owsianki."
+    ]
+  },
+  {
+    "title": "Koktajl truskawkowy",
+    "icon": "🍓",
+    "portions": "2 szklanki",
+    "items": [
+      [
+        "truskawki",
+        200,
+        "🍓"
+      ],
+      [
+        "banan",
+        100,
+        "🍌"
+      ],
+      [
+        "jogurt naturalny",
+        150,
+        "🥣"
+      ],
+      [
+        "mleko",
+        100,
+        "🥛"
+      ]
+    ],
+    "steps": [
+      "Usuń szypułki truskawek. Obierz i podziel banana.",
+      "Dodaj jogurt i mleko. Dorosły miksuje wszystko na gładko."
+    ]
+  },
+  {
+    "title": "Sałatka owocowa",
+    "icon": "🍎",
+    "portions": "3 małe porcje",
+    "items": [
+      [
+        "jabłko",
+        120,
+        "🍎"
+      ],
+      [
+        "gruszka",
+        120,
+        "🍐"
+      ],
+      [
+        "banan",
+        100,
+        "🍌"
+      ],
+      [
+        "borówki",
+        60,
+        "🫐"
+      ],
+      [
+        "sok z cytryny",
+        5,
+        "🍋"
+      ]
+    ],
+    "steps": [
+      "Usuń gniazda nasienne i skórkę banana. Dorosły kroi owoce na małe kawałki, borówki przekrawa.",
+      "Wymieszaj owoce i skrop sokiem z cytryny."
+    ]
+  },
+  {
+    "title": "Twarożek wiosenny",
+    "icon": "🌱",
+    "portions": "4 porcje na kanapki",
+    "items": [
+      [
+        "twaróg",
+        200,
+        "🧀"
+      ],
+      [
+        "jogurt naturalny",
+        60,
+        "🥣"
+      ],
+      [
+        "rzodkiewka",
+        60,
+        "🌱"
+      ],
+      [
+        "szczypiorek",
+        10,
+        "🌿"
+      ],
+      [
+        "sól",
+        1,
+        "🧂"
+      ]
+    ],
+    "steps": [
+      "Rozgnieć twaróg z jogurtem. Dorosły drobno kroi warzywa.",
+      "Wymieszaj twarożek z rzodkiewką, szczypiorkiem i solą."
+    ]
+  },
+  {
+    "title": "Surówka z marchewki",
+    "icon": "🥕",
+    "portions": "3 porcje",
+    "items": [
+      [
+        "marchew",
+        200,
+        "🥕"
+      ],
+      [
+        "jabłko",
+        150,
+        "🍎"
+      ],
+      [
+        "sok z cytryny",
+        10,
+        "🍋"
+      ],
+      [
+        "olej rzepakowy",
+        10,
+        "🌻"
+      ]
+    ],
+    "steps": [
+      "Dorosły obiera i drobno ściera marchew oraz jabłko bez gniazda nasiennego.",
+      "Wymieszaj je z sokiem z cytryny i olejem."
+    ]
+  },
+  {
+    "title": "Ciasteczka maślane",
+    "icon": "🍪",
+    "portions": "około 16 sztuk",
+    "items": [
+      [
+        "mąka pszenna",
+        200,
+        "🌾"
+      ],
+      [
+        "masło",
+        100,
+        "🧈"
+      ],
+      [
+        "cukier",
+        60,
+        "🥄"
+      ],
+      [
+        "jajka bez skorupek",
+        50,
+        "🥚"
+      ]
+    ],
+    "steps": [
+      "Wymieszaj mąkę z cukrem, masłem w kostkach i jajkiem (około 1 sztuki). Zagnieć krótko.",
+      "Schłodź przez 30 minut. Rozwałkuj na 5 mm i wytnij ciasteczka.",
+      "Dorosły piecze w 180°C przez 10–14 minut do lekkiego zrumienienia. Wystudź."
+    ]
+  },
+  {
+    "title": "Sałatka z fetą",
+    "icon": "🥗",
+    "portions": "2 porcje",
+    "items": [
+      [
+        "ogórek",
+        180,
+        "🥒"
+      ],
+      [
+        "pomidor",
+        200,
+        "🍅"
+      ],
+      [
+        "ser feta",
+        80,
+        "🧀"
+      ],
+      [
+        "oliwa",
+        10,
+        "🫒"
+      ],
+      [
+        "sok z cytryny",
+        5,
+        "🍋"
+      ]
+    ],
+    "steps": [
+      "Dorosły kroi ogórek i pomidor. Pokrusz ser.",
+      "Dodaj oliwę i sok z cytryny. Wymieszaj delikatnie."
+    ]
+  },
+  {
+    "title": "Muffinki kakaowe",
+    "icon": "🧁",
+    "portions": "około 10 sztuk",
+    "items": [
+      [
+        "mąka pszenna",
+        180,
+        "🌾"
+      ],
+      [
+        "kakao",
+        20,
+        "🍫"
+      ],
+      [
+        "cukier",
+        70,
+        "🥄"
+      ],
+      [
+        "proszek do pieczenia",
+        8,
+        "🥄"
+      ],
+      [
+        "mleko",
+        180,
+        "🥛"
+      ],
+      [
+        "jajka bez skorupek",
+        50,
+        "🥚"
+      ],
+      [
+        "olej rzepakowy",
+        70,
+        "🌻"
+      ]
+    ],
+    "steps": [
+      "Połącz mąkę, kakao, cukier i proszek. W drugiej misce wymieszaj mleko z jajkiem i olejem.",
+      "Krótko połącz obie mieszanki. Napełnij foremki do dwóch trzecich wysokości.",
+      "Dorosły piecze w 180°C przez 18–23 minuty, do suchego patyczka. Wystudź."
+    ]
+  },
+  {
+    "title": "Sałatka makaronowa",
+    "icon": "🍝",
+    "portions": "3 porcje",
+    "items": [
+      [
+        "makaron po ugotowaniu",
+        250,
+        "🍝"
+      ],
+      [
+        "ogórek",
+        100,
+        "🥒"
+      ],
+      [
+        "kukurydza odsączona",
+        80,
+        "🌽"
+      ],
+      [
+        "ser żółty",
+        60,
+        "🧀"
+      ],
+      [
+        "jogurt naturalny",
+        70,
+        "🥣"
+      ]
+    ],
+    "steps": [
+      "Dorosły gotuje drobny makaron i studzi go. Odważ ugotowany makaron.",
+      "Dorosły kroi ogórek i ser w kostkę. Połącz z makaronem, kukurydzą i jogurtem."
+    ]
+  }
+]
