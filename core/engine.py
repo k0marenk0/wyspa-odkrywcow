@@ -6,7 +6,7 @@ from logging.handlers import RotatingFileHandler
 
 import pygame as pg
 
-from . import adventure, report, updates
+from . import adventure, mapa, report, updates
 from .data import ROOT, Store, TrialStore, discover, load_class, unload
 from .sound import LEVELS, Sound
 from .ui import BLUE, CORAL, GOLD, INK, MILK, MINT, UI, WHITE, local, rect, viewport
@@ -533,6 +533,9 @@ class App:
     def pointer(self, ident, event, xy):
         pos = local(viewport(self.window.get_size()), xy)
         k = self.ui.at(pos)
+        if self.screen == "map" and event == pg.MOUSEMOTION and not self.press:
+            self.hover = pos
+            return
         if event in (pg.MOUSEBUTTONDOWN, pg.FINGERDOWN):
             if not self.press and k:
                 self.press = (ident, k, pos, self.time)
@@ -686,7 +689,7 @@ class App:
         u.begin()
         show = False
         if self.screen == "map":
-            self.map(u)
+            mapa.draw(self, u)
         elif self.screen in ("list", "new"):
             self.listing(u)
         elif self.screen == "port":
@@ -780,101 +783,6 @@ class App:
                 )
             elif self.hover and math.dist(self.hover, self.press[2]) > 12:
                 u.pic("hand", *self.hover, 58)
-        if self.screen == "map" and (self.notice or self.store.warning):
-            u.panel(512, 118, 410, 40, GOLD, 16)
-            u.text(self.notice or self.store.warning, 512, 118, 20, width=392)
-
-    def map(self, u):
-        u.bg("map")
-        if self.testing:
-            u.text("Test rodzica", 406, 50, 49, CORAL, 352, 4)
-            u.button("@end-trial", 698, 49, 204, 68, "Zakończ test", fill=CORAL)
-        else:
-            u.text("Wyspa Odkrywców", 488, 51, 51, MILK, 507, 5)
-            u.button("@volume", 808, 49, 68, 68, icon="sound", fill=MINT)
-        u.button("@list", 112, 49, 196, 68, "Wszystkie gry", "grid", MILK, 21)
-        u.button("@lock", 891, 49, 68, 68, icon="lock")
-        u.button("@close", 975, 49, 68, 68, icon="close")
-        for key, x, y, w, h, base in [
-            ("targ", 215, 208, 235, 194, 336),
-            ("latarnia", 816, 166, 200, 193, 296),
-            ("poczta", 509, 278, 215, 193, 403),
-        ]:
-            if key not in self.catalog:
-                continue
-            info = self.catalog[key]
-            if key == "poczta":
-                pg.draw.ellipse(u.screen, "#b7fff1", rect(x, y + 84, 228, 27))
-            u.pic(info["image"], x, y + math.sin(u.t * 2 + x) * 4, w, h)
-            u.panel(x, base, 242, 48, MILK, 24)
-            u.text(info["title"], x, base, 24, width=217)
-            u.hit(
-                "@start:" + key,
-                x,
-                (y - h // 2 + base + 26) // 2,
-                248,
-                base + 26 - y + h // 2,
-            )
-            if key in self.store.decor:
-                u.pic("star", x - 117, base, 50)
-        if not (self.notice or self.store.warning):
-            for key, info in self.catalog.items():
-                if info["builtin"] and info.get("on_map") is True:
-                    u.button(
-                        "@start:" + key,
-                        505,
-                        135,
-                        267,
-                        75,
-                        info["title"],
-                        info["image"],
-                        GOLD,
-                        24,
-                    )
-                    break
-        u.pic("dock", 857, 438, 225)
-        u.panel(849, 511, 220, 53, GOLD, 24)
-        u.text("Mój port", 849, 511, 26)
-        u.hit("@port", 849, 464, 232, 152)
-        if self.extra():
-            u.pic("star", 947, 489, 48)
-        u.pic("otter", 87, 515 + math.sin(3 * u.t) * 3, 169)
-        if self.sound.ok and self.sound.level("voice"):
-            playing = self.sound.speaking("story")
-            u.text("Wybierz miejsce!", 287, 471, 23, MILK, 239, 3)
-            u.button(
-                "@story",
-                287,
-                528,
-                229,
-                68,
-                "Zatrzymaj" if playing else "Bajka Tosi",
-                "close" if playing else "sound",
-                CORAL if playing else MILK,
-            )
-            # A tap on Tosia herself works too.
-            u.hit("@story", 205, 516, 394, 129)
-        else:
-            u.panel(285, 512, 230, 83, MILK)
-            u.text("Cześć! Tu Tosia.", 285, 495, 22)
-            u.text("Wybierz miejsce!", 285, 527, 22, BLUE)
-        # Top-level controls take precedence over the island under their edge.
-        for hot in ("@volume", "@lock", "@list", "@close", "@end-trial"):
-            if hot in u.buttons:
-                u.buttons[hot] = u.buttons.pop(hot)
-        last = self.store.profile.get("last")
-        if last in self.catalog:
-            u.button(
-                "@start:" + last + "#last",
-                562,
-                524,
-                225,
-                78,
-                "Graj dalej",
-                "play",
-                MINT,
-                26,
-            )
 
     def extra(self):
         return [k for k in self.catalog if k not in ("targ", "poczta", "latarnia")]

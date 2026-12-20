@@ -1,18 +1,31 @@
-# Wyspa Odkrywców • 1.4
+# Wyspa Odkrywców • 1.4.1
 
-**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.4.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
+**[Pobierz grę na Zorin OS (ZIP)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/pobierz/Wyspa-Odkrywcow-1.4.1.zip)** · [Posłuchaj nowego głosu Tosi (WAV)](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.1/assets/voice/preview.wav)
 
 W paczce znajdziesz osiem gier z polskimi i angielskimi nagraniami, kod źródłowy i instalator. Do pobrania nie potrzebujesz konta.
 
 **Masz już wersję 1.0?** Zamknij grę, rozpakuj nowy ZIP do osobnego folderu i wykonaj poniższą instalację na tym samym koncie w Zorin OS. Nie musisz odinstalowywać gry ani przenosić zapisów. Instalator zachowuje misje, ozdoby, ustawienia, własne nagrania i dodatkowe gry.
 
-## Wersja 1.4
+## Wersja 1.4.1
 
 Jeśli w panelu rodzica masz **Aktualizacje**, wybierz **Ctrl+P → Aktualizacje → Pobierz i zainstaluj → Uruchom ponownie**. Jeśli tego przycisku nie ma, zainstaluj ZIP zgodnie z instrukcją poniżej.
 
+### Osiem wysp na jednym ekranie
+
+Od razu po uruchomieniu możesz rozpocząć każdą z ośmiu wbudowanych gier. Dotknij wyspy albo jej nazwy. Na klawiaturze wybierz wyspę strzałkami i naciśnij Enter. Gwiazdka oznacza zdobytą ozdobę.
+
+![Mapa z ośmioma wyspami, bajką Tosi i portem](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/v1.4.1/docs/mapa-1.4.1.png)
+
+- W górnym rzędzie znajdziesz **Targ u wydry**, **Pocztę na rzece**, **Tajemnicę latarni** i **Warsztat Bruna**.
+- Na dole czekają **Sklepik**, **Angielski z Tosią**, **Malowanki** i **Kuchnia Tosi**.
+- Na mapie po wyjściu z gry pojawia się **Graj dalej** z nazwą ostatniej przygody. Po bokach są **Bajka Tosi** i **Mój port**. Jeśli głos jest wyciszony, możesz go włączyć zielonym głośnikiem u góry.
+- **Wszystkie gry** otwiera też katalog własnych dodatków.
+
+Z wersji 1.3 i 1.4 można przejść od razu do 1.4.1. Aktualizacja zawiera również wszystkie poniższe lekcje i gry.
+
 ### Kuchnia Tosi
 
-Wybierz **Wszystkie gry → Kuchnia Tosi** albo **Waga w kuchni** przy ważeniu na targu. Postaw miskę na wadze, naciśnij **TARA** i sprawdź, czy widzisz 0 g. Dodawaj porcje przyciskami **+**, a nadmiar odejmuj przyciskami **−**. Zatwierdź przyciskiem **Gotowe**. Przed każdym kolejnym składnikiem znów ustaw zero. Po trzech ćwiczeniach otworzy się książka z dziesięcioma przepisami.
+Na mapie dotknij naleśników na wyspie **Kuchnia Tosi** albo **Waga w kuchni** przy ważeniu na targu. Postaw miskę na wadze, naciśnij **TARA** i sprawdź, czy widzisz 0 g. Dodawaj porcje przyciskami **+**, a nadmiar odejmuj przyciskami **−**. Zatwierdź przyciskiem **Gotowe**. Przed każdym kolejnym składnikiem znów ustaw zero. Po trzech ćwiczeniach otworzy się książka z dziesięcioma przepisami.
 
 ![Odmierzanie mąki na naleśniki](https://raw.githubusercontent.com/k0marenk0/wyspa-odkrywcow/main/docs/waga.png)
 
@@ -51,7 +64,7 @@ Na mapie wybierz **Warsztat Bruna → Szkoła wynalazców → Pochylnie → Jab�
 
 ### Pozostałe przygody
 
-Na mapie wybierz **Wszystkie gry**.
+Dotknij odpowiedniej wyspy albo wybierz **Wszystkie gry**.
 
 - **Sklepik** ma 20 zadań. Rozpoznaj monety i banknoty, rozmień pieniądze, wybierz dwa produkty, dodaj ceny, zapłać albo wydaj resztę. Wybierz kwoty i naciśnij **Sprawdź**. Strzałka cofa ostatni nominał. Na tacy widać ostatnie 10 sztuk i sumę całości.
 - **Latarnia** od planszy 10 wymaga wyłączenia zasilania przed zmianą i ponownego włączenia do testu. To zabawa na ekranie. Nigdy nie dotykaj prawdziwych przewodów.
@@ -103,7 +116,7 @@ Gra na Zorin OS Lite dla komputerów z dotykiem, myszą lub klawiaturą. Zalecan
 
 ## Zabawa
 
-- Na mapie dotknij straganu, łódki albo latarni. Na targu wybieraj produkty, odważniki i monety, potem dotykaj koszyka, prawej szalki lub tacy. Można też przeciągać. Pomarańczowa strzałka cofa ostatni ruch. Kropki pokazują, ile jeszcze potrzeba. Zatwierdź zielonym przyciskiem.
+- Na mapie dotknij ilustracji lub podpisu wyspy. Na targu wybieraj produkty, odważniki i monety, potem dotykaj koszyka, prawej szalki lub tacy. Można też przeciągać. Pomarańczowa strzałka cofa ostatni ruch. Kropki pokazują, ile jeszcze potrzeba. Zatwierdź zielonym przyciskiem.
 - W poczcie ułóż nazwę z dwóch sylab. Odszukaj na mapie zwierzątko z obrazka. Dotknij wody na prostym odcinku, prowadź palcem albo płyń strzałkami. Przy moście wybierz odnogę. W zwykłym trybie poczekaj, aż kłoda odpłynie.
 - W latarni dotykaj błękitnych pól. Plus wstawia przewód, zakręty obracają się, dźwignia zamyka przerwę. Małe znaki wskazują sprawdzoną część połączenia. To wyłącznie wirtualna łamigłówka.
 - Domek zapisuje grę i wraca do mapy. Pauza zatrzymuje grę. Głośnik powtarza polecenie, pytajnik pokazuje następny krok. Po finale wybierz ponowną grę albo **Mój port**. Dotknij zdobytej ozdoby na dole, a potem wody. Możesz ją przesuwać wielokrotnie. Gdy ponownie wejdziesz do ukończonej gry, wybierz **Jeszcze raz**.

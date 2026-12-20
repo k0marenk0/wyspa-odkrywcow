@@ -13,3 +13,5 @@
 - Wizerunek bobra Bruna oraz widok pracowni nad zatoką wygenerowano za pomocą OpenAI Image Generation na potrzeby gry. Sceny maszyn i części rysuje kod w builtin/warsztat/drawing.py. Ilustracja w dokumentacji jest zrzutem ekranu gry.
 - Kwestie Bruna z builtin/warsztat/levels.json i lines.json wygenerowano lokalnie za pomocą Piper 1.9.2, skryptu tools/bruno.py i modelu pl_PL-darkman-medium. [Karta modelu Darkman](https://huggingface.co/rhasspy/piper-voices/blob/main/pl/pl_PL/darkman/medium/MODEL_CARD) wskazuje dane treningowe na licencji CC0. W grze odtwarzane są gotowe nagrania WAV.
 - [Pymunk 6.11.1](https://www.pymunk.org/) jest instalowany osobno przez pip. Pymunk i wbudowany Chipmunk2D korzystają z licencji MIT. Informacje licencyjne są dołączone do biblioteki.
+
+- Ilustracje mapy od wersji 1.4.1 w assets/map powstały na potrzeby gry w OpenAI Image Generation. Nowy wizerunek Tosi nawiązuje do oryginalnego rysunku wydry z gry. Układ wysp, morskie szlaki, podpisy, przyciski i animacje tworzy core/mapa.py. Obraz w dokumentacji jest zrzutem ekranu z gry.

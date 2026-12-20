@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parents[1]
-out = root.parent / "Wyspa-Odkrywcow-1.4.zip"
+out = root.parent / "Wyspa-Odkrywcow-1.4.1.zip"
 files = [
     root / name
     for name in (

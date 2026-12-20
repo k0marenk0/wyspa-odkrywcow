@@ -1,5 +1,6 @@
 {
   "id": "english",
+  "map_slot": 6,
   "title": "Angielski z Tosią",
   "version": "1.1.0",
   "api_version": 1,

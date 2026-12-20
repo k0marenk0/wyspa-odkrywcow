@@ -1,5 +1,6 @@
 {
   "id": "poczta",
+  "map_slot": 2,
   "title": "Poczta na rzece",
   "version": "1.1.0",
   "api_version": 1,

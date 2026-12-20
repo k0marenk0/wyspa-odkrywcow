@@ -71,5 +71,9 @@ Z katalogu nad folderem gry wykonaj `python3 -m zipfile -c biurko-kreta.zip biur
 
 - W `pointer_keys` możesz podać klucze pól, dla których gra samodzielnie obsługuje dotyk i mysz. Wtedy `gesture(key, pos, phase)` otrzymuje współrzędne planszy i fazę `start`, `move` lub `end`. Zwykłe kliknięcia i przeciągnięcia zaczęte poza tym polem zachowują dotychczasowe działanie. Dla klawiatury zapewnij też `action(key)`.
 - Ustawienie `cursor_key` na klucz przycisku przekazuje strzałki do `direction(dx, dy)` po zaznaczeniu go klawiaturą.
-- `open_at("last")` pozwala wznowić grę z mapy. Opcje manifestu `on_map` i `prize_book` są zarezerwowane dla gier wbudowanych. Drugie pole udostępnia też `open_at("prizes")`.
+- `open_at("last")` pozwala wznowić grę z mapy. Pole `prize_book` jest zarezerwowane dla gier wbudowanych i udostępnia też `open_at("prizes")`.
 - `report_task()` zwraca parę krótkich etykiet (umiejętność, zadanie) podczas ćwiczeń lub `None` poza nimi. `ctx.result(True)` i `ctx.miss(detail=...)` zapisują wynik. Ogranicz etykiety do treści zadania, bez danych osobowych.
+
+## Mapa od wersji 1.4.1
+
+Każda wbudowana gra ma unikatowy numer `map_slot` od 1 do 8 w game.json. Numer wskazuje miejsce w core/mapa.py i ilustrację w assets/map/islands.png, licząc od lewej do prawej, rzędami od góry. Zastępuje wcześniejszą flagę `on_map`. Przy rozbudowie wyspy sprawdź układ, pola dotyku i testy mapy w tests/test_app.py. Katalog nadal ładuje kod dopiero po wyborze gry. Gry z folderu games trafiają do **Wszystkie gry** i **Mój port → Nowe przygody**. Nie wymagają pola `map_slot`.

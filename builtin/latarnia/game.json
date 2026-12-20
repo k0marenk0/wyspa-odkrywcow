@@ -1,5 +1,6 @@
 {
   "id": "latarnia",
+  "map_slot": 3,
   "title": "Tajemnica latarni",
   "version": "1.0.0",
   "api_version": 1,

@@ -1,5 +1,6 @@
 {
   "id": "kuchnia",
+  "map_slot": 8,
   "title": "Kuchnia Tosi",
   "version": "1.0.0",
   "api_version": 1,

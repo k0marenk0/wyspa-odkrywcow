@@ -118,7 +118,11 @@ class Integration(unittest.TestCase):
             a.draw()
             self.assertEqual(a.updater.state, "latest")
         with patch.object(
-            updates, "fetch", return_value=b'{"version":"1.5","build":6,"sha256":"abc"}'
+            updates,
+            "fetch",
+            return_value=json.dumps(
+                {"version": "1.5", "build": updates.BUILD + 1, "sha256": "abc"}
+            ).encode(),
         ):
             self.mouse("check")
             if a.updater.job:
@@ -239,6 +243,116 @@ class Integration(unittest.TestCase):
         self.assertFalse(a.game.lit)
         self.mouse("power")
         self.assertTrue(a.game.lit)
+
+    def test_map_targets(self):
+        from itertools import combinations
+
+        from core.mapa import SLOTS
+
+        a = self.app
+        builtin = {k for k, m in a.catalog.items() if m["builtin"]}
+        self.assertEqual(len(builtin), 8)
+        self.assertEqual(
+            sorted(a.catalog[k]["map_slot"] for k in builtin), list(range(1, 9))
+        )
+
+        def check():
+            a.draw()
+            self.assertEqual(a.screen, "map")
+            buttons = a.ui.buttons
+            self.assertEqual(
+                {k for k in buttons if k.startswith("@start:") and "#" not in k},
+                {"@start:" + k for k in builtin},
+            )
+            for k, box in buttons.items():
+                self.assertTrue(a.ui.screen.get_rect().contains(box), k)
+                self.assertGreaterEqual(min(box.size), 64, k)
+                self.assertEqual(a.ui.at(box.center), k)
+            for x, y in combinations(buttons, 2):
+                self.assertFalse(buttons[x].colliderect(buttons[y]), (x, y))
+            for key in builtin:
+                x, y, h = SLOTS[a.catalog[key]["map_slot"] - 1]
+                for point in [(x, y), (x, y - h // 2), (x, y - h)]:
+                    self.assertEqual(a.ui.at(point), "@start:" + key)
+
+        check()
+        self.mouse("@start:paint")
+        self.mouse("@home")
+        self.mouse("@lock")
+        check()
+        self.assertIn("@start:paint#last", a.ui.buttons)
+        files = self.files()
+        self.key(pg.K_p, pg.KMOD_CTRL)
+        for choice in ("trial-new", "trial-copy"):
+            self.mouse("trial")
+            self.mouse(choice)
+            check()
+            self.assertIn("@volume", a.ui.buttons)
+            self.mouse("@start:warsztat")
+            self.mouse("@home")
+            self.mouse("@end-trial")
+            self.assertEqual(files, self.files())
+
+    def test_map_touch_and_mouse(self):
+        from core.mapa import SLOTS
+
+        a = self.app
+        for size in [(1024, 768), (1366, 768), (1920, 1080)]:
+            a.window = pg.display.set_mode(size)
+            v = viewport(size)
+            for k, info in a.catalog.items():
+                x, y, h = SLOTS[info["map_slot"] - 1]
+                for tap_y, touch in ((y, False), (y - h // 2, True)):
+                    a.render()
+                    point = (
+                        v.x + round(x * v.w / 1024),
+                        v.y + round(tap_y * v.h / 600),
+                    )
+                    if touch:
+                        for e in (pg.FINGERDOWN, pg.FINGERUP):
+                            a.event(
+                                pg.event.Event(
+                                    e,
+                                    touch_id=7,
+                                    finger_id=1,
+                                    x=point[0] / size[0],
+                                    y=point[1] / size[1],
+                                )
+                            )
+                    else:
+                        for e in (pg.MOUSEMOTION, pg.MOUSEBUTTONDOWN, pg.MOUSEBUTTONUP):
+                            a.event(pg.event.Event(e, pos=point, button=1, touch=False))
+                    self.assertEqual(a.key, k)
+                    if a.screen == "intro":
+                        self.mouse("begin", touch)
+                    self.assertEqual(a.screen, "game")
+                    self.mouse("@home", touch)
+                    self.assertEqual(a.screen, "map")
+                    self.assertIn("@start:" + k + "#last", a.ui.buttons)
+
+    def test_map_navigation(self):
+        a = self.app
+        a.store.options["still"] = True
+        a.draw()
+        frozen = pg.image.tobytes(a.ui.screen, "RGB")
+        a.update(2.5)
+        a.draw()
+        self.assertTrue(frozen == pg.image.tobytes(a.ui.screen, "RGB"))
+        self.key(pg.K_TAB)
+        for top, bottom in zip(
+            ("targ", "poczta", "latarnia", "warsztat"),
+            ("sklep", "english", "paint", "kuchnia"),
+        ):
+            self.assertEqual(a.ui.focus, "@start:" + top)
+            self.key(pg.K_DOWN)
+            self.assertEqual(a.ui.focus, "@start:" + bottom)
+            self.key(pg.K_UP)
+            self.assertEqual(a.ui.focus, "@start:" + top)
+            self.key(pg.K_RIGHT)
+        for k in a.catalog:
+            self.activate("@start:" + k)
+            self.assertEqual((a.screen, a.key), ("game", k))
+            self.activate("@home")
 
     def test_resolutions(self):
         a = self.app

@@ -1,5 +1,6 @@
 {
   "id": "sklep",
+  "map_slot": 5,
   "title": "Sklepik",
   "version": "1.0.0",
   "api_version": 1,
